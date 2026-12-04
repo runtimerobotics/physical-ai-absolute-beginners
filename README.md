@@ -1,5 +1,7 @@
 # Physical AI for Absolute Beginners
 
+By **Lentin Joseph**, Co-Founder of RUNTIME Robotics and author of 11 books on ROS & Robotics.
+
 A 60-minute interactive talk on how robots learn to **see, think and move**. It's a website that works as your slide deck on stage and as a self-study page afterwards.
 
 **Live site:** https://runtimerobotics.github.io/physical-ai-absolute-beginners/
@@ -52,7 +54,6 @@ Each slide has its own link, for example `#s6-4` for the reinforcement learning 
 - [ ] Backup: print to PDF in read mode (Ctrl+P). Demos won't work in the PDF, but the slides will.
 - [ ] Test the clicker (it sends PageUp/PageDown).
 - [ ] Open the presenter window (S) on your laptop screen and the main window on the projector.
-- [ ] Fill in `{{YOUR_NAME}}`, `{{EVENT}}` and `{{DATE}}` on slide 1.3.
 - [ ] Re-check the valuations in `data/companies.json` the week of the talk.
 
 ## Publish to GitHub Pages

@@ -314,3 +314,5 @@ body.embed #hud, body.embed #progress, body.embed #hint { display: none !importa
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .gallery .yt figcaption { font-size: 14px; }
 .gallery > *, .grid-v > *, .cols-2 > *, .cols > * { min-width: 0; } /* let long captions ellipsize instead of widening columns */
+.speaker { font-size: 30px; line-height: 1.45; }
+.speaker strong { font-size: 38px; }
