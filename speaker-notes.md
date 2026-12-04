@@ -11,7 +11,7 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
 - **2. Robots just got real**  
   Don't talk. Play 2–3 of these for ~15 seconds each: Figure 03 at the Las Vegas F1, Unitree kung fu, Atlas, Digit 5. Let the room react.
   If videos fail: say "Imagine a humanoid robot doing kung fu on stage — that happened in October" and move on.
-- **3. None of this was possible 3 years ago.**  
+- **3. Most of this wasn't possible three years ago.**  
   Ask for hands. Then: "If you used a washing machine, a lift, or a car with automatic braking — you met a robot. Today we'll see why robots are suddenly getting so much smarter."
 - **4. Today's journey**  
   "No maths. No code. If you can play a video game, you can follow today." Promise one thing they can do this week, at the end.
@@ -121,7 +121,7 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
 
 - **45. Simulation & digital twins**  
   Transition: "Where do robots get all that practice?"
-- **46. Practice in a video game first**  
+- **46. Practise in a video game first**  
   A robot can get years of practice in one day of simulation. Tools: NVIDIA Isaac Sim, MuJoCo (free), Gazebo (free).
 - **47. What a physics engine does** *(optional)*  
   A simulator is a loop that predicts what happens next, thousands of times a second. Running thousands of simulated robots in parallel on a GPU is how robots get "years" of practice in a day. The sim-to-real gap comes from the things the engine gets slightly wrong — friction, soft objects, cables.
@@ -160,7 +160,7 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
 - **61. Latest robots**  
   Transition: "Let's look at who is actually building these."
 - **62. Robot gallery**  
-  Pick 2–3 live depending on time. Figure 03, Boston Dynamics Atlas, Unitree H2-X, 1X NEO, Unitree's mass humanoid show, Tesla Optimus (shareholder meeting — check timestamp before the talk).
+  Pick 2–3 live depending on time: Figure's 2026 company update, Unitree's mass humanoid show, 1X's NEO factory (robots being built at scale), Tesla Optimus (shareholder meeting — check the timestamp before the talk), Digit working at GXO, and the full Unitree H2-X kung fu clip from the opening montage.
 - **63. Humanoids at work**  
   Agility's Digit moves totes in real warehouses. Boston Dynamics' Stretch robot has moved 50 million boxes. Robots in warehouses are not the future — they're now.
 - **64. Humanoids at home**  
@@ -171,7 +171,7 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
 ## 10. The industry & the money — ends at 51:00
 
 - **66. The industry & the money**  
-  Transition: "Follow the money."
+  Transition: "Follow the money." This chapter is about who is building Physical AI and why investors care. Keep it light: the numbers change every month, and none of it is investment advice. The India slide is the one to slow down on.
 - **67. Who's building Physical AI?**  
   Filter by "India" first — the audience will love seeing local names. Then "Humanoid robots". Badges show how reliable each figure is.
 - **68. The money: biggest valuations**  
@@ -198,7 +198,7 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
 - **77. Your skill tree**  
   Click a skill to see why it matters, a free course, a first project and how long it takes. You don't need all of it — pick one column and start.
 - **78. Your first step this week**  
-  Give one concrete action: "Tonight, open the Resources page and install one simulator." Job boards: Naukri, LinkedIn, Wellfound, Instahyre, Internshala.
+  Give one concrete action: "Tonight, open the Resources page and install one simulator." Prices are rough guides and change quickly — no one needs hardware to start. Job boards: Naukri, LinkedIn, Wellfound, Instahyre, Internshala.
 
 ## 12. Uses, limits & ethics — ends at 57:00
 
@@ -211,8 +211,8 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
 
 ## 13. Wrap-up — ends at 60:00
 
-- **82. 3 things to remember**  
-  Repeat slowly. Then go to questions.
+- **82. 4 things to remember**  
+  Reveal one line per click and say each slowly. If you only have time for one: "Robots used to follow rules; now they learn from examples — and they still need good engineering around them." Then: "Everything is on the website — open it tonight." Go to questions.
 - **83. Questions?**  
   Thank the organisers. Leave this slide up during Q&A.
 - **84. Key terms** *(optional)*  

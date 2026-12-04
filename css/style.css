@@ -365,3 +365,5 @@ body.skip-optional #btn-opt { color: var(--orange); border-color: rgba(255,177,9
 .glossary dd { margin: 0 0 4px; font-size: 18px; color: #dce1ec; }
 body.read .glossary { max-height: none; }
 @media (max-width: 900px) { .glossary { grid-template-columns: 1fr; } .code { font-size: 13px; } }
+.slide ol.big li, .slide ul.big li { font-size: 34px; line-height: 1.35; margin: .45em 0; }
+body.read .slide ol.big li, body.read .slide ul.big li { font-size: clamp(18px, 2vw, 26px); }

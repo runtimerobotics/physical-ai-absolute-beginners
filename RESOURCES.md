@@ -1,6 +1,6 @@
 # Resources: start learning Physical AI
 
-The full clickable skill tree is on the site (slide 11.4). Everything below is free unless it shows a price.
+The full clickable skill tree is on the site ("Your skill tree" in the Careers chapter). Everything below is free unless it shows a price.
 
 ## Learn (free)
 
@@ -33,8 +33,8 @@ The full clickable skill tree is on the site (slide 11.4). Everything below is f
 |--------|-----|---------------|
 | ₹0 | A simulator on your laptop | Make a simulated arm wave |
 | ~₹5,000 | Arduino starter kit + ultrasonic sensor + 2 motors | Obstacle-avoiding car |
-| ~₹15,000 | Raspberry Pi + camera | Ball-tracking robot |
-| ₹50,000+ | NVIDIA Jetson or a low-cost arm (e.g. SO-101 with LeRobot) | Teach the arm a task by demonstration |
+| ~₹15,000–40,000 | Raspberry Pi + camera, or a low-cost arm kit (e.g. SO-101) | Teach the arm a task by demonstration with LeRobot |
+| ₹50,000+ | NVIDIA Jetson or a small ROS 2 mobile robot | Run a vision model on the robot itself |
 
 ## Competitions and communities (India)
 
@@ -48,4 +48,4 @@ The full clickable skill tree is on the site (slide 11.4). Everything below is f
 
 ## Companies to follow
 
-See the interactive company map (slide 10.1) or [data/companies.json](data/companies.json): 44 companies, including 13 from India, each with its source and date.
+See the interactive company map ("Who's building Physical AI?" in the industry chapter) or [data/companies.json](data/companies.json): 44 companies, including 13 from India, each with its source and date.
