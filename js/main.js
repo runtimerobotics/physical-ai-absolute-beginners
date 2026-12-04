@@ -87,6 +87,12 @@ function restartDemos() {
   mountDemos(slides[index]);
 }
 
+// Phones show each table row as a card; label every cell with its column header.
+document.querySelectorAll('.tool-table').forEach((t) => {
+  const heads = [...t.rows[0].cells].map((c) => c.textContent.trim());
+  [...t.rows].slice(1).forEach((r) => [...r.cells].forEach((c, k) => heads[k] && (c.dataset.label = heads[k])));
+});
+
 // ---------- slide picker, overview ----------
 const slideSelect = $('#slide-select');
 slides.forEach((slide, i) => {

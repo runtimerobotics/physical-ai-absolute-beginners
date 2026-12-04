@@ -367,3 +367,12 @@ body.read .glossary { max-height: none; }
 @media (max-width: 900px) { .glossary { grid-template-columns: 1fr; } .code { font-size: 13px; } }
 .slide ol.big li, .slide ul.big li { font-size: 34px; line-height: 1.35; margin: .45em 0; }
 body.read .slide ol.big li, body.read .slide ul.big li { font-size: clamp(18px, 2vw, 26px); }
+/* phones: each table row becomes a stacked card, labelled with its column header (set by main.js) */
+@media (max-width: 900px) {
+  .tool-table, .tool-table tbody, .tool-table tr, .tool-table td { display: block; width: 100%; }
+  .tool-table tr:first-child { display: none; }
+  .tool-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .tool-table td { border: 0; padding: 3px 0; white-space: normal !important; }
+  .tool-table td[data-label]:not(:first-child)::before { content: attr(data-label) ": "; color: var(--cyan); font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  .qr-line { flex-wrap: wrap; word-break: break-all; }
+}

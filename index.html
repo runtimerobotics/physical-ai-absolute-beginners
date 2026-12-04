@@ -174,7 +174,7 @@ instruction = <span class="s">"pick up the cup"</span>
   If the demo fails: just read the list and ask for hands.</aside>
 </section>
 
-<section class="slide section-break" id="s3-1" data-section="Sense → Think → Act" data-title="Sense → Think → Act">
+<section class="slide section-break" id="s3-0" data-section="Sense → Think → Act" data-title="Sense → Think → Act">
   <p class="chapter-number">03</p>
   <p class="eyebrow">Part 2 · How robots work</p>
   <h2>Sense → Think → Act</h2>
@@ -183,6 +183,18 @@ instruction = <span class="s">"pick up the cup"</span>
     <span class="step">👀 Sense</span><span class="arrow">→</span><span class="step">🧠 Think</span><span class="arrow">→</span><span class="step">🦾 Act</span><span class="arrow">↺</span>
   </div>
   <aside class="notes">"You do this when you catch a ball: your eyes see it (sense), your brain predicts where it goes (think), your hands move (act) — many times a second." Robots run this loop 100s of times per second.</aside>
+</section>
+
+<section class="slide optional" id="s3-1" data-section="Sense → Think → Act" data-title="The Physical AI technology stack">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · the big picture</p><h2>The Physical AI technology stack</h2></div>
+  <div class="layers">
+    <div data-step><b>🧠 Intelligence</b><span>Perception, planning and learned policies such as VLAs — decides <i>what</i> to do.</span></div>
+    <div data-step><b>🔁 Software</b><span>ROS 2, drivers, controllers and safety logic — connects everything and runs it reliably.</span></div>
+    <div data-step><b>💻 Compute</b><span>An edge computer on the robot (e.g. NVIDIA Jetson) + data-centre GPUs for training.</span></div>
+    <div data-step><b>🦾 Body</b><span>Actuators (motors + gears), sensors, battery and frame — what touches the real world.</span></div>
+    <div data-step><b>📊 Data</b><span>Demonstrations, simulation and logs from working robots — the fuel for learning.</span></div>
+  </div>
+  <aside class="notes">Use this as a map for the rest of the technology slides. Each layer is a career path of its own: AI researchers, robotics software engineers, embedded engineers, mechanical engineers, data teams. A weakness in any layer limits the whole robot.</aside>
 </section>
 
 <section class="slide" id="s3-2" data-section="Sense → Think → Act" data-title="👀 Sense = the robot&#x27;s eyes, ears and skin">
@@ -196,35 +208,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">A sensor turns the world into numbers. Your phone has most of these: camera, motion sensor, even LiDAR on some iPhones.</aside>
 </section>
 
-<section class="slide" id="s3-3" data-section="Sense → Think → Act" data-title="🧠 Think = decide what to do next">
-  <div class="slide-head"><p class="eyebrow">Sense → Think → Act · think</p><h2>🧠 Think = decide what to do next</h2></div>
-  <div class="cols-2">
-    <div class="card" data-step><h3>Old way: rules</h3><p>"IF obstacle closer than 1 m THEN turn left." Works in a tidy factory.</p></div>
-    <div class="card" data-step><h3>New way: learned</h3><p>A neural network trained on thousands of examples decides. Works in messy homes.</p></div>
-  </div>
-  <aside class="notes">The "brain" is a computer, often a small one inside the robot (like NVIDIA Jetson). We'll see how the learned way works in Part 3.</aside>
-</section>
-
-<section class="slide" id="s3-4" data-section="Sense → Think → Act" data-title="🦾 Act = motors move the body">
-  <div class="slide-head"><p class="eyebrow">Sense → Think → Act · act</p><h2>🦾 Act = motors move the body</h2></div>
-  <p class="big">Electric motors turn joints. Joints move legs, arms, wheels and fingers.</p>
-  <p class="muted">A humanoid has roughly 30–70 motors — many of them in the hands.</p>
-  <aside class="notes">Motors are the muscles. Each one gets a command many times per second: "turn 2 degrees". Batteries power everything — most humanoids run 2–4 hours per charge.</aside>
-</section>
-
-<section class="slide optional" id="s3-5" data-section="Sense → Think → Act" data-title="The Physical AI technology stack">
-  <div class="slide-head"><p class="eyebrow">Optional · technology · the big picture</p><h2>The Physical AI technology stack</h2></div>
-  <div class="layers">
-    <div data-step><b>🧠 Intelligence</b><span>Perception, planning and learned policies such as VLAs — decides <i>what</i> to do.</span></div>
-    <div data-step><b>🔁 Software</b><span>ROS 2, drivers, controllers and safety logic — connects everything and runs it reliably.</span></div>
-    <div data-step><b>💻 Compute</b><span>An edge computer on the robot (e.g. NVIDIA Jetson) + data-centre GPUs for training.</span></div>
-    <div data-step><b>🦾 Body</b><span>Actuators (motors + gears), sensors, battery and frame — what touches the real world.</span></div>
-    <div data-step><b>📊 Data</b><span>Demonstrations, simulation and logs from working robots — the fuel for learning.</span></div>
-  </div>
-  <aside class="notes">Use this as a map for the rest of the technology slides. Each layer is a career path of its own: AI researchers, robotics software engineers, embedded engineers, mechanical engineers, data teams. A weakness in any layer limits the whole robot.</aside>
-</section>
-
-<section class="slide optional" id="s3-6" data-section="Sense → Think → Act" data-title="Inside the sensors">
+<section class="slide optional" id="s3-3" data-section="Sense → Think → Act" data-title="Inside the sensors">
   <div class="slide-head"><p class="eyebrow">Optional · technology · sensing</p><h2>Inside the sensors</h2></div>
   <table class="tool-table">
     <tr><th>Sensor</th><th>How it works</th><th>Good at</th><th>Weak at</th></tr>
@@ -238,7 +222,16 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">No single sensor is enough — that's why robots fuse them (see the sensor fusion slide). Self-driving cars typically combine cameras, radar and sometimes LiDAR; humanoids rely mostly on cameras, joint encoders, an IMU and force sensing.</aside>
 </section>
 
-<section class="slide optional" id="s3-7" data-section="Sense → Think → Act" data-title="Edge vs cloud: where the thinking happens">
+<section class="slide" id="s3-4" data-section="Sense → Think → Act" data-title="🧠 Think = decide what to do next">
+  <div class="slide-head"><p class="eyebrow">Sense → Think → Act · think</p><h2>🧠 Think = decide what to do next</h2></div>
+  <div class="cols-2">
+    <div class="card" data-step><h3>Old way: rules</h3><p>"IF obstacle closer than 1 m THEN turn left." Works in a tidy factory.</p></div>
+    <div class="card" data-step><h3>New way: learned</h3><p>A neural network trained on thousands of examples decides. Works in messy homes.</p></div>
+  </div>
+  <aside class="notes">The "brain" is a computer, often a small one inside the robot (like NVIDIA Jetson). We'll see how the learned way works in Part 3.</aside>
+</section>
+
+<section class="slide optional" id="s3-5" data-section="Sense → Think → Act" data-title="Edge vs cloud: where the thinking happens">
   <div class="slide-head"><p class="eyebrow">Optional · technology · compute</p><h2>Edge vs cloud: where the thinking happens</h2></div>
   <div class="layers">
     <div data-step><b>⚡ Motor control</b><span>~1,000 times a second · a small chip right next to each motor</span></div>
@@ -250,13 +243,20 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Why not run everything in the cloud? Network delay and dropouts. A robot can't wait for Wi-Fi to decide whether to stop. The cloud is for training and heavy, non-urgent work. Next slide shows why delay matters.</aside>
 </section>
 
-<section class="slide optional" id="s3-8" data-section="Sense → Think → Act" data-title="Why speed matters: latency">
+<section class="slide optional" id="s3-6" data-section="Sense → Think → Act" data-title="Why speed matters: latency">
   <div class="slide-head"><p class="eyebrow">Optional · technology · compute</p><h2>Why speed matters: latency</h2></div>
   <div class="demo" data-demo="latency"></div>
   <aside class="notes">Start at 1.5 m/s with 100 ms: it stops in time. Raise the delay to 1 second, or the speed to 3 m/s: it crashes. This is why self-driving cars and humanoids carry powerful computers onboard, and why the slowest part of a VLA can't be in charge of emergency stops.</aside>
 </section>
 
-<section class="slide optional" id="s3-9" data-section="Sense → Think → Act" data-title="Feedback: open loop vs closed loop">
+<section class="slide" id="s3-7" data-section="Sense → Think → Act" data-title="🦾 Act = motors move the body">
+  <div class="slide-head"><p class="eyebrow">Sense → Think → Act · act</p><h2>🦾 Act = motors move the body</h2></div>
+  <p class="big">Electric motors turn joints. Joints move legs, arms, wheels and fingers.</p>
+  <p class="muted">A humanoid has roughly 30–70 motors — many of them in the hands.</p>
+  <aside class="notes">Motors are the muscles. Each one gets a command many times per second: "turn 2 degrees". Batteries power everything — most humanoids run 2–4 hours per charge.</aside>
+</section>
+
+<section class="slide optional" id="s3-8" data-section="Sense → Think → Act" data-title="Feedback: open loop vs closed loop">
   <div class="slide-head"><p class="eyebrow">Optional · theory · control</p><h2>Feedback: open loop vs closed loop</h2></div>
   <div class="cols-2">
     <div class="card" data-step><div class="emoji">🍞</div><h3>Open loop: no checking</h3><p>A toaster runs a timer and hopes for the best. Robot: "drive forward for 2 seconds". A slope or a slippery floor and it ends up in the wrong place — and never knows.</p></div>
@@ -266,20 +266,20 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Almost every robot motor runs a closed loop. The faster the loop, the better the robot copes with surprises. Next slide shows the most common closed-loop recipe: PID.</aside>
 </section>
 
-<section class="slide optional" id="s3-10" data-section="Sense → Think → Act" data-title="PID control in plain words">
+<section class="slide optional" id="s3-9" data-section="Sense → Think → Act" data-title="PID control in plain words">
   <div class="slide-head"><p class="eyebrow">Optional · theory · control</p><h2>PID control in plain words</h2></div>
   <div class="demo" data-demo="pid"></div>
   <aside class="notes">Press "P only": it overshoots and stops short of the target because something keeps pushing against it (like a slope). Press "PD": D acts like a brake, no more overshoot. Press "PID": I notices the error that never goes away and removes it. PID is decades old and still inside drones, cruise control, robot joints and 3D printers.</aside>
 </section>
 
-<section class="slide" id="s3-11" data-section="Sense → Think → Act" data-title="Try it: be the obstacle">
+<section class="slide" id="s3-10" data-section="Sense → Think → Act" data-title="Try it: be the obstacle">
   <div class="slide-head"><p class="eyebrow">Sense → Think → Act · try it</p><h2>Try it: be the obstacle</h2></div>
   <div class="demo" data-demo="sta"></div>
   <aside class="notes">Drag the orange box in front of the robot. Watch Sense → Think → Act light up. Slow it down with the slider to show each step.
   If the demo fails: describe it — "the robot measures the distance, decides to change lane, then steers".</aside>
 </section>
 
-<section class="slide" id="s3-12" data-section="Sense → Think → Act" data-title="Is it really thinking by itself?">
+<section class="slide" id="s3-11" data-section="Sense → Think → Act" data-title="Is it really thinking by itself?">
   <div class="slide-head"><p class="eyebrow">Sense → Think → Act · autonomy</p><h2>Is it really thinking by itself?</h2></div>
   <figure class="yt vid-1" data-v="q2rR_aXjqnI"></figure>
   <aside class="notes">Many robot videos are partly remote-controlled ("teleoperated") by a human. That's normal for collecting training data — but be a critical viewer. Look for words like "autonomous" or "1x speed".</aside>
@@ -545,22 +545,22 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">A simulator is a loop that predicts what happens next, thousands of times a second. Running thousands of simulated robots in parallel on a GPU is how robots get "years" of practice in a day. The sim-to-real gap comes from the things the engine gets slightly wrong — friction, soft objects, cables.</aside>
 </section>
 
-<section class="slide optional" id="s7-3" data-section="Simulation &amp; digital twins" data-title="Training thousands of robots at once">
+<section class="slide" id="s7-3" data-section="Simulation &amp; digital twins" data-title="The sim-to-real gap">
+  <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · try it</p><h2>The sim-to-real gap</h2></div>
+  <div class="demo" data-demo="sim2real"></div>
+  <aside class="notes">The "simple" robot learned one push strength in a perfect simulation. Slide "reality" up: friction changes, it misses. The "randomised" robot practised with many frictions and uses feedback — it still succeeds. That trick is called domain randomisation.</aside>
+</section>
+
+<section class="slide optional" id="s7-4" data-section="Simulation &amp; digital twins" data-title="Training thousands of robots at once">
   <div class="slide-head"><p class="eyebrow">Optional · technology · simulation</p><h2>Training thousands of robots at once</h2></div>
   <div class="pipeline">
-    <div data-step><span class="k">1</span><h3>🤖×4000</h3><p>GPU simulators (e.g. Isaac Lab, MuJoCo) run thousands of robot copies side by side.</p></div>
+    <div data-step><span class="k">1</span><h3>🤖 Thousands of copies</h3><p>GPU simulators (e.g. NVIDIA Isaac Lab, MuJoCo MJX) run thousands of robot copies side by side.</p></div>
     <div data-step><span class="k">2</span><h3>🎲 Randomise</h3><p>Every copy gets different friction, weights, lighting and delays.</p></div>
     <div data-step><span class="k">3</span><h3>📈 Learn</h3><p>A reinforcement-learning algorithm (often PPO) improves one shared policy from all of them.</p></div>
     <div data-step><span class="k">4</span><h3>🚀 Deploy</h3><p>Copy the policy to the real robot — then test carefully, step by step.</p></div>
   </div>
   <p class="big" style="margin-top:28px" data-step>This is how robots learn to walk: a lifetime of falls in simulation, before the first real step.</p>
-  <aside class="notes">Randomising everything (domain randomisation) is what makes the sim-to-real demo's robot B robust. The policy that walks a real humanoid is often trained this way in a few hours to days on GPUs.</aside>
-</section>
-
-<section class="slide" id="s7-4" data-section="Simulation &amp; digital twins" data-title="The sim-to-real gap">
-  <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · try it</p><h2>The sim-to-real gap</h2></div>
-  <div class="demo" data-demo="sim2real"></div>
-  <aside class="notes">The "simple" robot learned one push strength in a perfect simulation. Slide "reality" up: friction changes, it misses. The "randomised" robot practised with many frictions and uses feedback — it still succeeds. That trick is called domain randomisation.</aside>
+  <aside class="notes">Randomising everything (domain randomisation) is exactly what made robot B in the sim-to-real demo you just saw cope with a different floor. The policy that walks a real humanoid is often trained this way in a few hours to days on GPUs.</aside>
 </section>
 
 <section class="slide" id="s7-5" data-section="Simulation &amp; digital twins" data-title="Worlds made by AI">
@@ -967,11 +967,15 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Reference slide for self-study — not presented live.</aside>
 </section>
 
-<section class="slide" id="s13-4" data-section="Wrap-up" data-title="Credits &amp; sources">
+<section class="slide optional" id="s13-4" data-section="Wrap-up" data-title="Credits &amp; sources">
   <div class="slide-head"><p class="eyebrow">Wrap-up</p><h2>Credits &amp; sources</h2></div>
   <div class="demo" data-demo="credits"></div>
   <aside class="notes">Appendix — not presented.</aside>
 </section>
+
+
+
+
 
 
 

@@ -45,20 +45,20 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
 
 - **15. Sense → Think → Act**  
   "You do this when you catch a ball: your eyes see it (sense), your brain predicts where it goes (think), your hands move (act) — many times a second." Robots run this loop 100s of times per second.
-- **16. 👀 Sense = the robot's eyes, ears and skin**  
-  A sensor turns the world into numbers. Your phone has most of these: camera, motion sensor, even LiDAR on some iPhones.
-- **17. 🧠 Think = decide what to do next**  
-  The "brain" is a computer, often a small one inside the robot (like NVIDIA Jetson). We'll see how the learned way works in Part 3.
-- **18. 🦾 Act = motors move the body**  
-  Motors are the muscles. Each one gets a command many times per second: "turn 2 degrees". Batteries power everything — most humanoids run 2–4 hours per charge.
-- **19. The Physical AI technology stack** *(optional)*  
+- **16. The Physical AI technology stack** *(optional)*  
   Use this as a map for the rest of the technology slides. Each layer is a career path of its own: AI researchers, robotics software engineers, embedded engineers, mechanical engineers, data teams. A weakness in any layer limits the whole robot.
-- **20. Inside the sensors** *(optional)*  
+- **17. 👀 Sense = the robot's eyes, ears and skin**  
+  A sensor turns the world into numbers. Your phone has most of these: camera, motion sensor, even LiDAR on some iPhones.
+- **18. Inside the sensors** *(optional)*  
   No single sensor is enough — that's why robots fuse them (see the sensor fusion slide). Self-driving cars typically combine cameras, radar and sometimes LiDAR; humanoids rely mostly on cameras, joint encoders, an IMU and force sensing.
-- **21. Edge vs cloud: where the thinking happens** *(optional)*  
+- **19. 🧠 Think = decide what to do next**  
+  The "brain" is a computer, often a small one inside the robot (like NVIDIA Jetson). We'll see how the learned way works in Part 3.
+- **20. Edge vs cloud: where the thinking happens** *(optional)*  
   Why not run everything in the cloud? Network delay and dropouts. A robot can't wait for Wi-Fi to decide whether to stop. The cloud is for training and heavy, non-urgent work. Next slide shows why delay matters.
-- **22. Why speed matters: latency** *(optional)*  
+- **21. Why speed matters: latency** *(optional)*  
   Start at 1.5 m/s with 100 ms: it stops in time. Raise the delay to 1 second, or the speed to 3 m/s: it crashes. This is why self-driving cars and humanoids carry powerful computers onboard, and why the slowest part of a VLA can't be in charge of emergency stops.
+- **22. 🦾 Act = motors move the body**  
+  Motors are the muscles. Each one gets a command many times per second: "turn 2 degrees". Batteries power everything — most humanoids run 2–4 hours per charge.
 - **23. Feedback: open loop vs closed loop** *(optional)*  
   Almost every robot motor runs a closed loop. The faster the loop, the better the robot copes with surprises. Next slide shows the most common closed-loop recipe: PID.
 - **24. PID control in plain words** *(optional)*  
@@ -145,10 +145,10 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
   A robot can get years of practice in one day of simulation. Tools: NVIDIA Isaac Sim, MuJoCo (free), Gazebo (free).
 - **57. What a physics engine does** *(optional)*  
   A simulator is a loop that predicts what happens next, thousands of times a second. Running thousands of simulated robots in parallel on a GPU is how robots get "years" of practice in a day. The sim-to-real gap comes from the things the engine gets slightly wrong — friction, soft objects, cables.
-- **58. Training thousands of robots at once** *(optional)*  
-  Randomising everything (domain randomisation) is what makes the sim-to-real demo's robot B robust. The policy that walks a real humanoid is often trained this way in a few hours to days on GPUs.
-- **59. The sim-to-real gap**  
+- **58. The sim-to-real gap**  
   The "simple" robot learned one push strength in a perfect simulation. Slide "reality" up: friction changes, it misses. The "randomised" robot practised with many frictions and uses feedback — it still succeeds. That trick is called domain randomisation.
+- **59. Training thousands of robots at once** *(optional)*  
+  Randomising everything (domain randomisation) is exactly what made robot B in the sim-to-real demo you just saw cope with a different floor. The policy that walks a real humanoid is often trained this way in a few hours to days on GPUs.
 - **60. Worlds made by AI**  
   NVIDIA Cosmos generates realistic training videos and worlds ("world models") so robots can practise situations that are rare or dangerous in real life. Play a 45 s clip.
 - **61. World models: imagining the future** *(optional)*  
@@ -245,5 +245,5 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
   Thank the organisers. Leave this slide up during Q&A.
 - **98. Key terms** *(optional)*  
   Reference slide for self-study — not presented live.
-- **99. Credits & sources**  
+- **99. Credits & sources** *(optional)*  
   Appendix — not presented.
