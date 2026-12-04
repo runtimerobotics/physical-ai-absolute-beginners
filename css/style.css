@@ -435,3 +435,4 @@ body.read .slide ol.big li, body.read .slide ul.big li { font-size: clamp(18px, 
 .vla-svg + .takeaway { margin-top: 6px !important; }
 .cols-3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .cols-3 { grid-template-columns: 1fr; } }
+.timeline .nm { display: block; margin-top: 2px; font: 500 14px "IBM Plex Mono", monospace; color: var(--muted); }

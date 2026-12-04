@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261204e">
+<link rel="stylesheet" href="css/style.css?v=20261204f">
 </head>
 <body>
 <a class="sr-only" href="#s1-1">Skip to first slide</a>
@@ -57,9 +57,9 @@
 <section class="slide optional" id="s1-3" data-section="Welcome" data-title="Most of this wasn't possible three years ago.">
   <div class="slide-head"><p class="eyebrow">Welcome · warm-up</p><h2>Most of this wasn't possible three years ago.</h2></div>
   <div class="timeline">
-    <div data-step><span class="yr">2023</span><ul><li>First "VLA" robot model (Google DeepMind RT-2)</li><li>Robots start learning from web data</li></ul></div>
-    <div data-step><span class="yr">2024</span><ul><li>Open robot models (OpenVLA)</li><li>Hugging Face launches LeRobot</li><li>Electric Atlas revealed</li></ul></div>
-    <div data-step><span class="yr">2025</span><ul><li>Open robot brains: π0, NVIDIA GR00T N1</li><li>Gemini Robotics</li><li>Figure valued at $39B</li></ul></div>
+    <div data-step><span class="yr">2023</span><ul><li>The first robot brain that learned from the internet <span class="nm">Google DeepMind RT-2</span></li><li>Robots start understanding everyday words</li></ul></div>
+    <div data-step><span class="yr">2024</span><ul><li>Robot brains anyone can download <span class="nm">OpenVLA</span></li><li>A free toolkit to train robots at home <span class="nm">Hugging Face LeRobot</span></li><li>An all-electric humanoid <span class="nm">Boston Dynamics Atlas</span></li></ul></div>
+    <div data-step><span class="yr">2025</span><ul><li>Open brains for humanoids and home robots <span class="nm">NVIDIA GR00T · π0</span></li><li>Big AI labs build robot brains <span class="nm">Gemini Robotics</span></li><li>A humanoid start-up valued at $39 billion <span class="nm">Figure</span></li></ul></div>
     <div data-step><span class="yr">2026</span><ul><li>Atlas production shown at CES</li><li>Unitree goes public</li><li>Record robotics funding</li></ul></div>
   </div>
   <p class="big muted" style="margin-top:26px">❓ Who has seen a robot in real life this week?</p>
@@ -114,7 +114,7 @@
     <div class="card" data-step><div class="emoji">🗂️</div><h3>Supervised</h3><p>Learn from examples <b>with answers</b> — like flashcards. Robots: recognising objects in camera images.</p></div>
     <div class="card" data-step><div class="emoji">🧺</div><h3>Unsupervised</h3><p>Find patterns <b>without answers</b> — like sorting socks by look. Robots: spotting unusual sensor readings.</p></div>
     <div class="card" data-step><div class="emoji">🏆</div><h3>Reinforcement</h3><p><b>Trial, error and reward</b> — like learning to ride a bicycle. Robots: walking and balancing.</p></div>
-    <div class="card" data-step><div class="emoji">👀</div><h3>Imitation</h3><p><b>Watch and copy</b> a human — like learning to cook from a parent. Robots: LeRobot, VLA training data.</p></div>
+    <div class="card" data-step><div class="emoji">👀</div><h3>Imitation</h3><p><b>Watch and copy</b> a human — like learning to cook from a parent. Robots: recording demonstrations to train robot AI models (chapter 7).</p></div>
   </div>
   <aside class="notes">Most real robots mix these: supervised learning to see, imitation learning to get started on a task, reinforcement learning to get really good at it (often in simulation).</aside>
 </section>
@@ -203,7 +203,7 @@ instruction = <span class="s">"pick up the cup"</span>
 <section class="slide optional" id="s3-1" data-section="Sense → Think → Act" data-title="The Physical AI technology stack">
   <div class="slide-head"><p class="eyebrow">Optional · technology · the big picture</p><h2>The Physical AI technology stack</h2></div>
   <div class="layers">
-    <div data-step><b>🧠 Intelligence</b><span>Perception, planning and learned policies such as VLAs — decides <i>what</i> to do.</span></div>
+    <div data-step><b>🧠 Intelligence</b><span>Perception, planning and learned robot AI models (VLAs — robot AIs that see, understand words and move; chapter 7) — decides <i>what</i> to do.</span></div>
     <div data-step><b>🔁 Software</b><span>ROS 2, drivers, controllers and safety logic — connects everything and runs it reliably.</span></div>
     <div data-step><b>💻 Compute</b><span>An edge computer on the robot (e.g. NVIDIA Jetson) + data-centre GPUs for training.</span></div>
     <div data-step><b>🦾 Body</b><span>Actuators (motors + gears), sensors, battery and frame — what touches the real world.</span></div>
@@ -237,7 +237,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <div class="layers">
     <div data-step><b>⚡ Motor control</b><span>~1,000 times a second · a small chip right next to each motor</span></div>
     <div data-step><b>👀 Perception</b><span>~10–60 times a second · a GPU on the robot (e.g. NVIDIA Jetson Orin / Thor)</span></div>
-    <div data-step><b>🧠 Planning &amp; AI policy</b><span>~1–50 times a second · on-robot GPU; big VLAs split into a slow "thinker" and a fast "doer"</span></div>
+    <div data-step><b>🧠 Planning &amp; AI policy</b><span>~1–50 times a second · on-robot GPU; big robot AI models split into a slow "thinker" and a fast "doer"</span></div>
     <div data-step><b>☁️ Training</b><span>Hours to weeks · data-centre GPUs; the trained model is then copied to the robot</span></div>
   </div>
   <p class="big" style="margin-top:24px" data-step>Rule of thumb: the faster the loop, the closer to the hardware it must run.</p>
@@ -422,7 +422,7 @@ instruction = <span class="s">"pick up the cup"</span>
     <div class="card" data-step><div class="emoji">🔮</div><h3>What it is</h3><p>A model that predicts what the camera will see next if the robot does something — like imagining before you act.</p></div>
     <div class="card" data-step><div class="emoji">🧪</div><h3>What it's for</h3><p>Generating realistic training videos and rare situations, testing a policy "in imagination", and planning by imagining options.</p></div>
   </div>
-  <p class="takeaway" data-step>An <b>LLM</b> predicts the next word. A <b>VLA</b> predicts the next movement. A <b>world model</b> predicts the next moment of the world.</p>
+  <p class="takeaway" data-step><b>ChatGPT</b> predicts the next word. A <b>world model</b> predicts the next moment of the world.</p>
   <p class="src" style="margin-top:24px" data-step>Examples: NVIDIA Cosmos, Google DeepMind Genie. An active research area — expect fast change.</p>
   <aside class="notes">Define it before showing it: a world model is a learned simulator — it watches huge amounts of video and learns to predict what happens next, especially if the robot does something. A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting. If there's time, the extra slide after this shows NVIDIA's Cosmos generating worlds like this.</aside>
 </section>
@@ -460,7 +460,7 @@ instruction = <span class="s">"pick up the cup"</span>
     <div data-step><span class="k">Reads + sees</span><h3>👁️ VLM</h3><p><b>Vision-Language Model</b></p><p>In: image + text → Out: text</p><p class="ex">"What's on the table?" → "a red cup next to a laptop"</p><p class="who">Gemini, PaliGemma, Cosmos Reason — trained on images + captions</p></div>
     <div data-step><span class="k">Reads + sees + acts</span><h3>🦾 VLA</h3><p><b>Vision-Language-Action model</b></p><p>In: camera + instruction + robot state → Out: <b>motor commands</b></p><p class="ex">"Pick up the red cup" → arm moves, ~50 times a second</p><p class="who">RT-2, OpenVLA, π0, GR00T, SmolVLA — a VLM + an action head, trained on robot demos</p></div>
   </div>
-  <p class="takeaway" data-step>Each step adds a sense: <b>read → see → act</b>. A VLA is a VLM that has been taught to move a body.</p>
+  <p class="takeaway" data-step>Each step adds a sense: <b>read → see → act</b>. A VLA is a VLM that has been taught to move a body.<br><span style="font-size:.85em;color:var(--muted)">An LLM predicts the next word · a VLA predicts the next movement · a world model (chapter 6) predicts the next moment of the world.</span></p>
   <aside class="notes">This is the key bridge between ChatGPT, which everyone knows, and robots. LLM: words in, words out. VLM: add eyes — it can describe a photo. VLA: add hands — the same model, fine-tuned on thousands of robot demonstrations, outputs movements instead of words. Most VLAs literally start from an open VLM (for example π0 starts from PaliGemma) and add an "action expert".</aside>
 </section>
 
@@ -1072,6 +1072,6 @@ instruction = <span class="s">"pick up the cup"</span>
   </div>
 </div>
 
-<script type="module" src="js/main.js?v=20261204e"></script>
+<script type="module" src="js/main.js?v=20261204f"></script>
 </body>
 </html>
