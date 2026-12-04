@@ -88,4 +88,4 @@ npx qrcode -t svg -o assets/qr.svg "https://runtimerobotics.github.io/physical-a
 
 ## Licence
 
-Code: MIT. Text, diagrams and demos: CC BY 4.0. Videos are embedded from YouTube and belong to their owners. See the credits slide (`#s12-4`).
+Code: MIT. Text, diagrams and demos: CC BY 4.0. three.js (MIT, `vendor/three/`) powers the 3D arm on the cover; it is bundled so the cover works offline. Videos are embedded from YouTube and belong to their owners. See the credits slide (`#s12-4`).

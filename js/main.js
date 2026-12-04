@@ -56,6 +56,14 @@ slides.filter((s) => s.classList.contains('section-break')).forEach((div) => {
   div.insertAdjacentHTML('beforeend', `<div class="chapter-agenda"><p class="k">In this chapter</p><ol>${items.map((s) => `<li>${esc(titleOf(s))}</li>`).join('')}</ol>${extra ? `<p class="k" style="color:var(--orange)">+ ${extra} extra slide${extra > 1 ? 's' : ''} in read mode</p>` : ''}</div>`);
 });
 
+// Cover page 3D arm (three.js). If WebGL or the module is unavailable, the slide simply has no animation.
+document.querySelectorAll('.hero3d').forEach((el) => {
+  import(`./hero3d.js${new URL(import.meta.url).search}`).then((mod) => mod.default(el)).catch((err) => {
+    console.warn('3D arm unavailable, showing the 2D diagram instead:', err);
+    el.outerHTML = '<div class="orbit" aria-hidden="true"><div class="orbit-core">🤖</div><span class="orbit-tag t1">👀 Sense</span><span class="orbit-tag t2">🧠 Think</span><span class="orbit-tag t3">🦾 Act</span></div>';
+  });
+});
+
 // ---------- lite YouTube embeds (data from data/videos.json) ----------
 const videos = fetch('data/videos.json').then((r) => r.json()).then((d) => Object.fromEntries(d.videos.map((v) => [v.id, v])));
 async function mountVideos(root) {
@@ -261,7 +269,7 @@ addEventListener('pointermove', (e) => { const l = $('#laser'); l.style.left = `
 
 // Swipes inside demos and videos never change the slide.
 let touchStart = null;
-document.addEventListener('touchstart', (e) => { touchStart = e.target.closest?.('.demo, .yt, .overview, .help') ? null : e.changedTouches[0].clientX; }, { passive: true });
+document.addEventListener('touchstart', (e) => { touchStart = e.target.closest?.('.demo, .yt, .overview, .help, .hero3d') ? null : e.changedTouches[0].clientX; }, { passive: true });
 document.addEventListener('touchend', (e) => {
   if (touchStart === null || isRead()) return;
   const d = e.changedTouches[0].clientX - touchStart;

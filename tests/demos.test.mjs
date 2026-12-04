@@ -43,3 +43,16 @@ for (const sd of [1, 2, 3, 4, 5, 6, 7, 8]) {
   if (sd === 1) { const err = Math.max(...frames.at(-1).map((q, i) => Math.abs(q.y - target[i].y))); assert(err < 6, `diffusion: final path settles on a demonstrated path (max error ${err.toFixed(1)} px)`); }
 }
 assert(sides.size === 2, 'diffusion: different noise gives both valid paths (over and under)');
+
+// --- cover-page 3D arm: inverse kinematics reaches every waypoint with the tool pointing down ---
+const { solveArm, tipOf, CYCLE, ARM, stateAt, CYCLE_TIME } = await import(root + '/js/arm-ik.js');
+let worst = 0, reach = true;
+for (let t = 0; t < CYCLE_TIME; t += 0.05) {
+  const { p } = stateAt(t);
+  const q = solveArm(...p), tip = tipOf(q);
+  worst = Math.max(worst, Math.hypot(tip.x - p[0], tip.y - p[1], tip.z - p[2]), Math.abs(tip.toolAngle + Math.PI / 2));
+  const dx = Math.hypot(p[0], p[2]), dy = p[1] + ARM.tool - ARM.shoulderH;
+  if (Math.hypot(dx, dy) > ARM.upper + ARM.fore) reach = false;
+}
+assert(reach && worst < 1e-6, `3D arm: every point of the pick-and-place cycle is reachable and solved exactly (max error ${worst.toExponential(1)})`);
+assert(CYCLE.some((w) => w.held) && stateAt(CYCLE_TIME * 0.5).held, '3D arm: cube is carried mid-cycle');

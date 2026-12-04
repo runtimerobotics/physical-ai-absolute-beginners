@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261204f">
+<link rel="stylesheet" href="css/style.css?v=20261204h">
 </head>
 <body>
 <a class="sr-only" href="#s1-1">Skip to first slide</a>
@@ -38,8 +38,8 @@
       <span class="qr-line"><img src="assets/qr.svg" alt="QR code linking to this website" width="96" height="96" onerror="this.remove()"> runtimerobotics.github.io/physical-ai-absolute-beginners</span>
     </div>
   </div>
-  <div class="orbit" aria-hidden="true"><div class="orbit-core">🤖</div><span class="orbit-tag t1">👀 Sense</span><span class="orbit-tag t2">🧠 Think</span><span class="orbit-tag t3">🦾 Act</span></div>
-  <aside class="notes">Introduce yourself in one sentence. Point at the address: "Everything is on this website — every video and every demo. You can play with it later on your phone." Then press → for the opening montage.</aside>
+  <div class="hero3d" role="img" aria-label="3D animation: a robot arm picks up a red cube and places it in a tray"><p class="hero3d-cap">Illustrative 3D arm · pick &amp; place · drag to rotate</p></div>
+  <aside class="notes">Introduce yourself in one sentence. Point at the address: "Everything is on this website — every video and every demo. You can play with it later on your phone." The 3D arm on the right is doing a pick-and-place — the task this whole talk builds towards (drag it to rotate). Then press → for the opening montage.</aside>
 </section>
 
 <section class="slide" id="s1-2" data-section="Welcome" data-title="Robots just got real">
@@ -1072,6 +1072,7 @@ instruction = <span class="s">"pick up the cup"</span>
   </div>
 </div>
 
-<script type="module" src="js/main.js?v=20261204f"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/jsm/" } }</script>
+<script type="module" src="js/main.js?v=20261204h"></script>
 </body>
 </html>
