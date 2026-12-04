@@ -351,7 +351,7 @@ body.embed { --chrome-h: 0px; }
 
 /* ---------- optional theory slides, code, glossary ---------- */
 .optional .eyebrow { color: var(--orange); }
-.optional::before { content: "OPTIONAL"; position: absolute; top: 28px; right: 110px; font: 600 13px var(--mono); letter-spacing: .14em; color: var(--orange); border: 1px solid rgba(255,177,90,.45); padding: 3px 10px; }
+.optional::before { content: "EXTRA"; position: absolute; top: 28px; right: 110px; font: 600 13px var(--mono); letter-spacing: .14em; color: var(--orange); border: 1px solid rgba(255,177,90,.45); padding: 3px 10px; }
 body.skip-optional #btn-opt { color: var(--orange); border-color: rgba(255,177,90,.5); }
 .compare-table td:first-child { color: var(--cyan); font: 600 15px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 .compare-table td { font-size: 19px; }

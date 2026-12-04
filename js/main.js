@@ -8,9 +8,9 @@ const isPresenter = params.has('presenter');
 const isEmbed = params.has('embed'); // the presenter window's preview frames
 const channel = !isEmbed && 'BroadcastChannel' in window ? new BroadcastChannel('physical-ai-talk') : null;
 // Planned end time (minutes) of each section, from OUTLINE.md.
-const DUE = { 1: 4, 2: 12, 3: 16, 4: 19, 5: 27, 6: 31, 7: 43, 8: 47, 9: 51, 10: 55, 11: 57, 12: 60 };
-// Optional theory slides (.optional) are skipped by → / ← when this is on (X key or the Theory chip).
-let skipOptional = localStorage.getItem('skipOptional') === '1';
+const DUE = { 1: 3, 2: 9, 3: 12, 4: 14, 5: 23, 6: 27, 7: 41, 8: 45, 9: 50, 10: 55, 11: 57, 12: 60 };
+// Extra slides (.optional) are skipped by → / ← when this is on (X key or the Extras chip). On by default: the live talk is 60 minutes.
+let skipOptional = localStorage.getItem('skipOptional') !== '0';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const titleOf = (s) => s.dataset.title || s.querySelector('h1,h2')?.textContent.trim() || s.id;
@@ -52,7 +52,7 @@ slides.filter((s) => s.classList.contains('section-break')).forEach((div) => {
   const items = slides.filter((s) => s !== div && s.dataset.section === div.dataset.section && !s.classList.contains('optional'));
   const extra = slides.filter((s) => s.dataset.section === div.dataset.section && s.classList.contains('optional')).length;
   if (!items.length) return;
-  div.insertAdjacentHTML('beforeend', `<div class="chapter-agenda"><p class="k">In this chapter</p><ol>${items.map((s) => `<li>${esc(titleOf(s))}</li>`).join('')}</ol>${extra ? `<p class="k" style="color:var(--orange)">+ ${extra} optional deep-dive${extra > 1 ? 's' : ''}</p>` : ''}</div>`);
+  div.insertAdjacentHTML('beforeend', `<div class="chapter-agenda"><p class="k">In this chapter</p><ol>${items.map((s) => `<li>${esc(titleOf(s))}</li>`).join('')}</ol>${extra ? `<p class="k" style="color:var(--orange)">+ ${extra} extra slide${extra > 1 ? 's' : ''} in read mode</p>` : ''}</div>`);
 });
 
 // ---------- lite YouTube embeds (data from data/videos.json) ----------
@@ -85,7 +85,7 @@ function stopVideos(root) {
 function mountDemos(root) {
   root.querySelectorAll('[data-demo]:not([data-ready])').forEach((el) => {
     el.dataset.ready = 1;
-    import(`./demos/${el.dataset.demo}.js`)
+    import(`./demos/${el.dataset.demo}.js${new URL(import.meta.url).search}`) // same ?v= as main.js, so a deploy never mixes old and new files
       .then((m) => m.default(el))
       .catch((err) => { el.textContent = `Demo failed to load: ${err.message}`; console.error(err); });
   });
@@ -136,7 +136,7 @@ function show(next, { broadcast = true, steps } = {}) {
   mountVideos(s);
   mountDemos(s);
   if (slides[index + 1]) mountVideos(slides[index + 1]); // warm up the next slide's thumbnails
-  $('#current-slide').textContent = index + 1;
+  renderCounter();
   slideSelect.value = String(index);
   $('#chapter-label').textContent = s.dataset.section || '';
   $('#progress-bar').style.width = `${((index + 1) / slides.length) * 100}%`;
@@ -177,11 +177,20 @@ function neighbour(dir) {
   while (skipOptional && slides[i]?.classList.contains('optional')) i += dir;
   return slides[i] ? i : index;
 }
+// Counter: when extras are skipped, count only the live slides.
+function renderCounter() {
+  const live = slides.filter((s) => !s.classList.contains('optional'));
+  const s = slides[index];
+  const useLive = skipOptional && !s.classList.contains('optional');
+  $('#current-slide').textContent = useLive ? live.indexOf(s) + 1 : index + 1;
+  $('#total-slides').textContent = useLive ? live.length : slides.length;
+}
 function setSkipOptional(on) {
   skipOptional = on;
   localStorage.setItem('skipOptional', on ? '1' : '0');
   document.body.classList.toggle('skip-optional', on);
-  $('#btn-opt').textContent = on ? 'Theory: skip' : 'Theory: show';
+  $('#btn-opt').textContent = on ? 'Extras: hidden' : 'Extras: shown';
+  if (slides[index]) renderCounter();
 }
 function sync() { channel?.postMessage({ i: index, steps: stepState[index] }); if (isPresenter) renderPresenter(); }
 

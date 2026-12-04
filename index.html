@@ -10,14 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261204d">
 </head>
 <body>
 <a class="sr-only" href="#s1-1">Skip to first slide</a>
 <header class="deck-chrome" aria-label="Presentation controls">
   <a class="brand" href="#s1-1" aria-label="Go to title slide"><span class="brand-mark">PA</span><span>Physical AI · Beginners</span></a>
   <div class="chapter-label" id="chapter-label">Welcome</div>
-  <div class="counter"><button id="btn-opt" class="chip" title="Show or skip the optional theory slides (X)">Theory: show</button><button id="btn-read" class="chip" title="Read as a page (V)">Read</button><button id="btn-help" class="chip" title="Shortcuts (?)" aria-label="Keyboard shortcuts">?</button><select id="slide-select" aria-label="Choose a slide"></select><span id="current-slide">1</span><span class="counter-separator">/</span><span id="total-slides">1</span></div>
+  <div class="counter"><button id="btn-opt" class="chip" title="Show or hide the extra slides (X)">Extras: hidden</button><button id="btn-read" class="chip" title="Read as a page (V)">Read</button><button id="btn-help" class="chip" title="Shortcuts (?)" aria-label="Keyboard shortcuts">?</button><select id="slide-select" aria-label="Choose a slide"></select><span id="current-slide">1</span><span class="counter-separator">/</span><span id="total-slides">1</span></div>
 </header>
 
 
@@ -54,7 +54,7 @@
   If videos fail: say "Imagine a humanoid robot doing kung fu on stage — that happened in October" and move on.</aside>
 </section>
 
-<section class="slide" id="s1-3" data-section="Welcome" data-title="Most of this wasn't possible three years ago.">
+<section class="slide optional" id="s1-3" data-section="Welcome" data-title="Most of this wasn't possible three years ago.">
   <div class="slide-head"><p class="eyebrow">Welcome · warm-up</p><h2>Most of this wasn't possible three years ago.</h2></div>
   <div class="timeline">
     <div data-step><span class="yr">2023</span><ul><li>First "VLA" robot model (Google DeepMind RT-2)</li><li>Robots start learning from web data</li></ul></div>
@@ -87,7 +87,7 @@
   <aside class="notes">Transition: "So what exactly is Physical AI?" This chapter sets up the one idea everything else hangs on: AI that acts in the real world — and how that differs from traditional, hand-programmed robots. The move-the-cup demo is the moment it clicks.</aside>
 </section>
 
-<section class="slide" id="s2-1" data-section="What is Physical AI?" data-title="AI = software that learns patterns from examples">
+<section class="slide optional" id="s2-1" data-section="What is Physical AI?" data-title="AI = software that learns patterns from examples">
   <div class="slide-head"><p class="eyebrow">What is Physical AI? · AI in one line</p><h2>AI = software that learns patterns from examples</h2></div>
   <div class="cols-2">
     <p class="big">Show a child 100 dogs → they can spot the 101st.<br>Show a computer 1 million dogs → same idea.</p>
@@ -143,7 +143,7 @@
   <aside class="notes">This is the key idea of the talk. Traditional robots are brilliant in factories because nothing changes. Physical AI is about robots that cope when things DO change. Click through row by row. End with: real robots today use both — a learned brain on top of classical, predictable control and safety.</aside>
 </section>
 
-<section class="slide" id="s2-6" data-section="What is Physical AI?" data-title="Same task, two ways">
+<section class="slide optional" id="s2-6" data-section="What is Physical AI?" data-title="Same task, two ways">
   <div class="slide-head"><p class="eyebrow">What is Physical AI? · programming vs learning</p><h2>Same task, two ways</h2></div>
   <div class="cols-2 code-compare">
     <div data-step><p class="k">🛠️ Traditional: an engineer writes every step</p>
@@ -173,7 +173,7 @@ instruction = <span class="s">"pick up the cup"</span>
   If the demo fails: describe it — the programmed robot goes to the same spot every time.</aside>
 </section>
 
-<section class="slide" id="s2-8" data-section="What is Physical AI?" data-title="Physical AI is already on the road">
+<section class="slide optional" id="s2-8" data-section="What is Physical AI?" data-title="Physical AI is already on the road">
   <div class="slide-head"><p class="eyebrow">What is Physical AI? · on the road today</p><h2>Physical AI is already on the road</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="mukMput2jzA"></figure>
@@ -182,7 +182,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Play ~30 s. "A self-driving car is a robot on wheels: it sees with cameras and lasers, decides, and steers. Waymo gives paid driverless rides in several US cities."</aside>
 </section>
 
-<section class="slide" id="s2-9" data-section="What is Physical AI?" data-title="Quiz: Digital or Physical?">
+<section class="slide optional" id="s2-9" data-section="What is Physical AI?" data-title="Quiz: Digital or Physical?">
   <div class="slide-head"><p class="eyebrow">What is Physical AI? · quick quiz</p><h2>Quiz: Digital or Physical?</h2></div>
   <div class="demo" data-demo="quiz"></div>
   <aside class="notes">Read each card aloud and let the audience shout. Trick ones: robot vacuum (physical), Google Translate (digital), surgical robot (physical).
@@ -212,7 +212,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Use this as a map for the rest of the technology slides. Each layer is a career path of its own: AI researchers, robotics software engineers, embedded engineers, mechanical engineers, data teams. A weakness in any layer limits the whole robot.</aside>
 </section>
 
-<section class="slide" id="s3-2" data-section="Sense → Think → Act" data-title="👀 Sense = the robot&#x27;s eyes, ears and skin">
+<section class="slide optional" id="s3-2" data-section="Sense → Think → Act" data-title="👀 Sense = the robot&#x27;s eyes, ears and skin">
   <div class="slide-head"><p class="eyebrow">Sense → Think → Act · sense</p><h2>👀 Sense = the robot's eyes, ears and skin</h2></div>
   <div class="cols">
     <div class="card" data-step><div class="emoji">📷</div><h3>Camera</h3><p>Sees colour and shape</p></div>
@@ -223,7 +223,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">A sensor turns the world into numbers. Your phone has most of these: camera, motion sensor, even LiDAR on some iPhones.</aside>
 </section>
 
-<section class="slide" id="s3-3" data-section="Sense → Think → Act" data-title="🧠 Think = decide what to do next">
+<section class="slide optional" id="s3-3" data-section="Sense → Think → Act" data-title="🧠 Think = decide what to do next">
   <div class="slide-head"><p class="eyebrow">Sense → Think → Act · think</p><h2>🧠 Think = decide what to do next</h2></div>
   <div class="cols-2">
     <div class="card" data-step><h3>Old way: rules</h3><p>"IF obstacle closer than 1 m THEN turn left." Works in a tidy factory.</p></div>
@@ -244,7 +244,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Why not run everything in the cloud? Network delay and dropouts. A robot can't wait for Wi-Fi to decide whether to stop. The cloud is for training and heavy, non-urgent work.</aside>
 </section>
 
-<section class="slide" id="s3-5" data-section="Sense → Think → Act" data-title="🦾 Act = motors move the body">
+<section class="slide optional" id="s3-5" data-section="Sense → Think → Act" data-title="🦾 Act = motors move the body">
   <div class="slide-head"><p class="eyebrow">Sense → Think → Act · act</p><h2>🦾 Act = motors move the body</h2></div>
   <p class="big">Electric motors turn joints. Joints move legs, arms, wheels and fingers.</p>
   <p class="muted">A humanoid has roughly 30–70 motors — many of them in the hands.</p>
@@ -269,10 +269,10 @@ instruction = <span class="s">"pick up the cup"</span>
   <p class="eyebrow">Part 2 · How robots work</p>
   <h2>How robots see</h2>
   <p class="lede">From a grid of numbers to "that's an apple".</p>
-  <aside class="notes">Transition: "First, how does a robot see?" Short chapter: object detection, then (optional) how a neural network builds up from edges to objects, then the hard part — seeing in a home it has never visited.</aside>
+  <aside class="notes">Transition: "First, how does a robot see?" Short chapter: the hard part of seeing — working in a home the robot has never visited. Object detection and how a network sees are extra slides for self-study.</aside>
 </section>
 
-<section class="slide" id="s4-1" data-section="How robots see" data-title="AI turns pixels into things">
+<section class="slide optional" id="s4-1" data-section="How robots see" data-title="AI turns pixels into things">
   <div class="slide-head"><p class="eyebrow">How robots see · object detection</p><h2>AI turns pixels into things</h2></div>
   <div class="demo" data-demo="detect"></div>
   <aside class="notes">Press "Run AI". The boxes and labels are what an object-detection model outputs: what it is, where it is, and how sure it is (confidence). This demo is a simulation of the output so it runs anywhere.</aside>
@@ -361,7 +361,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">These two problems explain most robot failures you'll see in videos. Generalisation — working somewhere new — is why companies collect huge, varied datasets and why foundation models matter.</aside>
 </section>
 
-<section class="slide" id="s5-7" data-section="How robots learn" data-title="Learning to move the whole body">
+<section class="slide optional" id="s5-7" data-section="How robots learn" data-title="Learning to move the whole body">
   <div class="slide-head"><p class="eyebrow">How robots learn · whole body</p><h2>Learning to move the whole body</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="NL65Awuv8gU"></figure>
@@ -370,7 +370,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Boston Dynamics combines classic control with reinforcement learning, trained in simulation, to make Atlas move smoothly.</aside>
 </section>
 
-<section class="slide" id="s5-8" data-section="How robots learn" data-title="Starting to learn on its own">
+<section class="slide optional" id="s5-8" data-section="How robots learn" data-title="Starting to learn on its own">
   <div class="slide-head"><p class="eyebrow">How robots learn · self-improvement</p><h2>Starting to learn on its own</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="lS_z60kjVEk"></figure>
@@ -387,7 +387,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Transition: "Where do robots get all that practice?" Simulation lets thousands of robots practise at once; the sim-to-real demo shows why randomising the simulator matters. World models are the newest twist.</aside>
 </section>
 
-<section class="slide" id="s6-1" data-section="Simulation &amp; digital twins" data-title="Practise in a video game first">
+<section class="slide optional" id="s6-1" data-section="Simulation &amp; digital twins" data-title="Practise in a video game first">
   <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · why simulate</p><h2>Practise in a video game first</h2></div>
   <div class="cols">
     <div class="card" data-step><div class="emoji">⚡</div><h3>Faster</h3><p>Thousands of robots practise at once.</p></div>
@@ -424,10 +424,10 @@ instruction = <span class="s">"pick up the cup"</span>
   </div>
   <p class="takeaway" data-step>An <b>LLM</b> predicts the next word. A <b>VLA</b> predicts the next movement. A <b>world model</b> predicts the next moment of the world.</p>
   <p class="src" style="margin-top:24px" data-step>Examples: NVIDIA Cosmos, Google DeepMind Genie. An active research area — expect fast change.</p>
-  <aside class="notes">Define it before showing it: a world model is a learned simulator — it watches huge amounts of video and learns to predict what happens next, especially if the robot does something. A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting. Next slide: NVIDIA's Cosmos generating worlds like this.</aside>
+  <aside class="notes">Define it before showing it: a world model is a learned simulator — it watches huge amounts of video and learns to predict what happens next, especially if the robot does something. A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting. If there's time, the extra slide after this shows NVIDIA's Cosmos generating worlds like this.</aside>
 </section>
 
-<section class="slide" id="s6-5" data-section="Simulation &amp; digital twins" data-title="Worlds made by AI">
+<section class="slide optional" id="s6-5" data-section="Simulation &amp; digital twins" data-title="Worlds made by AI">
   <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · world models</p><h2>Worlds made by AI</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="sYLU40u9L-k"></figure>
@@ -444,7 +444,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Transition: "Put it all together and you get one brain for many robots."</aside>
 </section>
 
-<section class="slide" id="s7-1" data-section="Robot foundation models" data-title="&quot;ChatGPT for robots&quot;: one brain, many tasks">
+<section class="slide optional" id="s7-1" data-section="Robot foundation models" data-title="&quot;ChatGPT for robots&quot;: one brain, many tasks">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · the big idea</p><h2>"ChatGPT for robots": one brain, many tasks</h2></div>
   <div class="cols-2">
     <div class="card" data-step><h3>Before</h3><p>One program per task: one for folding, one for picking, one for opening doors.</p><div class="chips"><span>🧺 fold.py</span><span>📦 pick.py</span><span>🚪 doors.py</span><span>🍳 cook.py</span><span>…</span></div></div>
@@ -466,7 +466,7 @@ instruction = <span class="s">"pick up the cup"</span>
 
 <section class="slide" id="s7-3" data-section="Robot foundation models" data-title="A VLA at a glance">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · illustrated</p><h2>A VLA at a glance</h2></div>
-  <svg class="vla-svg" viewBox="0 0 1360 560" role="img" aria-label="Camera image, instruction and robot state are cut into tokens, processed by a vision-language model, and turned by an action head into a chunk of motor commands that move the arm">
+  <svg class="vla-svg" fill="#f7f8fb" viewBox="0 0 1360 560" role="img" aria-label="Camera image, instruction and robot state are cut into tokens, processed by a vision-language model, and turned by an action head into a chunk of motor commands that move the arm">
     <defs>
       <marker id="vla-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
     </defs>
@@ -529,10 +529,10 @@ instruction = <span class="s">"pick up the cup"</span>
     </g>
   </svg>
   <p class="takeaway" data-step>Camera + words + body state <b>in</b> → a short burst of motor commands <b>out</b> — then look again and repeat.</p>
-  <aside class="notes">Click through the four stages. 1 · Inputs: what the camera sees, what you asked, and where the robot's joints are. 2 · Tokens: everything is cut into small pieces the model can read — image patches, words, numbers. 3 · The model: a vision-language model (pre-trained on the internet) uses attention to connect the word "cup" with the cup in the picture. 4 · The action head turns that understanding into an action chunk — the next second or so of joint commands — using diffusion or flow matching (noise → smooth motion). The robot executes it, the camera looks again, and the loop repeats many times a second. The interactive demo on the next slide is the same idea you can click.</aside>
+  <aside class="notes">Click through the four stages. 1 · Inputs: what the camera sees, what you asked, and where the robot's joints are. 2 · Tokens: everything is cut into small pieces the model can read — image patches, words, numbers. 3 · The model: a vision-language model (pre-trained on the internet) uses attention to connect the word "cup" with the cup in the picture. 4 · The action head turns that understanding into an action chunk — the next second or so of joint commands — using diffusion or flow matching (noise → smooth motion). The robot executes it, the camera looks again, and the loop repeats many times a second. (Extra slide after this: an interactive VLA demo — use it if there's time.)</aside>
 </section>
 
-<section class="slide" id="s7-4" data-section="Robot foundation models" data-title="Vision + Language → Action (VLA)">
+<section class="slide optional" id="s7-4" data-section="Robot foundation models" data-title="Vision + Language → Action (VLA)">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · try it</p><h2>Vision + Language → Action (VLA)</h2></div>
   <div class="demo" data-demo="vla"></div>
   <aside class="notes">Pick a command and press Run. The camera image and your words go in, the model outputs action steps that move the arm. Same idea as ChatGPT predicting the next word — but it predicts the next movement.</aside>
@@ -643,10 +643,10 @@ instruction = <span class="s">"pick up the cup"</span>
     <div class="card" data-step><div class="emoji">🌍</div><h3>Community</h3><p>Global hackathons, Discord, tutorials — and simulation if you have no robot yet.</p></div>
   </div>
   <p class="src" style="margin-top:20px"><a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener">github.com/huggingface/lerobot</a> · <a href="https://huggingface.co/docs/lerobot" target="_blank" rel="noopener">huggingface.co/docs/lerobot</a></p>
-  <aside class="notes">Analogy: Hugging Face Transformers made language AI accessible to everyone; LeRobot is trying to do the same for robots. One library covers the whole loop: record data, share it, train a policy, run it on a real arm. Next: that loop step by step, then real videos of it (record → train → test), then arms you can buy.</aside>
+  <aside class="notes">Analogy: Hugging Face Transformers made language AI accessible to everyone; LeRobot is trying to do the same for robots. One library covers the whole loop: record data, share it, train a policy, run it on a real arm. Next: real videos of the loop (record → train → test), then arms you can buy.</aside>
 </section>
 
-<section class="slide" id="s7-14" data-section="Robot foundation models" data-title="LeRobot: record, train, run">
+<section class="slide optional" id="s7-14" data-section="Robot foundation models" data-title="LeRobot: record, train, run">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · LeRobot workflow</p><h2>LeRobot: record, train, run</h2></div>
   <p class="lede" style="margin-bottom:28px">The whole loop — from a person showing the task to a robot doing it alone — in one library.</p>
   <div class="pipeline">
@@ -734,7 +734,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Pick 2–3 live depending on time: Figure's 2026 company update, Unitree's mass humanoid show, 1X's NEO factory (robots being built at scale), Tesla Optimus (shareholder meeting — check the timestamp before the talk), Digit working at GXO, and the full Unitree H2-X kung fu clip from the opening montage.</aside>
 </section>
 
-<section class="slide" id="s8-2" data-section="Latest robots" data-title="Humanoids at work">
+<section class="slide optional" id="s8-2" data-section="Latest robots" data-title="Humanoids at work">
   <div class="slide-head"><p class="eyebrow">Latest robots · at work</p><h2>Humanoids at work</h2></div>
   <div class="grid-v">
     <figure class="yt" data-v="oyq9BOwK5XI"></figure>
@@ -744,7 +744,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Agility's Digit moves totes in real warehouses. Boston Dynamics' Stretch robot has moved 50 million boxes. Robots in warehouses are not the future — they're now.</aside>
 </section>
 
-<section class="slide" id="s8-3" data-section="Latest robots" data-title="Hands are the hardest part">
+<section class="slide optional" id="s8-3" data-section="Latest robots" data-title="Hands are the hardest part">
   <div class="slide-head"><p class="eyebrow">Latest robots · hands</p><h2>Hands are the hardest part</h2></div>
   <div class="grid-v">
     <figure class="yt" data-v="LAT2RIKjhTo"></figure>
@@ -754,7 +754,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Holding an egg vs a hammer needs very different force. Hands need many motors in a tiny space plus touch sensors.</aside>
 </section>
 
-<section class="slide" id="s8-4" data-section="Latest robots" data-title="Humanoids at home">
+<section class="slide optional" id="s8-4" data-section="Latest robots" data-title="Humanoids at home">
   <div class="slide-head"><p class="eyebrow">Latest robots · at home</p><h2>Humanoids at home</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="mveqrNJj8ME"></figure>
@@ -798,7 +798,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Figure AI: $39B — a company that didn't exist 5 years ago. Unitree's IPO in Shanghai: priced at about $9B, then shares jumped ~460% on day one. Hover a bar for source and date.</aside>
 </section>
 
-<section class="slide" id="s9-3" data-section="The industry &amp; the money" data-title="Funding is exploding">
+<section class="slide optional" id="s9-3" data-section="The industry &amp; the money" data-title="Funding is exploding">
   <div class="slide-head"><p class="eyebrow">The industry &amp; the money · funding</p><h2>Funding is exploding</h2></div>
   <div class="demo chart" data-demo="funding"></div>
   <aside class="notes">Robotics startups raised $9.9B in Q3 2026 vs $4.3B a year before (Crunchbase). Forecasts for the 2035 humanoid market range from $15B to $154B — nobody really knows, but everyone agrees it's growing.</aside>
@@ -818,7 +818,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Names to mention: Addverb (Reliance-backed, building humanoids), GreyOrange, Ati Motors, CynLr, Unbox Robotics, Genrobotics (Bandicoot), Skylark Labs (in talks at $1B+). India is ~1% of global robotics funding — that gap is the opportunity. India is also becoming a "training ground" for robot data.</aside>
 </section>
 
-<section class="slide" id="s9-5" data-section="The industry &amp; the money" data-title="Why now?">
+<section class="slide optional" id="s9-5" data-section="The industry &amp; the money" data-title="Why now?">
   <div class="slide-head"><p class="eyebrow">The industry &amp; the money · why now</p><h2>Why now?</h2></div>
   <div class="cols">
     <div class="card tile" data-step><div class="emoji">🔩</div><h3>Cheaper hardware</h3><p>Motors, batteries, sensors</p><span class="fact">Motors &amp; batteries from the EV and drone industries</span></div>
@@ -843,7 +843,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Open 2–3 cards: Robot learning researcher (highest paid), Teleoperation operator (fastest way in, no degree), Field technician. Everyone in the room has a path.</aside>
 </section>
 
-<section class="slide" id="s10-2" data-section="Careers: jobs &amp; skills" data-title="Who builds a robot? A lot of people.">
+<section class="slide optional" id="s10-2" data-section="Careers: jobs &amp; skills" data-title="Who builds a robot? A lot of people.">
   <div class="slide-head"><p class="eyebrow">Careers: jobs &amp; skills · teams</p><h2>Who builds a robot? A lot of people.</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="dP_i7hRvGpE"></figure>
@@ -874,10 +874,10 @@ instruction = <span class="s">"pick up the cup"</span>
     <tr data-step><td>🤖 Foundation models</td><td>OpenVLA, π0 (openpi), GR00T, SmolVLA</td><td>Fine-tune instead of training from scratch.</td></tr>
     <tr data-step><td>🔩 Hardware &amp; deploy</td><td>Arduino, Raspberry Pi, NVIDIA Jetson, Docker</td><td>Run it on a real robot.</td></tr>
   </table>
-  <aside class="notes">Order matters: Python + Linux first, then ROS 2 and a simulator, then PyTorch and LeRobot. The skill tree on the next slide links a free course for each. Mention the ROS 2 workshop slides as a free next step.</aside>
+  <aside class="notes">Order matters: Python + Linux first, then ROS 2 and a simulator, then PyTorch and LeRobot. The skill tree (extra slide, and on the website) links a free course for each. Mention the ROS 2 workshop slides as a free next step.</aside>
 </section>
 
-<section class="slide" id="s10-5" data-section="Careers: jobs &amp; skills" data-title="Your skill tree">
+<section class="slide optional" id="s10-5" data-section="Careers: jobs &amp; skills" data-title="Your skill tree">
   <div class="slide-head"><p class="eyebrow">Careers: jobs &amp; skills · learning path</p><h2>Your skill tree</h2></div>
   <div class="demo" data-demo="skills"></div>
   <aside class="notes">Click a skill to see why it matters, a free course, a first project and how long it takes. You don't need all of it — pick one column and start.</aside>
@@ -1053,7 +1053,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <p><kbd>F</kbd> Fullscreen</p>
   <p><kbd>P</kbd> Print slides</p>
   <p><kbd>B</kbd> Black screen · <kbd>L</kbd> Laser · <kbd>T</kbd> Timer</p>
-  <p><kbd>X</kbd> Show or skip the optional theory slides</p>
+  <p><kbd>X</kbd> Show or hide the extra slides (hidden by default: 60-minute talk)</p>
   <p><kbd>V</kbd> Read as a scrolling page</p>
   <p><kbd>?</kbd> Toggle this help</p>
   <button id="close-help">Close</button>
@@ -1072,6 +1072,6 @@ instruction = <span class="s">"pick up the cup"</span>
   </div>
 </div>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=20261204d"></script>
 </body>
 </html>
