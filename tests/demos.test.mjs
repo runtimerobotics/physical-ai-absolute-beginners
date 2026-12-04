@@ -21,3 +21,17 @@ const demo = Array.from({ length: 50 }, (_, i) => ({ x: 100 + i * 10, y: 200 }))
 let p = { x: 300, y: 50 }; let done = false;
 for (let k = 0; k < 2000 && !done; k++) { const r = policy(demo, p); const d = Math.hypot(r.target.x - p.x, r.target.y - p.y); if (r.done && d < 4) done = true; else p = d < 4 ? r.target : { x: p.x + (r.target.x - p.x) / d * 4, y: p.y + (r.target.y - p.y) / d * 4 }; }
 assert(done, 'imitation robot reaches end of demo from a new start');
+
+// --- theory demos ---
+const { simulate: pidSim, stats } = await import(root + '/js/demos/pid.js');
+const pOnly = stats(pidSim(4, 0, 0)), pd = stats(pidSim(4, 0, 3)), pid = stats(pidSim(4, 2, 3));
+assert(pOnly.finalErr > 0.1, `PID demo: P only leaves a steady error (${pOnly.finalErr.toFixed(2)})`);
+assert(pd.overshoot < pOnly.overshoot, `PID demo: D reduces overshoot (${pOnly.overshoot.toFixed(0)}% → ${pd.overshoot.toFixed(0)}%)`);
+assert(pid.finalErr < 0.02, `PID demo: full PID reaches the target (error ${pid.finalErr.toFixed(3)})`);
+const { simulateFusion } = await import(root + '/js/demos/fusion.js');
+for (const seed of [3, 42, 500]) { const e = simulateFusion(seed).err; assert(e.fused < e.meas && e.fused < e.odo, `fusion beats both sensors (seed ${seed}: ${e.meas.toFixed(2)} / ${e.odo.toFixed(2)} / ${e.fused.toFixed(2)})`); }
+const { makeDots, learnStep, mistakes } = await import(root + '/js/demos/learn.js');
+for (const seed of [7, 100, 333]) { const d = makeDots(seed), w = [0.2, -0.5, 0.6]; let n = 0; while (n < 5000 && learnStep(w, d)) n++; assert(mistakes(w, d) === 0, `perceptron learns separable dots (seed ${seed}, ${n} steps)`); }
+const { traditionalTarget, aiTarget, grabbed } = await import(root + '/js/demos/traditional.js');
+assert(grabbed(traditionalTarget(), { x: 250, y: 250 }) && !grabbed(traditionalTarget(), { x: 450, y: 250 }), 'traditional robot only grabs the cup at the programmed spot');
+assert(grabbed(aiTarget({ x: 450, y: 220 }), { x: 450, y: 220 }), 'Physical AI robot grabs the cup where it is');

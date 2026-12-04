@@ -6,8 +6,10 @@ A 60-minute interactive talk on how robots learn to **see, think and move**. It'
 
 **Live site:** https://runtimerobotics.github.io/physical-ai-absolute-beginners/
 
-- 69 slides in 13 chapters (including numbered chapter dividers), timed to 60 minutes ([OUTLINE.md](OUTLINE.md), [speaker-notes.md](speaker-notes.md))
+- 85 slides in 13 chapters: 72 for the live talk (timed to 60 minutes) plus 13 **optional theory** slides for beginners, skipped live with **X** and always shown in read mode ([OUTLINE.md](OUTLINE.md), [speaker-notes.md](speaker-notes.md))
 - 28 robot videos, each checked to be embeddable, 22 of them from official company channels ([data/videos.json](data/videos.json))
+- Traditional robotics vs Physical AI: a side-by-side comparison, the same task coded both ways, and a "move the cup" demo
+- Optional beginner theory: how AI learns, four types of learning, open vs closed loop, PID, how a neural network sees, sensor fusion, forward vs inverse kinematics, coordinate frames, rewards and generalisation, physics engines, tokens and transformers, pre-training vs fine-tuning, and a glossary of key terms
 - Technical deep-dives: inside a VLA, VLA models you can name (RT-2, OpenVLA, π0, GR00T, Gemini Robotics, SmolVLA), LeRobot, where ROS 2 fits, and a toolbox of what to learn
 - 8 interactive demos: Digital-or-Physical quiz, Sense→Think→Act, pixels, object detection, robot arm (inverse kinematics), imitation learning, reinforcement learning, sim-to-real, and VLA (vision-language-action)
 - Interactive pages for the industry, jobs and skills:
@@ -41,6 +43,7 @@ Open http://localhost:8000. Opening `index.html` straight from disk won't work, 
 | **F** | Fullscreen |
 | **P** | Print or save as PDF (all steps shown) |
 | **B** / **L** / **T** | Black screen / laser pointer / on-screen timer |
+| **X** | Show or skip the optional theory slides (also the "Theory" chip in the top bar) |
 | **V** | Read as one scrolling page with notes (phones open this way) |
 | **?** | Shortcut help |
 
@@ -75,11 +78,11 @@ npx qrcode -t svg -o assets/qr.svg "https://runtimerobotics.github.io/physical-a
 
 ## Editing
 
-- **Slides and notes:** `index.html`. Each slide is a `<section class="slide">` with an `<aside class="notes">`. After editing the notes, regenerate `speaker-notes.md`.
+- **Slides and notes:** `index.html`. Each slide is a `<section class="slide">` with an `<aside class="notes">`. After editing the notes, run `python3 tools/notes.py` to regenerate `speaker-notes.md`. Mark a slide optional with `class="slide optional"`.
 - **Videos:** add an `id` to `data/videos.json`, then put `<figure class="yt" data-v="ID"></figure>` on a slide.
 - **Data:** `data/companies.json`, `market.json`, `careers.json` and `skills.json`. Every figure has a source and a date.
 - **Demos:** `js/demos/<name>.js` default-exports `init(el)`. Mount one with `<div class="demo" data-demo="name"></div>`.
-- **Tests:** `node tests/demos.test.mjs` checks the demo maths (inverse kinematics, Q-learning, imitation, sim-to-real).
+- **Tests:** `node tests/demos.test.mjs` checks the demo maths (inverse kinematics, Q-learning, imitation, sim-to-real, PID, sensor fusion, perceptron, traditional vs AI pick).
 
 ## Licence
 

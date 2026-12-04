@@ -8,7 +8,9 @@ const isPresenter = params.has('presenter');
 const isEmbed = params.has('embed'); // the presenter window's preview frames
 const channel = !isEmbed && 'BroadcastChannel' in window ? new BroadcastChannel('physical-ai-talk') : null;
 // Planned end time (minutes) of each section, from OUTLINE.md.
-const DUE = { 1: 4, 2: 9, 3: 15, 4: 20, 5: 25, 6: 32, 7: 36, 8: 43, 9: 47, 10: 51, 11: 56, 12: 58, 13: 60 };
+const DUE = { 1: 4, 2: 12, 3: 17, 4: 22, 5: 26, 6: 33, 7: 36, 8: 43, 9: 47, 10: 51, 11: 55, 12: 57, 13: 60 };
+// Optional theory slides (.optional) are skipped by → / ← when this is on (X key or the Theory chip).
+let skipOptional = localStorage.getItem('skipOptional') === '1';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const titleOf = (s) => s.dataset.title || s.querySelector('h1,h2')?.textContent.trim() || s.id;
@@ -90,10 +92,11 @@ const slideSelect = $('#slide-select');
 slides.forEach((slide, i) => {
   const section = slide.dataset.section || '';
   if (slideSelect.lastElementChild?.label !== section) slideSelect.append(Object.assign(document.createElement('optgroup'), { label: section }));
-  slideSelect.lastElementChild.append(new Option(`${i + 1} · ${titleOf(slide)}`, String(i)));
+  const opt = slide.classList.contains('optional') ? ' (optional)' : '';
+  slideSelect.lastElementChild.append(new Option(`${i + 1} · ${titleOf(slide)}${opt}`, String(i)));
   const card = document.createElement('button');
   card.className = 'overview-card';
-  card.innerHTML = `<span>${String(i + 1).padStart(2, '0')} · ${esc(section)}</span><strong>${esc(titleOf(slide))}</strong><small>Open slide</small>`;
+  card.innerHTML = `<span>${String(i + 1).padStart(2, '0')} · ${esc(section)}</span><strong>${esc(titleOf(slide))}</strong><small>${opt ? 'Optional theory' : 'Open slide'}</small>`;
   card.addEventListener('click', () => { toggleOverview(false); isRead() ? slide.scrollIntoView({ behavior: 'smooth' }) : show(i); });
   $('#overview-grid').append(card);
 });
@@ -148,11 +151,23 @@ function renderSteps() {
 function advance() {
   const total = slides[index].querySelectorAll('[data-step]').length;
   if (stepState[index] < total) { stepState[index]++; renderSteps(); sync(); return; }
-  show(index + 1);
+  show(neighbour(1));
 }
 function retreat() {
   if (stepState[index] > 0) { stepState[index]--; renderSteps(); sync(); return; }
-  show(index - 1);
+  show(neighbour(-1));
+}
+// Next/previous slide, stepping over optional theory slides when they're switched off.
+function neighbour(dir) {
+  let i = index + dir;
+  while (skipOptional && slides[i]?.classList.contains('optional')) i += dir;
+  return slides[i] ? i : index;
+}
+function setSkipOptional(on) {
+  skipOptional = on;
+  localStorage.setItem('skipOptional', on ? '1' : '0');
+  document.body.classList.toggle('skip-optional', on);
+  $('#btn-opt').textContent = on ? 'Theory: skip' : 'Theory: show';
 }
 function sync() { channel?.postMessage({ i: index, steps: stepState[index] }); if (isPresenter) renderPresenter(); }
 
@@ -187,6 +202,8 @@ $('#close-notes').addEventListener('click', () => toggleNotes(false));
 $('#close-help').addEventListener('click', () => toggleHelp(false));
 $('#btn-help').addEventListener('click', () => toggleHelp());
 $('#btn-read').addEventListener('click', () => toggleRead());
+$('#btn-opt').addEventListener('click', () => setSkipOptional(!skipOptional));
+setSkipOptional(skipOptional);
 function fullscreen() { document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.(); }
 
 // ---------- keyboard ----------
@@ -211,6 +228,7 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'f') fullscreen();
   else if (k === 'p') print();
   else if (k === 's') openPresenter();
+  else if (k === 'x') setSkipOptional(!skipOptional);
   else if (k === 'b') document.body.classList.toggle('black');
   else if (k === 'l') document.body.classList.toggle('laser');
   else if (k === 't') $('#timer').hidden = !$('#timer').hidden;

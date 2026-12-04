@@ -316,7 +316,7 @@ body.read .co-grid, body.read .careers { max-height: none; }
   .chapter-label, .brand span:last-child { display: none; }
   #slide-select { max-width: 9.5rem; }
   .counter { gap: .5rem; }
-  #btn-help, .counter-separator, #total-slides, #current-slide { display: none; }
+  #btn-help, #btn-opt, .counter-separator, #total-slides, #current-slide { display: none; }
   .cols-2, .grid-v, .gallery, .layers > div { grid-template-columns: 1fr; }
   .pipeline { grid-auto-flow: row; }
   .pipeline > div { margin: 0 0 12px; } .pipeline > div::after { display: none; }
@@ -348,3 +348,20 @@ body.embed { --chrome-h: 0px; }
   .slide, .slide.active { position: relative; display: flex !important; width: 1600px; height: 900px; break-after: page; animation: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: var(--bg); }
   [data-step] { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
+
+/* ---------- optional theory slides, code, glossary ---------- */
+.optional .eyebrow { color: var(--orange); }
+.optional::before { content: "OPTIONAL"; position: absolute; top: 28px; right: 110px; font: 600 13px var(--mono); letter-spacing: .14em; color: var(--orange); border: 1px solid rgba(255,177,90,.45); padding: 3px 10px; }
+body.skip-optional #btn-opt { color: var(--orange); border-color: rgba(255,177,90,.5); }
+.compare-table td:first-child { color: var(--cyan); font: 600 15px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.compare-table td { font-size: 19px; }
+.compare-table td:last-child { color: #dce1ec; }
+.code { margin: 10px 0 0; padding: 20px 22px; background: #080d19; border: 1px solid var(--line); border-left: 3px solid var(--cyan); font: 500 19px/1.6 var(--mono); color: #dce8ff; white-space: pre; overflow: auto; }
+.code-compare > div:nth-child(2) .code { border-left-color: var(--blue); }
+.code .c { color: var(--muted); } .code .kw { color: var(--pink); } .code .s { color: var(--orange); }
+.code-compare { align-items: start; }
+.glossary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 40px; margin: 0; max-height: 600px; overflow: auto; }
+.glossary dt { font: 600 15px var(--mono); color: var(--cyan); margin-top: 6px; }
+.glossary dd { margin: 0 0 4px; font-size: 18px; color: #dce1ec; }
+body.read .glossary { max-height: none; }
+@media (max-width: 900px) { .glossary { grid-template-columns: 1fr; } .code { font-size: 13px; } }
