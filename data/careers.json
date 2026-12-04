@@ -1,0 +1,197 @@
+{
+  "as_of": "2026-12-04",
+  "salary_region": "India (primary) + USA (for comparison)",
+  "salary_overview_usd": {
+    "bls_median_robotics_engineer": 122930,
+    "glassdoor_median_total_2026": 147000,
+    "entry": "85k-130k",
+    "mid": "110k-205k",
+    "senior": "150k-300k",
+    "robot_learning_premium": "postings mentioning robot learning: median midpoint ~$218k vs ~$160k without",
+    "ros2_premium": "ROS 2 + motion planning + perception postings ~ $20k-40k above generic",
+    "caveat": "Ranges from recruiter/vendor blogs vary widely; check BLS OEWS and Levels.fyi.",
+    "sources": [
+      "https://mechatronicsprograms.com/salaries/robotics-engineer/",
+      "https://www.kore1.com/hire-robotics-engineers-2026/",
+      "https://kello.ai/blog/robotics-engineer-salary/"
+    ]
+  },
+  "roles": [
+    {
+      "role": "Robotics software engineer",
+      "codes": true,
+      "what": "Writes the software that connects sensors, AI and motors.",
+      "day": "Debugging why the robot arm stops halfway, then fixing a ROS 2 node.",
+      "skills": [
+        "Python",
+        "C++",
+        "ROS 2",
+        "Linux",
+        "Git"
+      ],
+      "entry": "CS/EE degree or self-taught with ROS projects"
+    },
+    {
+      "role": "Perception / computer vision engineer",
+      "codes": true,
+      "what": "Teaches robots to see and understand objects and people.",
+      "day": "Training a model to find boxes in a cluttered shelf.",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "OpenCV",
+        "3D vision / point clouds"
+      ],
+      "entry": "CS degree, vision projects"
+    },
+    {
+      "role": "Robot learning / ML researcher",
+      "codes": true,
+      "what": "Trains robot brains with imitation and reinforcement learning and VLA models.",
+      "day": "Running hundreds of training jobs and checking which policy grasps best.",
+      "skills": [
+        "PyTorch",
+        "RL",
+        "imitation learning",
+        "transformers / VLA",
+        "math"
+      ],
+      "entry": "Usually MS/PhD or strong open-source track record",
+      "pay_note": "highest-paid specialty in our sources"
+    },
+    {
+      "role": "Controls & motion planning engineer",
+      "codes": true,
+      "what": "Makes motion smooth, safe and balanced.",
+      "day": "Tuning a walking controller so the humanoid doesn't fall on a slope.",
+      "skills": [
+        "control theory",
+        "kinematics",
+        "MoveIt",
+        "C++",
+        "MATLAB"
+      ],
+      "entry": "ME/EE/robotics degree"
+    },
+    {
+      "role": "Simulation engineer",
+      "codes": true,
+      "what": "Builds virtual worlds where robots practice before the real world.",
+      "day": "Building a digital twin of a warehouse in Isaac Sim.",
+      "skills": [
+        "Isaac Sim",
+        "MuJoCo",
+        "Gazebo",
+        "Python",
+        "3D/USD"
+      ],
+      "entry": "CS/game-dev background works well"
+    },
+    {
+      "role": "Embedded / firmware engineer",
+      "codes": true,
+      "what": "Programs the small computers inside motors and sensors.",
+      "day": "Fixing a timing bug in a motor driver.",
+      "skills": [
+        "C",
+        "microcontrollers",
+        "real-time systems",
+        "CAN/EtherCAT"
+      ],
+      "entry": "EE/CE degree"
+    },
+    {
+      "role": "Mechanical / mechatronics engineer",
+      "codes": false,
+      "what": "Designs the robot's body: joints, hands, gears.",
+      "day": "Redesigning a finger joint in CAD and 3D-printing it.",
+      "skills": [
+        "CAD (SolidWorks/Fusion/Onshape)",
+        "materials",
+        "actuators",
+        "prototyping"
+      ],
+      "entry": "ME/mechatronics degree"
+    },
+    {
+      "role": "Electronics / hardware engineer",
+      "codes": false,
+      "what": "Designs circuit boards, power and wiring.",
+      "day": "Testing a new battery board for heat.",
+      "skills": [
+        "circuit design",
+        "PCB (KiCad/Altium)",
+        "power electronics"
+      ],
+      "entry": "EE degree"
+    },
+    {
+      "role": "Robot data / teleoperation operator",
+      "codes": false,
+      "what": "Controls robots remotely to collect the demos robots learn from.",
+      "day": "Wearing a VR headset to show a robot how to fold towels 200 times.",
+      "skills": [
+        "hand-eye coordination",
+        "patience",
+        "attention to detail"
+      ],
+      "entry": "No degree needed; fastest way into the industry"
+    },
+    {
+      "role": "Field / robot service technician",
+      "codes": false,
+      "what": "Installs, repairs and maintains robots at customer sites.",
+      "day": "Replacing a sensor on a warehouse robot and recalibrating it.",
+      "skills": [
+        "mechanical & electrical troubleshooting",
+        "safety procedures",
+        "PLC basics"
+      ],
+      "entry": "Technical diploma / apprenticeship"
+    },
+    {
+      "role": "Test & safety engineer",
+      "codes": false,
+      "what": "Checks robots are safe around people and meet standards.",
+      "day": "Running a drop and collision test, writing the safety report.",
+      "skills": [
+        "testing methods",
+        "ISO 10218 / ISO 13482 basics",
+        "documentation"
+      ],
+      "entry": "Engineering degree or QA background"
+    },
+    {
+      "role": "Robotics product manager / solutions engineer",
+      "codes": false,
+      "what": "Decides what the robot should do for customers and helps them deploy it.",
+      "day": "Visiting a factory to find which task a robot should take on first.",
+      "skills": [
+        "communication",
+        "customer discovery",
+        "basic robotics literacy"
+      ],
+      "entry": "Any engineering or business background"
+    }
+  ],
+  "job_boards": [
+    "Company career pages: Addverb, GreyOrange, Ati Motors, CynLr, Unbox Robotics, Ottonomy, Tata Elxsi, NVIDIA India, Bosch, ABB India",
+    "LinkedIn",
+    "Naukri",
+    "Wellfound (startups)",
+    "Instahyre",
+    "Internshala (internships)",
+    "Competitions/communities: e-Yantra (IIT Bombay), Smart India Hackathon, college robotics clubs"
+  ],
+  "salary_india_inr": {
+    "fresher_typical": "₹4-8 LPA",
+    "fresher_with_ros_and_portfolio": "₹6-12 LPA",
+    "ros_engineer_median": "₹7.2 L (0-2 yrs) -> ₹17.5 L (5-8 yrs), self-reported, n=440, Aug 2026",
+    "caveat": "Mostly career blogs plus one small self-reported dataset; show as ranges.",
+    "sources": [
+      "https://flexiple.com/salary/ros",
+      "https://beincareer.com/robotics-engineer-roadmap-2026/",
+      "https://www.futurense.com/blog/robotics-engineer-salary-and-career-path-in-india"
+    ]
+  }
+}

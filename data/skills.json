@@ -1,0 +1,33 @@
+{
+  "levels": [
+    {"name": "1 · Foundations", "skills": [
+      {"name": "Python", "why": "The main language for robot AI and scripting.", "course": "CS50's Introduction to Programming with Python (free)", "url": "https://cs50.harvard.edu/python/", "project": "Write a program that simulates a robot moving on a grid.", "time": "6–8 weeks"},
+      {"name": "School maths: vectors & probability", "why": "Robots think in positions, angles and uncertainty.", "course": "Khan Academy — Linear algebra", "url": "https://www.khanacademy.org/math/linear-algebra", "project": "Rotate a 2D point with a matrix in Python.", "time": "4 weeks"},
+      {"name": "Linux & the terminal", "why": "Almost every robot runs Linux.", "course": "Ubuntu — Command line for beginners", "url": "https://ubuntu.com/tutorials/command-line-for-beginners", "project": "Install Ubuntu (or WSL) and navigate only with the terminal for a week.", "time": "2 weeks"},
+      {"name": "Git & GitHub", "why": "How engineers share code — and how employers see your work.", "course": "GitHub Skills", "url": "https://skills.github.com/", "project": "Put every project you build on GitHub with a README and a video.", "time": "1 week"}
+    ]},
+    {"name": "2 · Robotics core", "skills": [
+      {"name": "ROS 2", "why": "The most-requested skill in robotics job posts.", "course": "Official ROS 2 tutorials", "url": "https://docs.ros.org/en/rolling/Tutorials.html", "project": "Make the turtlesim turtle draw a square, then a star.", "time": "6–8 weeks"},
+      {"name": "Kinematics & motion", "why": "How joint angles become hand positions (and back).", "course": "Modern Robotics (Northwestern, free book + videos)", "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics", "project": "Code the 2-joint arm from this talk yourself.", "time": "8 weeks"},
+      {"name": "A simulator", "why": "Test robots safely and for free.", "course": "MuJoCo documentation & tutorials", "url": "https://mujoco.readthedocs.io/", "project": "Load a robot arm model and make it wave.", "time": "3 weeks"},
+      {"name": "Control basics (PID)", "why": "Keeps motors at the right speed and robots balanced.", "course": "NPTEL — free Indian university robotics & control courses", "url": "https://nptel.ac.in/", "project": "Simulate a line-follower with a PID controller.", "time": "4 weeks"}
+    ]},
+    {"name": "3 · AI for robots", "skills": [
+      {"name": "PyTorch", "why": "The framework most robot-learning research uses.", "course": "PyTorch — Learn the Basics", "url": "https://pytorch.org/tutorials/beginner/basics/intro.html", "project": "Train an image classifier on your own photos.", "time": "4 weeks"},
+      {"name": "Computer vision", "why": "Robots must find and recognise objects.", "course": "OpenCV-Python tutorials", "url": "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html", "project": "Detect a coloured ball with your webcam and track it.", "time": "4 weeks"},
+      {"name": "Reinforcement learning", "why": "Learning by trial and error — how robots learn to walk.", "course": "Hugging Face Deep RL Course (free)", "url": "https://huggingface.co/learn/deep-rl-course/unit0/introduction", "project": "Train an agent to land the Lunar Lander.", "time": "6 weeks"},
+      {"name": "Imitation learning & VLAs", "why": "How today's robot foundation models are trained.", "course": "Hugging Face LeRobot", "url": "https://github.com/huggingface/lerobot", "project": "Run a pretrained policy in simulation, then fine-tune it.", "time": "6 weeks"}
+    ]},
+    {"name": "4 · Hardware", "skills": [
+      {"name": "Electronics & Arduino", "why": "Sensors and motors need wiring and code.", "course": "Arduino — Getting started", "url": "https://docs.arduino.cc/learn/", "project": "Build an obstacle-avoiding car with an ultrasonic sensor.", "time": "4 weeks"},
+      {"name": "Raspberry Pi / Jetson", "why": "Small computers that run a robot's brain.", "course": "NVIDIA Jetson AI courses (free)", "url": "https://developer.nvidia.com/embedded/learn/jetson-ai-certification-programs", "project": "Run object detection on a camera at the edge.", "time": "4 weeks"},
+      {"name": "CAD & 3D printing", "why": "Design robot parts that fit.", "course": "Onshape Learning Center (free)", "url": "https://learn.onshape.com/", "project": "Design and print a gripper finger.", "time": "4 weeks"}
+    ]},
+    {"name": "5 · Portfolio", "skills": [
+      {"name": "Projects with videos", "why": "Employers hire what they can see working.", "course": "Document each build: README + 30-second video", "url": "https://docs.github.com/en/get-started/start-your-journey/hello-world", "project": "3 projects: a sim robot, a real small robot, an AI model.", "time": "ongoing"},
+      {"name": "Competitions", "why": "Team experience, deadlines and recognition.", "course": "e-Yantra (IIT Bombay)", "url": "https://www.e-yantra.org/", "project": "Join e-Yantra or Smart India Hackathon with friends.", "time": "1 season"},
+      {"name": "Open source", "why": "Real code review from real engineers.", "course": "Contribute to ROS 2 or LeRobot", "url": "https://github.com/huggingface/lerobot/issues", "project": "Fix a documentation issue, then a small bug.", "time": "ongoing"}
+    ]}
+  ],
+  "soft_skills": ["Debugging mindset: change one thing at a time", "Safety first around moving machines", "Working with hardware and software people"]
+}

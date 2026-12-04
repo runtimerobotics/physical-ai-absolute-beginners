@@ -1,0 +1,76 @@
+# Physical AI for Absolute Beginners
+
+A 60-minute interactive talk on how robots learn to **see, think and move**. It's a website that works as your slide deck on stage and as a self-study page afterwards.
+
+**Live site:** https://runtimerobotics.github.io/physical-ai-absolute-beginners/
+
+- 54 slides in 13 sections, timed to 60 minutes ([OUTLINE.md](OUTLINE.md), [speaker-notes.md](speaker-notes.md))
+- 28 robot videos, each checked to be embeddable, 22 of them from official company channels ([data/videos.json](data/videos.json))
+- 8 interactive demos: Digital-or-Physical quiz, Sense→Think→Act, pixels, object detection, robot arm (inverse kinematics), imitation learning, reinforcement learning, sim-to-real, and VLA (vision-language-action)
+- Interactive pages for the industry, jobs and skills:
+  - map of 44 companies, 13 of them Indian, each with its source
+  - valuation and funding charts
+  - 12 career cards
+  - a skill tree linked to free courses
+
+No build step, no framework, no tracking. It's plain HTML, CSS and JavaScript.
+
+## Run it locally
+
+```bash
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000. Opening `index.html` straight from disk won't work, because the browser blocks `fetch()` of the data files.
+
+## Presenting
+
+| Key | Action |
+|-----|--------|
+| → / Space / PageDown (clicker) | Next slide |
+| ← / PageUp | Previous slide |
+| **S** | Opens the presenter window with notes, the next slide, a timer, and the time each section should end. It stays in sync with the main window. |
+| **O** | Overview of all slides |
+| **T** | Show or hide the timer on the main screen |
+| **F** | Fullscreen |
+| **R** | Read mode: one scrolling page with notes and a table of contents |
+
+Each slide has its own link, for example `#s6-4` for the reinforcement learning demo. Add `?read` to the URL to open in read mode.
+
+## Pre-talk checklist
+
+- [ ] Test the venue internet and open the site on the venue computer.
+- [ ] In `data/videos.json`, set `start`/`end` seconds for each clip so each plays 20–60 s.
+- [ ] Find the Optimus timestamp in the Tesla shareholder-meeting video (`HuN0vGI3xok`), or swap in another clip.
+- [ ] Click through every video once on the venue network so it's cached.
+- [ ] Backup: print to PDF in read mode (Ctrl+P). Demos won't work in the PDF, but the slides will.
+- [ ] Test the clicker (it sends PageUp/PageDown).
+- [ ] Open the presenter window (S) on your laptop screen and the main window on the projector.
+- [ ] Fill in `{{YOUR_NAME}}`, `{{EVENT}}` and `{{DATE}}` on slide 1.3.
+- [ ] Re-check the valuations in `data/companies.json` the week of the talk.
+
+## Publish to GitHub Pages
+
+```bash
+git init && git add . && git commit -m "Physical AI for Absolute Beginners talk"
+gh repo create physical-ai-absolute-beginners --public --source . --push
+gh api -X POST repos/runtimerobotics/physical-ai-absolute-beginners/pages -f "source[branch]=main" -f "source[path]=/"
+```
+
+Make the QR code (optional; until you do, the slides show the URL as text):
+
+```bash
+npx qrcode -t svg -o assets/qr.svg "https://runtimerobotics.github.io/physical-ai-absolute-beginners/"
+```
+
+## Editing
+
+- **Slides and notes:** `index.html`. Each slide is a `<section class="slide">` with an `<aside class="notes">`. After editing the notes, regenerate `speaker-notes.md`.
+- **Videos:** add an `id` to `data/videos.json`, then put `<figure class="yt" data-v="ID"></figure>` on a slide.
+- **Data:** `data/companies.json`, `market.json`, `careers.json` and `skills.json`. Every figure has a source and a date.
+- **Demos:** `js/demos/<name>.js` default-exports `init(el)`. Mount one with `<div class="demo" data-demo="name"></div>`.
+- **Tests:** `node tests/demos.test.mjs` checks the demo maths (inverse kinematics, Q-learning, imitation, sim-to-real).
+
+## Licence
+
+Code: MIT. Text, diagrams and demos: CC BY 4.0. Videos are embedded from YouTube and belong to their owners. See the credits slide (`#s13-3`).

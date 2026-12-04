@@ -1,0 +1,132 @@
+{
+  "as_of": "2026-12-04",
+  "funding": [
+    {
+      "metric": "Robotics startup VC, Q3 2026",
+      "value_usd_b": 9.9,
+      "compare": "Q3 2025: $4.3B (+185%)",
+      "source_org": "Crunchbase (via secondary report)",
+      "source": "https://www.tryplox.com/news/q3-2026-robotics-startup-funding-physical-ai",
+      "verify": "Read the original Crunchbase News article before the talk"
+    },
+    {
+      "metric": "Robotics startup VC, 2026 to mid-June",
+      "value_usd_b": 18.8,
+      "compare": "All of 2025: ~$15B",
+      "source_org": "Crunchbase (via secondary report)",
+      "source": "https://valueaddvc.com/pulse/robotics-startups-record-venture-funding-2026-embodied-ai"
+    },
+    {
+      "metric": "Broad 'physical AI' VC, H1 2026 (incl. autonomous vehicles)",
+      "value_usd_b": 47.4,
+      "compare": "521 deals; Waymo's ~$16B round ≈ 1/3 of it",
+      "source_org": "secondary aggregator",
+      "source": "https://blog.mean.ceo/physical-ai-startup-statistics/"
+    }
+  ],
+  "forecasts": [
+    {
+      "who": "Goldman Sachs",
+      "what": "Humanoid robot market by 2035",
+      "value_usd_b": 38,
+      "range": "blue-sky up to $154B; ~1.4M units shipped",
+      "published": "2024-02",
+      "source": "https://www.goldmansachs.com/insights/articles/the-global-market-for-robots-could-reach-38-billion-by-2035"
+    },
+    {
+      "who": "Morgan Stanley",
+      "what": "Humanoid ecosystem by 2050 (long-range scenario)",
+      "value_usd_b": 5000,
+      "range": "~1B robots in operation",
+      "published": "2025",
+      "source": "https://blog.robozaps.com/b/market-size-for-humanoid-robots",
+      "verify": "secondary source; find Morgan Stanley's own page"
+    },
+    {
+      "who": "Interact Analysis vs Macquarie",
+      "what": "2035 forecasts disagree widely",
+      "range": "$15B to $139B",
+      "source": "https://www.physicalaijournal.org/post/humanoid-market-forecast-2030-2035"
+    }
+  ],
+  "talking_point": "Forecasts disagree by 10x. Nobody knows the exact number. Everyone agrees it is growing fast.",
+  "india": {
+    "funding_2026": [
+      {
+        "metric": "Indian physical AI startup funding, 2026 YTD",
+        "value_usd_m": 155,
+        "deals": 31,
+        "source": "https://entrackr.com/report/indian-physical-ai-attracts-155-mn-in-2026-as-robotics-real-world-data-gain-traction-12210766"
+      },
+      {
+        "metric": "Indian & India-linked robotics rounds, 2026",
+        "value_usd_m": 230,
+        "deals": 9,
+        "note": "different scope from Entrackr",
+        "source": "https://startupfeed.in/india-robotics-funding-2026-tracker/"
+      }
+    ],
+    "ecosystem": {
+      "robotics_companies": "~250",
+      "ai_companies": "2,000+",
+      "source": "https://www.counterpointresearch.com/",
+      "verify": "Find the report 'India could become world's training ground for physical AI' on Counterpoint's site; the URL from search was broken"
+    },
+    "policy": [
+      {
+        "item": "Draft National Strategy on Robotics (MeitY), 2023; revised draft Feb 2024; focus: manufacturing, agriculture, healthcare, national security",
+        "source": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1967486"
+      },
+      {
+        "item": "Feb 2026 PSA-chaired meeting: shift to 'embodied intelligence', proposed National Robotics Mission linked to IndiaAI and India Semiconductor Missions (proposed, not yet funded)",
+        "source": "https://www.dqindia.com/news/india-outlines-strategic-roadmap-for-self-reliant-robotics-and-physical-ai-11074671"
+      },
+      {
+        "item": "Office of the PSA 'Vigyan Dhara: Physical AI' report, Aug 2026",
+        "source": "https://psa.gov.in/CMS/web/sites/default/files/2026-08/Vigyan%20Dhara%20-%20Physical%20AI%20%28August%202026%29.pdf"
+      }
+    ],
+    "talking_point": "India is a tiny slice of global robotics money today (~$155-230M vs ~$19B+ globally) - that gap is the opportunity. India is also becoming a 'training ground' for robot data."
+  },
+  "charts": {
+    "robotics_vc_q3": {
+      "title": "Global robotics startup venture funding, Q3 (US$ billions)",
+      "source": "https://www.tryplox.com/news/q3-2026-robotics-startup-funding-physical-ai",
+      "source_org": "Crunchbase via secondary report",
+      "rows": [
+        {
+          "label": "Q3 2025",
+          "value": 4.3
+        },
+        {
+          "label": "Q3 2026",
+          "value": 9.9
+        }
+      ]
+    },
+    "forecast_2035": {
+      "title": "Humanoid robot market forecasts for 2035 (US$ billions) — they disagree 10×",
+      "source": "https://www.physicalaijournal.org/post/humanoid-market-forecast-2030-2035",
+      "rows": [
+        {
+          "label": "Interact Analysis",
+          "value": 15
+        },
+        {
+          "label": "Goldman Sachs (base)",
+          "value": 38,
+          "source": "https://www.goldmansachs.com/insights/articles/the-global-market-for-robots-could-reach-38-billion-by-2035"
+        },
+        {
+          "label": "Macquarie",
+          "value": 139
+        },
+        {
+          "label": "Goldman Sachs (blue-sky)",
+          "value": 154,
+          "source": "https://www.goldmansachs.com/insights/articles/the-global-market-for-robots-could-reach-38-billion-by-2035"
+        }
+      ]
+    }
+  }
+}

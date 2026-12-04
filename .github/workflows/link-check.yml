@@ -1,0 +1,28 @@
+name: Check links and videos
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # weekly: videos and sources disappear
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links in docs and data
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 2 --timeout 30 --accept 200,206,403,406,429,999 --exclude 'abb\.com|businesswire\.com|fftai\.com' --exclude-path node_modules './**/*.md' './data/*.json' './index.html'
+          fail: true
+      - name: Check every YouTube video still exists and is embeddable
+        run: |
+          fail=0
+          for id in $(jq -r '.videos[].id' data/videos.json); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=$id&format=json")
+            [ "$code" = 200 ] || { echo "::error::Video $id returned $code"; fail=1; }
+          done
+          exit $fail
+      - name: Demo logic self-check
+        run: node tests/demos.test.mjs
