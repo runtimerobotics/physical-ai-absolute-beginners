@@ -10,7 +10,8 @@ const channel = !isEmbed && 'BroadcastChannel' in window ? new BroadcastChannel(
 // Planned end time (minutes) of each section, from OUTLINE.md.
 const DUE = { 1: 3, 2: 9, 3: 12, 4: 14, 5: 23, 6: 27, 7: 41, 8: 45, 9: 50, 10: 55, 11: 57, 12: 60 };
 // Extra slides (.optional) are skipped by → / ← when this is on (X key or the Extras chip). On by default: the live talk is 60 minutes.
-let skipOptional = localStorage.getItem('skipOptional') !== '0';
+// New key: the old 'skipOptional' value was written on every visit, so it can't tell a real choice from the old default.
+let skipOptional = localStorage.getItem('extrasShown') !== '1';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const titleOf = (s) => s.dataset.title || s.querySelector('h1,h2')?.textContent.trim() || s.id;
@@ -185,9 +186,9 @@ function renderCounter() {
   $('#current-slide').textContent = useLive ? live.indexOf(s) + 1 : index + 1;
   $('#total-slides').textContent = useLive ? live.length : slides.length;
 }
-function setSkipOptional(on) {
+function setSkipOptional(on, remember = true) {
   skipOptional = on;
-  localStorage.setItem('skipOptional', on ? '1' : '0');
+  if (remember) localStorage.setItem('extrasShown', on ? '0' : '1');
   document.body.classList.toggle('skip-optional', on);
   $('#btn-opt').textContent = on ? 'Extras: hidden' : 'Extras: shown';
   if (slides[index]) renderCounter();
@@ -226,7 +227,7 @@ $('#close-help').addEventListener('click', () => toggleHelp(false));
 $('#btn-help').addEventListener('click', () => toggleHelp());
 $('#btn-read').addEventListener('click', () => toggleRead());
 $('#btn-opt').addEventListener('click', () => setSkipOptional(!skipOptional));
-setSkipOptional(skipOptional);
+setSkipOptional(skipOptional, false);
 function fullscreen() { document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.(); }
 
 // ---------- keyboard ----------
