@@ -8,7 +8,7 @@ const isPresenter = params.has('presenter');
 const isEmbed = params.has('embed'); // the presenter window's preview frames
 const channel = !isEmbed && 'BroadcastChannel' in window ? new BroadcastChannel('physical-ai-talk') : null;
 // Planned end time (minutes) of each section, from OUTLINE.md.
-const DUE = { 1: 3, 2: 9, 3: 12, 4: 14, 5: 23, 6: 27, 7: 41, 8: 45, 9: 50, 10: 55, 11: 57, 12: 60 };
+const DUE = { 1: 3, 2: 10, 3: 13, 4: 15, 5: 25, 6: 29, 7: 44, 8: 46, 9: 50, 10: 55, 11: 58, 12: 60 };
 // Extra slides (.optional) are skipped by → / ← when this is on (X key or the Extras chip). On by default: the live talk is 60 minutes.
 // New key: the old 'skipOptional' value was written on every visit, so it can't tell a real choice from the old default.
 let skipOptional = localStorage.getItem('extrasShown') !== '1';

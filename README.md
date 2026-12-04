@@ -6,7 +6,7 @@ A 60-minute interactive talk on how robots learn to **see, think and move**. It'
 
 **Live site:** https://runtimerobotics.github.io/physical-ai-absolute-beginners/
 
-- A 60-minute talk: **45 live slides** in 12 chapters, plus 42 **extra** slides (deeper theory, technology, more videos and demos) that are hidden while presenting and always shown in read mode ([speaker-notes.md](speaker-notes.md))
+- A 60-minute talk: **47 live slides** in 12 chapters, plus 40 **extra** slides (deeper theory, technology, more videos and demos) that are hidden while presenting and always shown in read mode ([speaker-notes.md](speaker-notes.md))
 - 34 robot videos, each checked to be embeddable — including the full LeRobot loop on video (record a dataset → train → test) from Hugging Face and Seeed Studio ([data/videos.json](data/videos.json))
 - Traditional robotics vs Physical AI: a side-by-side comparison, the same task coded both ways, and a "move the cup" demo
 - Optional beginner theory: how AI learns, four types of learning, how a neural network sees, rewards and generalisation, tokens and transformers, pre-training vs fine-tuning, and a glossary of key terms
@@ -61,7 +61,7 @@ Each slide has its own link, for example `#s5-5` for the reinforcement learning 
 - [ ] Backup: print to PDF in read mode (Ctrl+P). Demos won't work in the PDF, but the slides will.
 - [ ] Test the clicker (it sends PageUp/PageDown).
 - [ ] Open the presenter window (S) on your laptop screen and the main window on the projector.
-- [ ] Check the top bar says "Extras: hidden" (the default) so the live talk is the 45-slide, 60-minute version.
+- [ ] Check the top bar says "Extras: hidden" (the default) so the live talk is the 47-slide, 60-minute version.
 - [ ] Re-check the valuations in `data/companies.json` the week of the talk.
 
 ## Publish to GitHub Pages

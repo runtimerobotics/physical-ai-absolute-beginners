@@ -7,16 +7,16 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
 ## 1. Welcome — ends at 3:00
 
 - **1. Physical AI for Absolute Beginners**  
-  Introduce yourself in one sentence. Point at the address: "Everything is on this website — every video and every demo. You can play with it later on your phone." Then press → for the opening montage.
+  Introduce yourself in one sentence. Point at the address: "Everything is on this website — every video and every demo. You can play with it later on your phone." The 3D arm on the right is doing a pick-and-place — the task this whole talk builds towards (drag it to rotate). Then press → for the opening montage.
 - **2. Robots just got real**  
   Don't talk. Play 2–3 of these for ~15 seconds each: Figure 03 at the Las Vegas F1, Unitree kung fu, Atlas, Digit 5. Let the room react.
   If videos fail: say "Imagine a humanoid robot doing kung fu on stage — that happened in October" and move on.
 - **3. Most of this wasn't possible three years ago.** *(extra)*  
   Ask for hands. Then: "If you used a washing machine, a lift, or a car with automatic braking — you met a robot. Today we'll see why robots are suddenly getting so much smarter."
-- **4. Today's journey**  
+- **4. Today's journey** *(extra)*  
   "No maths. No code. If you can play a video game, you can follow today." Promise one thing they can do this week, at the end.
 
-## 2. What is Physical AI? — ends at 9:00
+## 2. What is Physical AI? — ends at 10:00
 
 - **5. What is Physical AI?**  
   Transition: "So what exactly is Physical AI?" This chapter sets up the one idea everything else hangs on: AI that acts in the real world — and how that differs from traditional, hand-programmed robots. The move-the-cup demo is the moment it clicks.
@@ -30,7 +30,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
   Physical AI = AI with a body. That's why it is harder: the real world is messy, and mistakes have physical consequences. NVIDIA calls this "the next wave of AI".
 - **10. Traditional robotics vs Physical AI**  
   This is the key idea of the talk. Traditional robots are brilliant in factories because nothing changes. Physical AI is about robots that cope when things DO change. Click through row by row. End with: real robots today use both — a learned brain on top of classical, predictable control and safety.
-- **11. Same task, two ways** *(extra)*  
+- **11. Same task, two ways**  
   No need to read the code — point at the shape. Left: every number is decided by a person, so if the cup moves, it fails. Right: the code is tiny; the "intelligence" lives in the trained policy, which looks at the camera every cycle. Next slide: try it.
 - **12. Try it: move the cup**  
   Run the traditional robot first: it works. Drag the cup somewhere else and run it again: it grabs thin air. Then run the Physical AI robot: it looks, finds the cup and picks it up. Ask: "Which one would you want in your kitchen? Which one in a car factory?"
@@ -41,7 +41,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
   Read each card aloud and let the audience shout. Trick ones: robot vacuum (physical), Google Translate (digital), surgical robot (physical).
   If the demo fails: just read the list and ask for hands.
 
-## 3. Sense → Think → Act — ends at 12:00
+## 3. Sense → Think → Act — ends at 13:00
 
 - **15. Sense → Think → Act**  
   "You do this when you catch a ball: your eyes see it (sense), your brain predicts where it goes (think), your hands move (act) — many times a second." Robots run this loop 100s of times per second.
@@ -59,7 +59,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
   Drag the orange box in front of the robot. Watch Sense → Think → Act light up. Slow it down with the slider to show each step.
   If the demo fails: describe it — "the robot measures the distance, decides to change lane, then steers".
 
-## 4. How robots see — ends at 14:00
+## 4. How robots see — ends at 15:00
 
 - **22. How robots see**  
   Transition: "First, how does a robot see?" Short chapter: the hard part of seeing — working in a home the robot has never visited. Object detection and how a network sees are extra slides for self-study.
@@ -70,7 +70,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
 - **25. Seeing in a home it has never visited**  
   Figure tested its robot in 30 homes it had never seen. "Generalisation" — working somewhere new — is the hardest problem in robotics.
 
-## 5. How robots learn — ends at 23:00
+## 5. How robots learn — ends at 25:00
 
 - **26. How robots learn**  
   Transition: "This is the part that changed everything in the last three years."
@@ -81,7 +81,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
   Real robots learn this way from humans controlling them remotely (teleoperation). In India, robot data collection is becoming a job.
 - **29. Robots learning chores**  
   Physical Intelligence's robot folds clothes it has never seen, for 2.5 hours non-stop. Laundry is a famous "impossible" robot task.
-- **30. Where robot training data comes from** *(extra)*  
+- **30. Where robot training data comes from**  
   This is why companies pay people to teleoperate robots for hours and share datasets like Open X-Embodiment. It's also an opportunity for India: data collection and annotation centres for robotics are growing.
 - **31. Reinforcement learning: trial, error, reward**  
   Press "Train 1 episode" a few times — it wanders randomly. Then "Train 100" and watch the reward chart climb. Then "Run best". Like training a dog with treats: good action → reward.
@@ -93,7 +93,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
 - **34. Starting to learn on its own** *(extra)*  
   1X's home robot NEO collecting its own experience. The goal: robots that keep improving after they're delivered, like phone updates.
 
-## 6. Simulation & digital twins — ends at 27:00
+## 6. Simulation & digital twins — ends at 29:00
 
 - **35. Simulation & digital twins**  
   Transition: "Where do robots get all that practice?" Simulation lets thousands of robots practise at once; the sim-to-real demo shows why randomising the simulator matters. World models are the newest twist.
@@ -108,7 +108,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
 - **40. Worlds made by AI** *(extra)*  
   Now the example: NVIDIA Cosmos generating realistic training videos and worlds so robots can practise situations that are rare or dangerous in real life. Play about 45 seconds. Link forward: these generated worlds are the middle layer of the GR00T "data pyramid" in the next chapter.
 
-## 7. Robot foundation models — ends at 41:00
+## 7. Robot foundation models — ends at 44:00
 
 - **41. Robot foundation models**  
   Transition: "Put it all together and you get one brain for many robots."
@@ -122,7 +122,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
   Pick a command and press Run. The camera image and your words go in, the model outputs action steps that move the arm. Same idea as ChatGPT predicting the next word — but it predicts the next movement.
 - **46. Tokens and transformers** *(extra)*  
   The transformer is the engine inside ChatGPT, Gemini and the robot foundation models. "Attention" is the key trick: it lets the model connect the word "cup" to the right part of the camera image.
-- **47. Pre-training vs fine-tuning** *(extra)*  
+- **47. Pre-training vs fine-tuning**  
   This is why open foundation models matter for India: a small team doesn't need to train from scratch — it fine-tunes an open model on its own robot and task.
 - **48. Inside a VLA** *(extra)*  
   The same four stages as the illustration, with the technical names for self-study. Walk the four boxes with the clicker. Key ideas: (1) a VLA reuses a model that already learned about the world from the web; (2) "action chunking": predicting several future steps at once makes motion smooth; (3) many designs split a slow "thinking" part from a fast "moving" part (NVIDIA calls them System 2 and System 1). The robot data usually comes from people teleoperating robots — the data-collection job from the careers section.
@@ -151,11 +151,11 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
 - **60. Where ROS 2 fits**  
   Key message: the AI model is not the whole robot. ROS 2 is the plumbing that connects sensors, the AI, safety-critical planners and motor control — and it's what most robotics companies hire for. ROS 2 Jazzy is the current long-term-support release (supported until 2029). rosbag2 recordings are a common source of training data for robot learning.
 
-## 8. Latest robots — ends at 45:00
+## 8. Latest robots — ends at 46:00
 
 - **61. Latest robots**  
-  Transition: "Let's look at who is actually building these." Keep this chapter fast — pick two or three clips from the gallery and end with the hype check so the audience can judge any robot video they see later.
-- **62. Robot gallery**  
+  Transition: "You will see robot videos everywhere after today — here is how to judge them." One slide live: the Atlas clip and four questions. The robot gallery, humanoids at work and at home, and robot hands are extra slides for self-study.
+- **62. Robot gallery** *(extra)*  
   Pick 2–3 live depending on time: Figure's 2026 company update, Unitree's mass humanoid show, 1X's NEO factory (robots being built at scale), Tesla Optimus (shareholder meeting — check the timestamp before the talk), Digit working at GXO, and the full Unitree H2-X kung fu clip from the opening montage.
 - **63. Humanoids at work** *(extra)*  
   Agility's Digit moves totes in real warehouses. Boston Dynamics' Stretch robot has moved 50 million boxes. Robots in warehouses are not the future — they're now.
@@ -171,7 +171,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
 - **67. The industry & the money**  
   Transition: "Follow the money." This chapter is about who is building Physical AI and why investors care. Keep it light: the numbers change every month, and none of it is investment advice. The India slide is the one to slow down on.
 - **68. Who's building Physical AI?**  
-  Filter by "India" first — the audience will love seeing local names. Then "Humanoid robots". Badges show how reliable each figure is.
+  Keep this to about a minute: filter to "India", name three companies, move on — the full map is on the website for later. Badges show how reliable each figure is.
 - **69. The money: biggest valuations**  
   Figure AI: $39B — a company that didn't exist 5 years ago. Unitree's IPO in Shanghai: priced at about $9B, then shares jumped ~460% on day one. Hover a bar for source and date.
 - **70. Funding is exploding** *(extra)*  
@@ -198,7 +198,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
 - **79. Your first step this week**  
   Give one concrete action: "Tonight, open the Resources page and install one simulator." Prices are rough guides and change quickly — no one needs hardware to start. Job boards: Naukri, LinkedIn, Wellfound, Instahyre, Internshala.
 
-## 11. Uses, limits & ethics — ends at 57:00
+## 11. Uses, limits & ethics — ends at 58:00
 
 - **80. Uses, limits & ethics**  
   Transition: "Before we close — where this is already happening, and the hard questions." Two live slides: real deployments today, then safety, jobs, privacy and limits.
@@ -206,7 +206,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
   Walk the six cards quickly — the audience has already seen videos of most of these. Point out the India card: these are companies students in the room could work for. The order matters: roads and warehouses are already commercial, factories are in pilots, homes are just beginning. Ask: "Which one do you think arrives in India first?"
 - **82. What we still need to get right**  
   Balanced view: robots will take over dull, dirty and dangerous tasks first. The people who understand them will be in demand.
-- **83. Safety technology** *(extra)*  
+- **83. Safety technology**  
   Learned models can make surprising mistakes, so serious robots wrap them in classical, verifiable safety layers. This is another reason traditional robotics skills remain essential in the age of Physical AI.
 
 ## 12. Wrap-up — ends at 60:00
