@@ -35,3 +35,29 @@ for (const seed of [7, 100, 333]) { const d = makeDots(seed), w = [0.2, -0.5, 0.
 const { traditionalTarget, aiTarget, grabbed } = await import(root + '/js/demos/traditional.js');
 assert(grabbed(traditionalTarget(), { x: 250, y: 250 }) && !grabbed(traditionalTarget(), { x: 450, y: 250 }), 'traditional robot only grabs the cup at the programmed spot');
 assert(grabbed(aiTarget({ x: 450, y: 220 }), { x: 450, y: 220 }), 'Physical AI robot grabs the cup where it is');
+
+// --- technology demos ---
+const { stopDistance } = await import(root + '/js/demos/latency.js');
+assert(stopDistance(1.5, 0.1) < 4 && stopDistance(3, 1) > 4, 'latency: slow + quick brain stops in time; fast + slow brain crashes');
+assert(Math.abs(stopDistance(2, 0.5) - (1 + 4 / 6)) < 1e-9, 'latency: blind distance + braking distance formula');
+const { gearOut } = await import(root + '/js/demos/gears.js');
+const g1 = gearOut(1), g100 = gearOut(100);
+assert(g100.torque > 50 * g1.torque && g100.rpm === g1.rpm / 100, 'gears: 100:1 is much stronger and 100x slower');
+const { makePlanner, segmentFree, pathLength } = await import(root + '/js/demos/rrt.js');
+for (const seed of [1, 2, 99]) {
+  const P = makePlanner(seed); let k = 0; while (!P.grow() && k++ < 20000);
+  const ok = P.path && P.path.slice(1).every((q, i) => segmentFree(P.path[i], q));
+  const sm = P.smooth();
+  assert(ok && sm.slice(1).every((q, i) => segmentFree(sm[i], q)) && pathLength(sm) <= pathLength(P.path) + 1e-9, `RRT finds a collision-free path and smoothing shortens it (seed ${seed})`);
+}
+const { denoise, modes } = await import(root + '/js/demos/diffusion.js');
+const sides = new Set();
+for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+  const { frames, target } = denoise(seed);
+  const err = Math.max(...frames.at(-1).map((p, i) => Math.abs(p.y - target[i].y)));
+  sides.add(target === modes[0] ? 'over' : 'under');
+  if (seed === 1) assert(err < 6, `diffusion: final path settles on a demonstrated path (max error ${err.toFixed(1)} px)`);
+}
+assert(sides.size === 2, 'diffusion: different noise gives both valid paths (over and under)');
+const { minSqueeze } = await import(root + '/js/demos/grip.js');
+assert(minSqueeze(0.3, 0.9) < minSqueeze(0.3, 0.15) && Math.abs(minSqueeze(1, 0.5) - 9.81) < 1e-9, 'grip: grippy pads need less squeeze; m·g/(2μ)');

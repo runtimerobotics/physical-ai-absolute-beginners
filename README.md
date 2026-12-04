@@ -6,10 +6,11 @@ A 60-minute interactive talk on how robots learn to **see, think and move**. It'
 
 **Live site:** https://runtimerobotics.github.io/physical-ai-absolute-beginners/
 
-- 85 slides in 13 chapters: 72 for the live talk (timed to 60 minutes) plus 13 **optional theory** slides for beginners, skipped live with **X** and always shown in read mode ([OUTLINE.md](OUTLINE.md), [speaker-notes.md](speaker-notes.md))
+- 99 slides in 13 chapters: 72 for the live talk (timed to 60 minutes) plus 27 **optional** slides (13 beginner theory, 14 technology deep-dives), skipped live with **X** and always shown in read mode ([OUTLINE.md](OUTLINE.md), [speaker-notes.md](speaker-notes.md))
 - 28 robot videos, each checked to be embeddable, 22 of them from official company channels ([data/videos.json](data/videos.json))
 - Traditional robotics vs Physical AI: a side-by-side comparison, the same task coded both ways, and a "move the cup" demo
 - Optional beginner theory: how AI learns, four types of learning, open vs closed loop, PID, how a neural network sees, sensor fusion, forward vs inverse kinematics, coordinate frames, rewards and generalisation, physics engines, tokens and transformers, pre-training vs fine-tuning, and a glossary of key terms
+- Optional technology deep-dives: the Physical AI stack, inside the sensors, edge vs cloud compute, latency, SLAM, actuators and gears, motion planning (RRT), grasping, where training data comes from, parallel simulation training, world models, diffusion policies, and safety technology
 - Technical deep-dives: inside a VLA, VLA models you can name (RT-2, OpenVLA, π0, GR00T, Gemini Robotics, SmolVLA), LeRobot, where ROS 2 fits, and a toolbox of what to learn
 - 8 interactive demos: Digital-or-Physical quiz, Sense→Think→Act, pixels, object detection, robot arm (inverse kinematics), imitation learning, reinforcement learning, sim-to-real, and VLA (vision-language-action)
 - Interactive pages for the industry, jobs and skills:
@@ -82,7 +83,7 @@ npx qrcode -t svg -o assets/qr.svg "https://runtimerobotics.github.io/physical-a
 - **Videos:** add an `id` to `data/videos.json`, then put `<figure class="yt" data-v="ID"></figure>` on a slide.
 - **Data:** `data/companies.json`, `market.json`, `careers.json` and `skills.json`. Every figure has a source and a date.
 - **Demos:** `js/demos/<name>.js` default-exports `init(el)`. Mount one with `<div class="demo" data-demo="name"></div>`.
-- **Tests:** `node tests/demos.test.mjs` checks the demo maths (inverse kinematics, Q-learning, imitation, sim-to-real, PID, sensor fusion, perceptron, traditional vs AI pick).
+- **Tests:** `node tests/demos.test.mjs` checks the demo maths (inverse kinematics, Q-learning, imitation, sim-to-real, PID, sensor fusion, perceptron, traditional vs AI pick, latency, gears, RRT planning, diffusion, grip).
 
 ## Licence
 

@@ -212,7 +212,51 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Motors are the muscles. Each one gets a command many times per second: "turn 2 degrees". Batteries power everything — most humanoids run 2–4 hours per charge.</aside>
 </section>
 
-<section class="slide optional" id="s3-5" data-section="Sense → Think → Act" data-title="Feedback: open loop vs closed loop">
+<section class="slide optional" id="s3-5" data-section="Sense → Think → Act" data-title="The Physical AI technology stack">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · the big picture</p><h2>The Physical AI technology stack</h2></div>
+  <div class="layers">
+    <div data-step><b>🧠 Intelligence</b><span>Perception, planning and learned policies such as VLAs — decides <i>what</i> to do.</span></div>
+    <div data-step><b>🔁 Software</b><span>ROS 2, drivers, controllers and safety logic — connects everything and runs it reliably.</span></div>
+    <div data-step><b>💻 Compute</b><span>An edge computer on the robot (e.g. NVIDIA Jetson) + data-centre GPUs for training.</span></div>
+    <div data-step><b>🦾 Body</b><span>Actuators (motors + gears), sensors, battery and frame — what touches the real world.</span></div>
+    <div data-step><b>📊 Data</b><span>Demonstrations, simulation and logs from working robots — the fuel for learning.</span></div>
+  </div>
+  <aside class="notes">Use this as a map for the rest of the technology slides. Each layer is a career path of its own: AI researchers, robotics software engineers, embedded engineers, mechanical engineers, data teams. A weakness in any layer limits the whole robot.</aside>
+</section>
+
+<section class="slide optional" id="s3-6" data-section="Sense → Think → Act" data-title="Inside the sensors">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · sensing</p><h2>Inside the sensors</h2></div>
+  <table class="tool-table">
+    <tr><th>Sensor</th><th>How it works</th><th>Good at</th><th>Weak at</th></tr>
+    <tr data-step><td>📷 Camera</td><td>A chip of millions of tiny light sensors</td><td>Colour, texture, reading labels</td><td>Darkness, glare; no direct distance</td></tr>
+    <tr data-step><td>🌈 Depth camera</td><td>Two cameras (stereo), a projected dot pattern, or timed light pulses</td><td>3D shape at arm's length</td><td>Bright sun, shiny or clear objects</td></tr>
+    <tr data-step><td>📡 LiDAR</td><td>Laser pulses; distance = speed of light × time ÷ 2</td><td>Accurate distance all around, day or night</td><td>Costly; sees no colour</td></tr>
+    <tr data-step><td>🧭 IMU</td><td>Tiny accelerometers + gyroscopes on a chip</td><td>Tilt, turning, bumps — thousands of times a second</td><td>Drifts over time</td></tr>
+    <tr data-step><td>🔄 Encoder</td><td>Counts how far each motor or joint has turned</td><td>Exact joint angles</td><td>Knows nothing about the world</td></tr>
+    <tr data-step><td>✋ Force / tactile</td><td>Measures strain or pressure in the wrist or fingertips</td><td>Touch, grip force, bumping into things</td><td>Fragile; still expensive</td></tr>
+  </table>
+  <aside class="notes">No single sensor is enough — that's why robots fuse them (see the sensor fusion slide). Self-driving cars typically combine cameras, radar and sometimes LiDAR; humanoids rely mostly on cameras, joint encoders, an IMU and force sensing.</aside>
+</section>
+
+<section class="slide optional" id="s3-7" data-section="Sense → Think → Act" data-title="Edge vs cloud: where the thinking happens">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · compute</p><h2>Edge vs cloud: where the thinking happens</h2></div>
+  <div class="layers">
+    <div data-step><b>⚡ Motor control</b><span>~1,000 times a second · a small chip right next to each motor</span></div>
+    <div data-step><b>👀 Perception</b><span>~10–60 times a second · a GPU on the robot (e.g. NVIDIA Jetson Orin / Thor)</span></div>
+    <div data-step><b>🧠 Planning &amp; AI policy</b><span>~1–50 times a second · on-robot GPU; big VLAs split into a slow "thinker" and a fast "doer"</span></div>
+    <div data-step><b>☁️ Training</b><span>Hours to weeks · data-centre GPUs; the trained model is then copied to the robot</span></div>
+  </div>
+  <p class="big" style="margin-top:24px" data-step>Rule of thumb: the faster the loop, the closer to the hardware it must run.</p>
+  <aside class="notes">Why not run everything in the cloud? Network delay and dropouts. A robot can't wait for Wi-Fi to decide whether to stop. The cloud is for training and heavy, non-urgent work. Next slide shows why delay matters.</aside>
+</section>
+
+<section class="slide optional" id="s3-8" data-section="Sense → Think → Act" data-title="Why speed matters: latency">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · compute</p><h2>Why speed matters: latency</h2></div>
+  <div class="demo" data-demo="latency"></div>
+  <aside class="notes">Start at 1.5 m/s with 100 ms: it stops in time. Raise the delay to 1 second, or the speed to 3 m/s: it crashes. This is why self-driving cars and humanoids carry powerful computers onboard, and why the slowest part of a VLA can't be in charge of emergency stops.</aside>
+</section>
+
+<section class="slide optional" id="s3-9" data-section="Sense → Think → Act" data-title="Feedback: open loop vs closed loop">
   <div class="slide-head"><p class="eyebrow">Optional · theory · control</p><h2>Feedback: open loop vs closed loop</h2></div>
   <div class="cols-2">
     <div class="card" data-step><div class="emoji">🍞</div><h3>Open loop: no checking</h3><p>A toaster runs a timer and hopes for the best. Robot: "drive forward for 2 seconds". A slope or a slippery floor and it ends up in the wrong place — and never knows.</p></div>
@@ -222,20 +266,20 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Almost every robot motor runs a closed loop. The faster the loop, the better the robot copes with surprises. Next slide shows the most common closed-loop recipe: PID.</aside>
 </section>
 
-<section class="slide optional" id="s3-6" data-section="Sense → Think → Act" data-title="PID control in plain words">
+<section class="slide optional" id="s3-10" data-section="Sense → Think → Act" data-title="PID control in plain words">
   <div class="slide-head"><p class="eyebrow">Optional · theory · control</p><h2>PID control in plain words</h2></div>
   <div class="demo" data-demo="pid"></div>
   <aside class="notes">Press "P only": it overshoots and stops short of the target because something keeps pushing against it (like a slope). Press "PD": D acts like a brake, no more overshoot. Press "PID": I notices the error that never goes away and removes it. PID is decades old and still inside drones, cruise control, robot joints and 3D printers.</aside>
 </section>
 
-<section class="slide" id="s3-7" data-section="Sense → Think → Act" data-title="Try it: be the obstacle">
+<section class="slide" id="s3-11" data-section="Sense → Think → Act" data-title="Try it: be the obstacle">
   <div class="slide-head"><p class="eyebrow">Sense → Think → Act · try it</p><h2>Try it: be the obstacle</h2></div>
   <div class="demo" data-demo="sta"></div>
   <aside class="notes">Drag the orange box in front of the robot. Watch Sense → Think → Act light up. Slow it down with the slider to show each step.
   If the demo fails: describe it — "the robot measures the distance, decides to change lane, then steers".</aside>
 </section>
 
-<section class="slide" id="s3-8" data-section="Sense → Think → Act" data-title="Is it really thinking by itself?">
+<section class="slide" id="s3-12" data-section="Sense → Think → Act" data-title="Is it really thinking by itself?">
   <div class="slide-head"><p class="eyebrow">Sense → Think → Act · autonomy</p><h2>Is it really thinking by itself?</h2></div>
   <figure class="yt vid-1" data-v="q2rR_aXjqnI"></figure>
   <aside class="notes">Many robot videos are partly remote-controlled ("teleoperated") by a human. That's normal for collecting training data — but be a critical viewer. Look for words like "autonomous" or "1x speed".</aside>
@@ -289,7 +333,20 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Every sensor lies a little, in its own way. Untick sensors to show each one alone, then show the fused line. Real robots fuse camera, LiDAR, wheel odometry and the IMU — often with a Kalman filter, a smarter version of this idea. Self-driving cars and phone GPS do the same.</aside>
 </section>
 
-<section class="slide" id="s4-6" data-section="How robots see" data-title="Seeing in a home it has never visited">
+<section class="slide optional" id="s4-6" data-section="How robots see" data-title="SLAM: map and find yourself at once">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · navigation</p><h2>SLAM: map and find yourself at once</h2></div>
+  <div class="pipeline">
+    <div data-step><span class="k">1</span><h3>📡 Scan</h3><p>LiDAR or cameras see walls, corners and features.</p></div>
+    <div data-step><span class="k">2</span><h3>🧩 Match</h3><p>Compare with the map so far to work out how the robot moved.</p></div>
+    <div data-step><span class="k">3</span><h3>🗺️ Update</h3><p>Add the new walls to the map and correct the robot's position.</p></div>
+    <div data-step><span class="k">4</span><h3>🔁 Loop closure</h3><p>Recognise a place seen before — and fix the drift built up on the way.</p></div>
+  </div>
+  <p class="big" style="margin-top:28px" data-step>A chicken-and-egg problem: you need a map to know where you are, and your position to build the map. SLAM solves both together.</p>
+  <p class="src" style="margin-top:14px" data-step>Tools: slam_toolbox + Nav2 (ROS 2), Cartographer, ORB-SLAM3 (cameras). Robot vacuums use it in your home.</p>
+  <aside class="notes">SLAM = Simultaneous Localisation And Mapping. Ask: "How do you find your way in a new building?" — you notice landmarks and remember them. Loop closure is the "oh, I've been here before" moment. Every warehouse robot and robot vacuum runs some form of SLAM.</aside>
+</section>
+
+<section class="slide" id="s4-7" data-section="How robots see" data-title="Seeing in a home it has never visited">
   <div class="slide-head"><p class="eyebrow">How robots see · new places</p><h2>Seeing in a home it has never visited</h2></div>
   <figure class="yt vid-1" data-v="lJpM_2a1zrE"></figure>
   <aside class="notes">Figure tested its robot in 30 homes it had never seen. "Generalisation" — working somewhere new — is the hardest problem in robotics.</aside>
@@ -312,14 +369,32 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Ask everyone to wave: shoulder, elbow, wrist all moving together. More DoF = more flexible, but harder to control.</aside>
 </section>
 
-<section class="slide" id="s5-2" data-section="How robots move" data-title="Move the arm">
+<section class="slide optional" id="s5-2" data-section="How robots move" data-title="Actuators: the robot's muscles">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · actuators</p><h2>Actuators: the robot's muscles</h2></div>
+  <div class="cols">
+    <div class="card" data-step><div class="emoji">⚡</div><h3>Electric motors</h3><p>Brushless (BLDC) motors: efficient, precise, quiet. Most new robots, including the electric Atlas.</p></div>
+    <div class="card" data-step><div class="emoji">⚙️</div><h3>Gearboxes</h3><p>Planetary (compact) and harmonic drives (no wobble, huge ratios) for robot arms.</p></div>
+    <div class="card" data-step><div class="emoji">🦵</div><h3>Quasi-direct drive</h3><p>A low gear ratio so legs can "feel" the ground and absorb bumps — used in many legged robots.</p></div>
+    <div class="card" data-step><div class="emoji">💧</div><h3>Hydraulics</h3><p>Huge power but heavy, noisy and leaky — the original Atlas used them.</p></div>
+    <div class="card" data-step><div class="emoji">🪢</div><h3>Springs &amp; tendons</h3><p>A spring or cable in the drive gives soft, safe touch — common in robot hands.</p></div>
+  </div>
+  <aside class="notes">Key trade-off: strength vs speed vs weight vs cost. Humanoid hands are hard because 20+ actuators must fit in the space of a human hand. Next slide: why gears matter.</aside>
+</section>
+
+<section class="slide optional" id="s5-3" data-section="How robots move" data-title="Gears: trading speed for strength">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · actuators</p><h2>Gears: trading speed for strength</h2></div>
+  <div class="demo" data-demo="gears"></div>
+  <aside class="notes">Try 1:1 — the motor alone can barely hold anything. 100:1 holds a lot but moves slowly. Like bicycle gears: low gear to climb a hill, high gear for speed. Legged robots pick low ratios so a bump can push the leg back (backdrivable) instead of breaking the gearbox.</aside>
+</section>
+
+<section class="slide" id="s5-4" data-section="How robots move" data-title="Move the arm">
   <div class="slide-head"><p class="eyebrow">How robots move · try it</p><h2>Move the arm</h2></div>
   <div class="demo" data-demo="arm"></div>
   <aside class="notes">Drag the target. The robot calculates the joint angles for you — this is called inverse kinematics: "I want my hand HERE, what angles do I need?"
   Keyboard: focus the canvas and use arrow keys.</aside>
 </section>
 
-<section class="slide optional" id="s5-3" data-section="How robots move" data-title="Forward vs inverse kinematics">
+<section class="slide optional" id="s5-5" data-section="How robots move" data-title="Forward vs inverse kinematics">
   <div class="slide-head"><p class="eyebrow">Optional · theory · motion</p><h2>Forward vs inverse kinematics</h2></div>
   <div class="cols-2">
     <div class="card" data-step><div class="emoji">➡️</div><h3>Forward kinematics</h3><p><b>"My joints are at these angles — where is my hand?"</b><br>Always exactly one answer. Easy: add up the arm segments one by one.</p></div>
@@ -329,7 +404,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Touch your nose: your brain solves inverse kinematics without thinking. For a 7-joint robot arm there are infinitely many ways to reach the same point — the planner picks a good one.</aside>
 </section>
 
-<section class="slide optional" id="s5-4" data-section="How robots move" data-title="Coordinate frames: where is everything?">
+<section class="slide optional" id="s5-6" data-section="How robots move" data-title="Coordinate frames: where is everything?">
   <div class="slide-head"><p class="eyebrow">Optional · theory · geometry</p><h2>Coordinate frames: where is everything?</h2></div>
   <div class="layers">
     <div data-step><b>🗺️ map</b><span>The room or building — fixed.</span></div>
@@ -342,7 +417,13 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Each part of the robot has its own "here", like each person describing directions from where they stand. A frame tree keeps track of how they connect, so the arm can reach a cup that the camera saw. This is the same TF2 covered in the ROS 2 workshop.</aside>
 </section>
 
-<section class="slide" id="s5-5" data-section="How robots move" data-title="Hands are the hardest part">
+<section class="slide optional" id="s5-7" data-section="How robots move" data-title="Motion planning: finding a safe path">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · planning</p><h2>Motion planning: finding a safe path</h2></div>
+  <div class="demo" data-demo="rrt"></div>
+  <aside class="notes">Press Plan a few times — each time it's a different random tree, a different path. That's sampling-based planning (RRT). For an arm, the "map" isn't the room — it's the space of all joint angles, where every point is an arm pose and walls are poses that would collide. MoveIt 2 uses planners like RRT-Connect from the OMPL library, then smooths and times the path.</aside>
+</section>
+
+<section class="slide" id="s5-8" data-section="How robots move" data-title="Hands are the hardest part">
   <div class="slide-head"><p class="eyebrow">How robots move · hands</p><h2>Hands are the hardest part</h2></div>
   <div class="grid-v">
     <figure class="yt" data-v="LAT2RIKjhTo"></figure>
@@ -351,7 +432,13 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Holding an egg vs a hammer needs very different force. Hands need many motors in a tiny space plus touch sensors.</aside>
 </section>
 
-<section class="slide" id="s5-6" data-section="How robots move" data-title="Walking is falling… and catching yourself">
+<section class="slide optional" id="s5-9" data-section="How robots move" data-title="Grasping: hold without crushing">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · manipulation</p><h2>Grasping: hold without crushing</h2></div>
+  <div class="demo" data-demo="grip"></div>
+  <aside class="notes">Three common grippers: two-finger parallel jaws (simple, most arms), suction cups (boxes in warehouses), and multi-finger hands (humanoids — hardest). Choose the egg with rubber pads and find the sweet spot. Real grasping also needs vision to choose where to grab — neural networks now predict good grasp points from camera images.</aside>
+</section>
+
+<section class="slide" id="s5-10" data-section="How robots move" data-title="Walking is falling… and catching yourself">
   <div class="slide-head"><p class="eyebrow">How robots move · balance</p><h2>Walking is falling… and catching yourself</h2></div>
   <p class="big">Two legs = always balancing. The robot keeps its <strong>centre of mass</strong> over its feet, adjusting hundreds of times a second.</p>
   <aside class="notes">Stand on one leg: feel the tiny corrections in your ankle? Robots do the same with their IMU balance sensor and fast motors.</aside>
@@ -387,14 +474,27 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Physical Intelligence's robot folds clothes it has never seen, for 2.5 hours non-stop. Laundry is a famous "impossible" robot task.</aside>
 </section>
 
-<section class="slide" id="s6-4" data-section="How robots learn" data-title="Reinforcement learning: trial, error, reward">
+<section class="slide optional" id="s6-4" data-section="How robots learn" data-title="Where robot training data comes from">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · data</p><h2>Where robot training data comes from</h2></div>
+  <div class="cols">
+    <div class="card" data-step><div class="emoji">🥽</div><h3>Teleoperation</h3><p>A person drives the robot with VR or a leader arm. Best quality, but slow and costly.</p></div>
+    <div class="card" data-step><div class="emoji">✋</div><h3>Handheld grippers</h3><p>People do the task holding a camera-fitted gripper (e.g. UMI). Cheap — no robot needed.</p></div>
+    <div class="card" data-step><div class="emoji">🎥</div><h3>Human videos</h3><p>Huge amounts of people doing tasks — but no robot motor commands in them.</p></div>
+    <div class="card" data-step><div class="emoji">🎮</div><h3>Simulation</h3><p>Unlimited and cheap, but never quite like the real world.</p></div>
+    <div class="card" data-step><div class="emoji">🚚</div><h3>Robot fleets</h3><p>Robots already at work send back their experience to improve the model.</p></div>
+  </div>
+  <p class="big" style="margin-top:26px" data-step>ChatGPT learned from the internet. There is no "internet of robot actions" — <b>data is the bottleneck.</b></p>
+  <aside class="notes">This is why companies pay people to teleoperate robots for hours and share datasets like Open X-Embodiment. It's also an opportunity for India: data collection and annotation centres for robotics are growing.</aside>
+</section>
+
+<section class="slide" id="s6-5" data-section="How robots learn" data-title="Reinforcement learning: trial, error, reward">
   <div class="slide-head"><p class="eyebrow">How robots learn · reinforcement</p><h2>Reinforcement learning: trial, error, reward</h2></div>
   <div class="demo" data-demo="rl"></div>
   <aside class="notes">Press "Train 1 episode" a few times — it wanders randomly. Then "Train 100" and watch the reward chart climb. Then "Run best". Like training a dog with treats: good action → reward.
   If the demo fails: "imagine a robot trying a million times in a video game; each success gets points".</aside>
 </section>
 
-<section class="slide optional" id="s6-5" data-section="How robots learn" data-title="Rewards and generalisation">
+<section class="slide optional" id="s6-6" data-section="How robots learn" data-title="Rewards and generalisation">
   <div class="slide-head"><p class="eyebrow">Optional · theory · learning pitfalls</p><h2>Rewards and generalisation</h2></div>
   <div class="cols-2">
     <div class="card" data-step><div class="emoji">🎯</div><h3>Careful what you reward</h3><p>Reward: "don't drop the cup". The robot learns to <b>never pick it up</b>. Reinforcement learning finds loopholes — design rewards for what you <b>really</b> want.</p></div>
@@ -403,13 +503,13 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">These two problems explain most robot failures you'll see in videos. Generalisation — working somewhere new — is why companies collect huge, varied datasets and why foundation models matter.</aside>
 </section>
 
-<section class="slide" id="s6-6" data-section="How robots learn" data-title="Learning to move the whole body">
+<section class="slide" id="s6-7" data-section="How robots learn" data-title="Learning to move the whole body">
   <div class="slide-head"><p class="eyebrow">How robots learn · whole body</p><h2>Learning to move the whole body</h2></div>
   <figure class="yt vid-1" data-v="NL65Awuv8gU"></figure>
   <aside class="notes">Boston Dynamics combines classic control with reinforcement learning, trained in simulation, to make Atlas move smoothly.</aside>
 </section>
 
-<section class="slide" id="s6-7" data-section="How robots learn" data-title="Starting to learn on its own">
+<section class="slide" id="s6-8" data-section="How robots learn" data-title="Starting to learn on its own">
   <div class="slide-head"><p class="eyebrow">How robots learn · self-improvement</p><h2>Starting to learn on its own</h2></div>
   <figure class="yt vid-1" data-v="lS_z60kjVEk"></figure>
   <aside class="notes">1X's home robot NEO collecting its own experience. The goal: robots that keep improving after they're delivered, like phone updates.</aside>
@@ -445,16 +545,38 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">A simulator is a loop that predicts what happens next, thousands of times a second. Running thousands of simulated robots in parallel on a GPU is how robots get "years" of practice in a day. The sim-to-real gap comes from the things the engine gets slightly wrong — friction, soft objects, cables.</aside>
 </section>
 
-<section class="slide" id="s7-3" data-section="Simulation &amp; digital twins" data-title="The sim-to-real gap">
+<section class="slide optional" id="s7-3" data-section="Simulation &amp; digital twins" data-title="Training thousands of robots at once">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · simulation</p><h2>Training thousands of robots at once</h2></div>
+  <div class="pipeline">
+    <div data-step><span class="k">1</span><h3>🤖×4000</h3><p>GPU simulators (e.g. Isaac Lab, MuJoCo) run thousands of robot copies side by side.</p></div>
+    <div data-step><span class="k">2</span><h3>🎲 Randomise</h3><p>Every copy gets different friction, weights, lighting and delays.</p></div>
+    <div data-step><span class="k">3</span><h3>📈 Learn</h3><p>A reinforcement-learning algorithm (often PPO) improves one shared policy from all of them.</p></div>
+    <div data-step><span class="k">4</span><h3>🚀 Deploy</h3><p>Copy the policy to the real robot — then test carefully, step by step.</p></div>
+  </div>
+  <p class="big" style="margin-top:28px" data-step>This is how robots learn to walk: a lifetime of falls in simulation, before the first real step.</p>
+  <aside class="notes">Randomising everything (domain randomisation) is what makes the sim-to-real demo's robot B robust. The policy that walks a real humanoid is often trained this way in a few hours to days on GPUs.</aside>
+</section>
+
+<section class="slide" id="s7-4" data-section="Simulation &amp; digital twins" data-title="The sim-to-real gap">
   <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · try it</p><h2>The sim-to-real gap</h2></div>
   <div class="demo" data-demo="sim2real"></div>
   <aside class="notes">The "simple" robot learned one push strength in a perfect simulation. Slide "reality" up: friction changes, it misses. The "randomised" robot practised with many frictions and uses feedback — it still succeeds. That trick is called domain randomisation.</aside>
 </section>
 
-<section class="slide" id="s7-4" data-section="Simulation &amp; digital twins" data-title="Worlds made by AI">
+<section class="slide" id="s7-5" data-section="Simulation &amp; digital twins" data-title="Worlds made by AI">
   <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · world models</p><h2>Worlds made by AI</h2></div>
   <figure class="yt vid-1" data-v="sYLU40u9L-k"></figure>
   <aside class="notes">NVIDIA Cosmos generates realistic training videos and worlds ("world models") so robots can practise situations that are rare or dangerous in real life. Play a 45 s clip.</aside>
+</section>
+
+<section class="slide optional" id="s7-6" data-section="Simulation &amp; digital twins" data-title="World models: imagining the future">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · world models</p><h2>World models: imagining the future</h2></div>
+  <div class="cols-2">
+    <div class="card" data-step><div class="emoji">🔮</div><h3>What it is</h3><p>A model that predicts what the camera will see next if the robot does something — like imagining before you act.</p></div>
+    <div class="card" data-step><div class="emoji">🧪</div><h3>What it's for</h3><p>Generating realistic training videos and rare situations, testing a policy "in imagination", and planning by imagining options.</p></div>
+  </div>
+  <p class="src" style="margin-top:24px" data-step>Examples: NVIDIA Cosmos, Google DeepMind Genie. An active research area — expect fast change.</p>
+  <aside class="notes">A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting.</aside>
 </section>
 
 <section class="slide section-break" id="s8-0" data-section="Robot foundation models" data-title="Robot foundation models">
@@ -527,13 +649,19 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Don't read the table — pick two: RT-2 (where the idea started) and SmolVLA (something a student can run). Message: in about two years the field moved from closed lab demos to open models you can download.</aside>
 </section>
 
-<section class="slide" id="s8-7" data-section="Robot foundation models" data-title="Gemini Robotics 2">
+<section class="slide optional" id="s8-7" data-section="Robot foundation models" data-title="Diffusion policies: from noise to motion">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · how robots move smoothly</p><h2>Diffusion policies: from noise to motion</h2></div>
+  <div class="demo" data-demo="diffusion"></div>
+  <aside class="notes">Image generators like Stable Diffusion start from noise and "denoise" into a picture. Diffusion Policy (2023) does the same for robot motions. The advantage: when there are several right answers (go left or right around an obstacle), it picks one cleanly instead of averaging them into a path that hits the obstacle. π0 and GR00T use a close cousin called flow matching.</aside>
+</section>
+
+<section class="slide" id="s8-8" data-section="Robot foundation models" data-title="Gemini Robotics 2">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · Google DeepMind</p><h2>Gemini Robotics 2</h2></div>
   <figure class="yt vid-1" data-v="-rYFDefcq3k"></figure>
   <aside class="notes">Google DeepMind's model controls a humanoid "from feet to fingertips" and understands spoken instructions.</aside>
 </section>
 
-<section class="slide" id="s8-8" data-section="Robot foundation models" data-title="Open models anyone can download">
+<section class="slide" id="s8-9" data-section="Robot foundation models" data-title="Open models anyone can download">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · open models</p><h2>Open models anyone can download</h2></div>
   <div class="grid-v">
     <figure class="yt" data-v="GHySQMMrIa4"></figure>
@@ -542,7 +670,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Unitree open-sourced a humanoid foundation model; Physical Intelligence open-sourced π0. Students can download and try these with Hugging Face LeRobot — links on the Resources page.</aside>
 </section>
 
-<section class="slide" id="s8-9" data-section="Robot foundation models" data-title="LeRobot">
+<section class="slide" id="s8-10" data-section="Robot foundation models" data-title="LeRobot">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · open source</p><h2>LeRobot: robot learning for everyone</h2></div>
   <p class="lede" style="margin-bottom:28px">Hugging Face's open-source PyTorch library: datasets, pretrained policies and tools to go from a low-cost arm to a robot that learned a task.</p>
   <div class="pipeline">
@@ -555,7 +683,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">This is the slide for students who want to start this month. The imitation-learning demo earlier is exactly what LeRobot does for real: record demonstrations, train, run. ACT = "Action Chunking with Transformers" from the ALOHA project. Encourage people to explore community datasets on the Hub before buying any hardware.</aside>
 </section>
 
-<section class="slide" id="s8-10" data-section="Robot foundation models" data-title="Where ROS 2 fits">
+<section class="slide" id="s8-11" data-section="Robot foundation models" data-title="Where ROS 2 fits">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · the real robot</p><h2>Where ROS 2 fits</h2></div>
   <div class="layers">
     <div data-step><b>🧠 AI brain</b><span>A VLA or learned policy decides what to do — it runs as one <code>ROS 2 node</code> among many.</span></div>
@@ -756,6 +884,19 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Balanced view: robots will take over dull, dirty and dangerous tasks first. The people who understand them will be in demand.</aside>
 </section>
 
+<section class="slide optional" id="s12-3" data-section="Uses, limits &amp; ethics" data-title="Safety technology">
+  <div class="slide-head"><p class="eyebrow">Optional · technology · safety</p><h2>Safety technology</h2></div>
+  <div class="layers">
+    <div data-step><b>🛑 Emergency stop</b><span>A hardware button that cuts motor power — works even if the software crashes.</span></div>
+    <div data-step><b>🤝 Force &amp; speed limits</b><span>Collaborative robots stop when they touch something unexpected (ISO/TS 15066).</span></div>
+    <div data-step><b>📏 Speed &amp; separation</b><span>Safety scanners slow the robot as people come closer, and stop it when too close.</span></div>
+    <div data-step><b>🔒 Safety controller</b><span>Simple, certified logic kept separate from the AI — the AI can't override it.</span></div>
+    <div data-step><b>🧪 Testing &amp; standards</b><span>Risk assessment, simulation testing, and standards such as ISO 10218 for industrial robots.</span></div>
+  </div>
+  <p class="big" style="margin-top:22px" data-step>The AI proposes; the safety layer decides.</p>
+  <aside class="notes">Learned models can make surprising mistakes, so serious robots wrap them in classical, verifiable safety layers. This is another reason traditional robotics skills remain essential in the age of Physical AI.</aside>
+</section>
+
 <section class="slide" id="s13-1" data-section="Wrap-up" data-title="4 things to remember">
   <div class="slide-head"><p class="eyebrow">Wrap-up · takeaways</p><h2>4 things to remember</h2></div>
   <ol class="big">
@@ -787,18 +928,25 @@ instruction = <span class="s">"pick up the cup"</span>
   <dl class="glossary">
     <dt>Actuator</dt><dd>A part that makes motion — usually an electric motor.</dd>
     <dt>Autonomous</dt><dd>Works by itself, without a person controlling it.</dd>
+    <dt>Backdrivable</dt><dd>A joint you can push back by hand — lets legs and arms absorb bumps safely.</dd>
     <dt>Closed loop</dt><dd>Measure, compare with the goal, correct — again and again.</dd>
     <dt>Degrees of freedom (DoF)</dt><dd>The number of independent ways a robot can move.</dd>
     <dt>Digital twin</dt><dd>A virtual copy of a real robot, factory or home.</dd>
     <dt>Domain randomisation</dt><dd>Training in many randomly varied simulations so the robot copes with reality.</dd>
+    <dt>Diffusion policy</dt><dd>A policy that creates a motion by gradually removing noise, like an image generator.</dd>
+    <dt>Edge computing</dt><dd>Running AI on the robot itself instead of in the cloud.</dd>
+    <dt>Encoder</dt><dd>A sensor that measures how far a motor or joint has turned.</dd>
     <dt>Fine-tuning</dt><dd>Extra training of a big model on your own task and data.</dd>
     <dt>Foundation model</dt><dd>A large model pre-trained on huge data, reusable for many tasks.</dd>
     <dt>Forward kinematics</dt><dd>Joint angles → where the hand is.</dd>
     <dt>Generalisation</dt><dd>Working well in situations the robot never trained on.</dd>
+    <dt>Harmonic drive</dt><dd>A compact gearbox with a very high ratio and no wobble, used in robot arms.</dd>
     <dt>IMU</dt><dd>Inertial measurement unit — the robot's sense of balance and motion.</dd>
     <dt>Imitation learning</dt><dd>Learning a task by copying demonstrations.</dd>
     <dt>Inverse kinematics</dt><dd>Where the hand should be → the joint angles needed.</dd>
     <dt>LiDAR</dt><dd>A laser sensor that measures distance all around.</dd>
+    <dt>Latency</dt><dd>The delay between sensing something and acting on it.</dd>
+    <dt>Motion planning</dt><dd>Finding a collision-free path for a robot or arm (e.g. with RRT).</dd>
     <dt>Neural network</dt><dd>A model made of many adjustable numbers (weights) that learns from examples.</dd>
     <dt>Odometry</dt><dd>Estimating how far the robot moved from its wheels or joints.</dd>
     <dt>Physical AI</dt><dd>AI with a body: it senses, decides and acts in the real world.</dd>
@@ -806,6 +954,7 @@ instruction = <span class="s">"pick up the cup"</span>
     <dt>Policy</dt><dd>The robot's "brain": what action to take in each situation.</dd>
     <dt>Reinforcement learning</dt><dd>Learning by trial, error and reward.</dd>
     <dt>ROS 2</dt><dd>Robot Operating System 2 — open-source software that connects a robot's parts.</dd>
+    <dt>SLAM</dt><dd>Simultaneous Localisation And Mapping: building a map while working out where you are in it.</dd>
     <dt>Sensor fusion</dt><dd>Combining several imperfect sensors into one better estimate.</dd>
     <dt>Sim-to-real</dt><dd>Moving what was learned in simulation onto a real robot.</dd>
     <dt>Teleoperation</dt><dd>A person controlling a robot remotely, often to record training data.</dd>
@@ -813,6 +962,7 @@ instruction = <span class="s">"pick up the cup"</span>
     <dt>Traditional robotics</dt><dd>Robots programmed step by step with hand-written rules and positions.</dd>
     <dt>Transformer</dt><dd>The model design behind ChatGPT and VLAs, built on "attention".</dd>
     <dt>VLA</dt><dd>Vision-Language-Action model: camera + words in, robot actions out.</dd>
+    <dt>World model</dt><dd>A learned model that predicts what will happen next — the robot's "imagination".</dd>
   </dl>
   <aside class="notes">Reference slide for self-study — not presented live.</aside>
 </section>
@@ -822,6 +972,8 @@ instruction = <span class="s">"pick up the cup"</span>
   <div class="demo" data-demo="credits"></div>
   <aside class="notes">Appendix — not presented.</aside>
 </section>
+
+
 
 
 
