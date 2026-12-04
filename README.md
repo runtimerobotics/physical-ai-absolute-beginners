@@ -84,7 +84,7 @@ npx qrcode -t svg -o assets/qr.svg "https://runtimerobotics.github.io/physical-a
 - **Videos:** add an `id` to `data/videos.json`, then put `<figure class="yt" data-v="ID"></figure>` on a slide.
 - **Data:** `data/companies.json`, `market.json`, `careers.json` and `skills.json`. Every figure has a source and a date.
 - **Demos:** `js/demos/<name>.js` default-exports `init(el)`. Mount one with `<div class="demo" data-demo="name"></div>`.
-- **Tests:** `node tests/demos.test.mjs` checks the demo maths (sim-to-real, Q-learning, imitation, perceptron, traditional vs AI pick, diffusion).
+- **Tests:** `node tests/demos.test.mjs` checks the demo maths (sim-to-real, Q-learning, imitation, traditional vs AI pick, diffusion).
 
 ## Licence
 

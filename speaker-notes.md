@@ -7,7 +7,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
 ## 1. Welcome — ends at 3:00
 
 - **1. Physical AI for Absolute Beginners**  
-  Introduce yourself in one sentence. Point at the address: "Everything is on this website — every video and every demo. You can play with it later on your phone." The 3D arm on the right is doing a pick-and-place — the task this whole talk builds towards (drag it to rotate). Then press → for the opening montage.
+  Introduce yourself in one sentence. Point at the address: "Everything is on this website — every video and every demo. You can play with it later on your phone." The 3D arm on the right is a LeRobot SO-101-style arm doing pick and place — every cycle the cube is at a new position and angle and goes to a new target, so the robot can't just replay one motion (drag it to rotate). That's the whole point of Physical AI. Then press → for the opening montage.
 - **2. Robots just got real**  
   Don't talk. Play 2–3 of these for ~15 seconds each: Figure 03 at the Las Vegas F1, Unitree kung fu, Atlas, Digit 5. Let the room react.
   If videos fail: say "Imagine a humanoid robot doing kung fu on stage — that happened in October" and move on.
@@ -23,7 +23,7 @@ Times are when each section should *end*. Slides marked *(extra)* are hidden in 
 - **6. AI = software that learns patterns from examples** *(extra)*  
   Keep it simple: AI does not follow a list of rules written by people. It learns from lots of examples. That's what ChatGPT and your phone's photo search do.
 - **7. How does AI learn?** *(extra)*  
-  A neural network is a huge set of dials (numbers called weights). Training = show an example, measure the mistake, turn the dials a little to make the mistake smaller, repeat millions of times. Press "Learn 1 step" a few times so people see one nudge at a time, then "Learn until no mistakes".
+  AI learns like a child playing a guessing game. Show it a photo, it guesses, we tell it the right answer, and it changes its inner settings (the "dials", numbers called weights) a tiny bit so it would do better next time. One round teaches almost nothing; millions of rounds make it good. Robots learn the same way, just with camera images and movements instead of labels.
 - **8. Four ways machines learn** *(extra)*  
   Most real robots mix these: supervised learning to see, imitation learning to get started on a task, reinforcement learning to get really good at it (often in simulation).
 - **9. Digital AI thinks. Physical AI thinks and acts.**  

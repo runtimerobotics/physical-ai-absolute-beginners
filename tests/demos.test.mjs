@@ -28,8 +28,6 @@ for (let k = 0; k < 2000 && !done; k++) {
 }
 assert(done, 'imitation robot reaches end of demo from a new start');
 
-const { makeDots, learnStep, mistakes } = await import(root + '/js/demos/learn.js');
-for (const sd of [7, 100, 333]) { const d = makeDots(sd), w = [0.2, -0.5, 0.6]; let n = 0; while (n < 5000 && learnStep(w, d)) n++; assert(mistakes(w, d) === 0, `perceptron learns separable dots (seed ${sd}, ${n} steps)`); }
 
 const { traditionalTarget, aiTarget, grabbed } = await import(root + '/js/demos/traditional.js');
 assert(grabbed(traditionalTarget(), { x: 250, y: 250 }) && !grabbed(traditionalTarget(), { x: 450, y: 250 }), 'traditional robot only grabs the cup at the programmed spot');
