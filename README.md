@@ -6,8 +6,9 @@ A 60-minute interactive talk on how robots learn to **see, think and move**. It'
 
 **Live site:** https://runtimerobotics.github.io/physical-ai-absolute-beginners/
 
-- 54 slides in 13 sections, timed to 60 minutes ([OUTLINE.md](OUTLINE.md), [speaker-notes.md](speaker-notes.md))
+- 69 slides in 13 chapters (including numbered chapter dividers), timed to 60 minutes ([OUTLINE.md](OUTLINE.md), [speaker-notes.md](speaker-notes.md))
 - 28 robot videos, each checked to be embeddable, 22 of them from official company channels ([data/videos.json](data/videos.json))
+- Technical deep-dives: inside a VLA, VLA models you can name (RT-2, OpenVLA, π0, GR00T, Gemini Robotics, SmolVLA), LeRobot, where ROS 2 fits, and a toolbox of what to learn
 - 8 interactive demos: Digital-or-Physical quiz, Sense→Think→Act, pixels, object detection, robot arm (inverse kinematics), imitation learning, reinforcement learning, sim-to-real, and VLA (vision-language-action)
 - Interactive pages for the industry, jobs and skills:
   - map of 44 companies, 13 of them Indian, each with its source
@@ -29,21 +30,23 @@ Open http://localhost:8000. Opening `index.html` straight from disk won't work, 
 
 | Key | Action |
 |-----|--------|
-| → / Space / PageDown (clicker) | Next step: cards and bullets appear one at a time, then the next slide |
-| ← / PageUp | Previous step |
-| **1**–**9** | Jump to a section (or click a section on the bottom progress bar) |
-| **S** | Presenter window: notes, preview of the current and next slide, timer that turns red when you're behind. It stays in sync with the main window. |
-| **O** / Esc | Grid of all slides, grouped by section |
-| **B** | Black screen (for discussion); any key returns |
-| **L** | Laser pointer |
-| **T** | Show or hide the timer on the main screen |
+| Space / → / PageDown (clicker) | Reveal the next teaching step, then advance |
+| ← / PageUp | Hide the previous step, then go back |
+| **G** | Choose a slide from the list (or use the picker in the top bar) |
+| **O** | Slide overview |
+| **N** | Speaker notes panel |
+| **S** | Presenter window: notes, live previews of the current and next slide, timer that turns red when you're behind |
+| **R** | Restart the demo on this slide |
+| **K** | Pause or resume animations |
 | **F** | Fullscreen |
-| **R** | Read mode: one scrolling page with notes and a table of contents (phones open in this mode automatically) |
-| **?** | Show all shortcuts |
+| **P** | Print or save as PDF (all steps shown) |
+| **B** / **L** / **T** | Black screen / laser pointer / on-screen timer |
+| **V** | Read as one scrolling page with notes (phones open this way) |
+| **?** | Shortcut help |
 
-Slides sit on a fixed 16:9 (1600×900) stage that scales to any screen, so the layout on the projector matches your laptop. The controls and cursor hide themselves when the mouse is still.
+The layout and keys follow the [ROS 2 workshop slides](https://runtimerobotics.github.io/ros2_workshop_slides/): top bar with chapter and slide picker, eyebrow headers, numbered chapter dividers, and dimmed teaching steps with a step counter. Slides sit on a 16:9 stage that scales to any screen.
 
-Each slide has its own link, for example `#s6-4` for the reinforcement learning demo. Add `?read` to the URL to open in read mode.
+Each slide has its own link, for example `#s6-4` for the reinforcement learning demo, or `#12` for slide 12. Add `?read` to the URL to open in read mode.
 
 ## Pre-talk checklist
 

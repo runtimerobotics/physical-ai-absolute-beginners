@@ -14,7 +14,8 @@ export default function (el) {
     <span class="step" data-k="0">📷 Camera image</span><span>+</span><span class="step" data-k="1">💬 Instruction</span><span>→</span>
     <span class="step" data-k="2">🧠 VLA model</span><span>→</span><span class="step" data-k="3">🦾 Actions</span></div>`);
   const tokens = html(el, '<div class="muted" style="font-size:.7em;min-height:1.6em;font-family:ui-monospace,monospace" aria-live="polite"></div>');
-  const { ctx } = canvas(el, W, H, 'Robot gripper above a table with fruit, a cup, a bowl and a box');
+  const { c, ctx } = canvas(el, W, H, 'Robot gripper above a table with fruit, a cup, a bowl and a box');
+  c.style.maxHeight = '280px';
   const ui = html(el, `<div class="controls"><select aria-label="Instruction">${COMMANDS.map((c, i) => `<option value="${i}">${esc(c[0])}</option>`).join('')}</select>
     <button class="primary">▶ Run</button></div>`);
   html(el, '<p class="what">What\'s happening? The model reads the picture and your words together, then outputs a sequence of small actions — like ChatGPT predicting the next word, but predicting the next movement. (Simplified illustration.)</p>');

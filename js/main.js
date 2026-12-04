@@ -1,40 +1,48 @@
-// Slide engine: scaled 16:9 stage, builds (fragments), transitions, deep links, presenter view with previews,
-// timer, overview, help, laser pointer, blackout, read mode, lite YouTube, lazy demos.
+// Slide engine, modelled on runtimerobotics/ros2_workshop_slides: top chrome with chapter label and slide picker,
+// teaching steps ([data-step]) with a step indicator, notes panel (N), overview (O), help (?), hash links.
+// Extras: scaled 16:9 stage, presenter window with previews (S), read mode (V), demo restart (R),
+// laser (L), black screen (B), timer (T), lite YouTube and lazy-loaded demos.
 const slides = [...document.querySelectorAll('.slide')];
 const params = new URLSearchParams(location.search);
 const isPresenter = params.has('presenter');
-const isEmbed = params.has('embed'); // used by the presenter's preview frames
+const isEmbed = params.has('embed'); // the presenter window's preview frames
 const channel = !isEmbed && 'BroadcastChannel' in window ? new BroadcastChannel('physical-ai-talk') : null;
 // Planned end time (minutes) of each section, from OUTLINE.md.
-const DUE = { 1: 4, 2: 9, 3: 15, 4: 20, 5: 25, 6: 32, 7: 36, 8: 41, 9: 46, 10: 51, 11: 56, 12: 58, 13: 60 };
-let current = 0;
-
+const DUE = { 1: 4, 2: 9, 3: 15, 4: 20, 5: 25, 6: 32, 7: 36, 8: 43, 9: 47, 10: 51, 11: 56, 12: 58, 13: 60 };
 const $ = (s) => document.querySelector(s);
-const title = (el) => el.querySelector('h1,h2')?.textContent.trim() ?? el.id;
-const secOf = (el) => +el.id.split('-')[0].slice(1);
-const sectionName = (n) => slides.find((s) => secOf(s) === n && s.dataset.section)?.dataset.section ?? '';
-const isRead = () => document.body.classList.contains('read');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const titleOf = (s) => s.dataset.title || s.querySelector('h1,h2')?.textContent.trim() || s.id;
+const secOf = (s) => +s.id.split('-')[0].slice(1);
+const isRead = () => document.body.classList.contains('read');
+const stepState = slides.map(() => 0);
+let index = 0;
 
+document.documentElement.classList.add('js-ready');
 if (isEmbed) document.body.classList.add('embed');
 
-// ---------- theme ----------
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-$('#theme').onclick = () => {
-  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = t;
-  localStorage.setItem('theme', t);
-};
-
-// ---------- stage scaling ----------
-const fit = () => document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1600, innerHeight / 900));
+// ---------- stage scaling (below the top bar) ----------
+function fit() {
+  const bar = isEmbed ? 0 : 58;
+  document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1600, (innerHeight - bar) / 900));
+}
 addEventListener('resize', fit);
 fit();
 
-// section openers: big outlined section number
-slides.filter((s) => s.hasAttribute('data-title-slide')).forEach((s) => {
-  s.insertAdjacentHTML('beforeend', `<span class="sec-num" aria-hidden="true">${String(secOf(s)).padStart(2, '0')}</span>`);
+// ---------- chapter dividers: a drifting graph behind the title (seeded, same every visit) ----------
+const NS = 'http://www.w3.org/2000/svg';
+slides.forEach((slide, k) => {
+  if (!slide.classList.contains('section-break')) return;
+  let seed = k * 7919 + 13;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const pts = Array.from({ length: 13 }, () => [60 + rnd() * 480, 60 + rnd() * 480]);
+  const edges = [];
+  pts.forEach((p, i) => pts.map((q, j) => [j, Math.hypot(p[0] - q[0], p[1] - q[1])]).filter(([j]) => j > i)
+    .sort((a, b) => a[1] - b[1]).slice(0, 2).forEach(([j]) => edges.push([i, j])));
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'deco'); svg.setAttribute('viewBox', '0 0 600 600'); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = edges.map(([i, j]) => `<line class="deco-edge" x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}"/>`).join('')
+    + pts.map(([x, y], i) => `<circle class="deco-node" cx="${x}" cy="${y}" r="${i % 4 ? 7 : 12}"><animate attributeName="r" dur="${(3 + rnd() * 3).toFixed(1)}s" repeatCount="indefinite" values="${i % 4 ? '7;9;7' : '12;15;12'}"/></circle>`).join('');
+  slide.prepend(svg);
 });
 
 // ---------- lite YouTube embeds (data from data/videos.json) ----------
@@ -48,7 +56,7 @@ async function mountVideos(root) {
     const url = `https://www.youtube.com/watch?v=${id}${v.start ? `&t=${v.start}` : ''}`;
     fig.innerHTML = `<div class="frame"><button class="play" aria-label="Play video: ${esc(v.title)}">
       <img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="btn"></span></button></div>
-      <figcaption>${v.official ? '<span class="badge official">Official</span>' : ''}<b>${esc(v.channel)}</b> ${esc(v.title)}${v.date ? ` · ${esc(v.date)}` : ''}
+      <figcaption>${v.official ? '<span class="badge official">Official</span>' : ''}<b>${esc(v.channel)}</b> · ${esc(v.title)}${v.date ? ` · ${esc(v.date)}` : ''}
       · <a href="${url}" target="_blank" rel="noopener">YouTube ↗</a></figcaption>`;
     fig.querySelector('.play').onclick = () => {
       const q = new URLSearchParams({ autoplay: 1, rel: 0, cc_load_policy: 1, ...(v.start && { start: v.start }), ...(v.end && { end: v.end }) });
@@ -72,201 +80,212 @@ function mountDemos(root) {
       .catch((err) => { el.textContent = `Demo failed to load: ${err.message}`; console.error(err); });
   });
 }
+function restartDemos() {
+  slides[index].querySelectorAll('[data-demo]').forEach((el) => { el.replaceChildren(); delete el.dataset.ready; });
+  mountDemos(slides[index]);
+}
 
-// ---------- builds: .fragment elements appear one by one ----------
-const frags = (s) => [...s.querySelectorAll('.fragment')];
-const shownFrags = (s) => frags(s).filter((f) => f.classList.contains('visible')).length;
-function setFrags(s, n) { frags(s).forEach((f, k) => f.classList.toggle('visible', k < n)); }
+// ---------- slide picker, overview ----------
+const slideSelect = $('#slide-select');
+slides.forEach((slide, i) => {
+  const section = slide.dataset.section || '';
+  if (slideSelect.lastElementChild?.label !== section) slideSelect.append(Object.assign(document.createElement('optgroup'), { label: section }));
+  slideSelect.lastElementChild.append(new Option(`${i + 1} · ${titleOf(slide)}`, String(i)));
+  const card = document.createElement('button');
+  card.className = 'overview-card';
+  card.innerHTML = `<span>${String(i + 1).padStart(2, '0')} · ${esc(section)}</span><strong>${esc(titleOf(slide))}</strong><small>Open slide</small>`;
+  card.addEventListener('click', () => { toggleOverview(false); isRead() ? slide.scrollIntoView({ behavior: 'smooth' }) : show(i); });
+  $('#overview-grid').append(card);
+});
+$('#total-slides').textContent = slides.length;
+slideSelect.addEventListener('change', () => {
+  const i = +slideSelect.value;
+  isRead() ? slides[i].scrollIntoView({ behavior: 'smooth' }) : show(i);
+  slideSelect.blur();
+});
 
 // ---------- navigation ----------
-function show(i, { frag = 0, broadcast = true } = {}) {
-  i = Math.max(0, Math.min(slides.length - 1, i));
-  const prev = slides[current];
-  if (prev !== slides[i]) stopVideos(prev);
-  slides.forEach((s, k) => { s.classList.toggle('active', k === i); s.classList.toggle('past', k < i); });
-  current = i;
-  const s = slides[i];
-  setFrags(s, frag === 'all' ? Infinity : frag);
-  s.inert = false;
-  slides.forEach((x, k) => { if (k !== i && !isRead()) x.inert = true; });
+function show(next, { broadcast = true, steps } = {}) {
+  next = Math.max(0, Math.min(slides.length - 1, next));
+  if (next !== index) stopVideos(slides[index]);
+  index = next;
+  if (steps !== undefined) stepState[index] = steps;
+  slides.forEach((s, i) => {
+    const active = i === index;
+    s.classList.toggle('active', active);
+    if (!isRead()) { s.setAttribute('aria-hidden', String(!active)); s.inert = !active; }
+  });
+  const s = slides[index];
   mountVideos(s);
   mountDemos(s);
-  // preload the next slide's media so it's ready
-  if (slides[i + 1]) mountVideos(slides[i + 1]);
-  history.replaceState(null, '', `${location.search}#${s.id}`);
-  $('#c-sec').textContent = sectionName(secOf(s));
-  $('#c-num').textContent = `${i + 1} / ${slides.length}`;
-  renderProgress();
-  document.title = `${title(s)} · Physical AI for Absolute Beginners`;
-  if (!startedAt && i > 0 && !isEmbed) startedAt = Date.now();
-  if (broadcast) channel?.postMessage({ i, f: shownFrags(s) });
+  if (slides[index + 1]) mountVideos(slides[index + 1]); // warm up the next slide's thumbnails
+  $('#current-slide').textContent = index + 1;
+  slideSelect.value = String(index);
+  $('#chapter-label').textContent = s.dataset.section || '';
+  $('#progress-bar').style.width = `${((index + 1) / slides.length) * 100}%`;
+  $('#notes-content').textContent = notesOf(s);
+  document.title = `${titleOf(s)} · Physical AI for Absolute Beginners`;
+  renderSteps();
+  document.body.classList.remove('anim-paused');
+  if (!isRead()) history.replaceState(null, '', `${location.search}#${s.id}`);
+  if (!startedAt && index > 0 && !isEmbed) startedAt = Date.now();
+  if (broadcast) channel?.postMessage({ i: index, steps: stepState[index] });
   if (isPresenter) renderPresenter();
 }
-function next() {
-  const s = slides[current];
-  const n = shownFrags(s);
-  if (n < frags(s).length) { setFrags(s, n + 1); channel?.postMessage({ i: current, f: n + 1 }); if (isPresenter) renderPresenter(); }
-  else show(current + 1);
-}
-function prev() {
-  const s = slides[current];
-  const n = shownFrags(s);
-  if (n > 0) { setFrags(s, n - 1); channel?.postMessage({ i: current, f: n - 1 }); if (isPresenter) renderPresenter(); }
-  else show(current - 1, { frag: 'all' });
-}
-const fromHash = () => Math.max(0, slides.findIndex((s) => `#${s.id}` === location.hash));
-addEventListener('hashchange', () => { if (!isRead()) show(fromHash(), { frag: isEmbed ? 'all' : 0, broadcast: !isEmbed }); });
+const notesOf = (s) => s.querySelector('.notes')?.textContent.trim().replace(/\n\s+/g, '\n') || 'No speaker notes for this slide.';
 
-// ---------- segmented progress bar (one segment per section, click to jump) ----------
-const sections = [...new Set(slides.map(secOf))];
-$('#progress').innerHTML = sections.map((n) => {
-  const count = slides.filter((s) => secOf(s) === n).length;
-  return `<button style="--n:${count}" data-sec="${n}" title="${esc(`${n}. ${sectionName(n)}`)}" aria-label="Go to section ${n}: ${esc(sectionName(n))}"><span></span></button>`;
-}).join('');
-$('#progress').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-sec]');
-  if (b) show(slides.findIndex((s) => secOf(s) === +b.dataset.sec));
-});
-function renderProgress() {
-  const cur = secOf(slides[current]);
-  $('#progress').querySelectorAll('button').forEach((b) => {
-    const n = +b.dataset.sec;
-    const inSec = slides.filter((s) => secOf(s) === n);
-    const done = n < cur ? 1 : n > cur ? 0 : (inSec.indexOf(slides[current]) + 1) / inSec.length;
-    b.style.setProperty('--fill', `${done * 100}%`);
+function renderSteps() {
+  const items = [...slides[index].querySelectorAll('[data-step]')];
+  const visible = Math.min(stepState[index], items.length);
+  items.forEach((item, k) => {
+    item.classList.toggle('step-visible', k < visible);
+    item.classList.toggle('step-current', k === visible - 1);
   });
+  $('#step-indicator').classList.toggle('visible', items.length > 0 && !isRead());
+  $('#step-label').textContent = `Step ${visible} / ${items.length}`;
+  $('#step-bar').style.width = items.length ? `${(visible / items.length) * 100}%` : '0%';
 }
+function advance() {
+  const total = slides[index].querySelectorAll('[data-step]').length;
+  if (stepState[index] < total) { stepState[index]++; renderSteps(); sync(); return; }
+  show(index + 1);
+}
+function retreat() {
+  if (stepState[index] > 0) { stepState[index]--; renderSteps(); sync(); return; }
+  show(index - 1);
+}
+function sync() { channel?.postMessage({ i: index, steps: stepState[index] }); if (isPresenter) renderPresenter(); }
 
-// ---------- keyboard / touch / mouse ----------
+// Hash links: #s6-4 (stable id) or #12 (slide number, as in the workshop deck).
+function requestedIndex() {
+  const h = location.hash.slice(1);
+  if (/^\d+$/.test(h)) return Math.max(0, Math.min(slides.length - 1, +h - 1));
+  return Math.max(0, slides.findIndex((s) => s.id === h));
+}
+addEventListener('hashchange', () => { if (!isRead()) show(requestedIndex(), { broadcast: !isEmbed, steps: isEmbed ? 99 : undefined }); });
+
+// ---------- panels ----------
+function panel(el, force) {
+  const open = typeof force === 'boolean' ? force : !el.classList.contains('open');
+  el.classList.toggle('open', open);
+  el.setAttribute('aria-hidden', String(!open));
+  return open;
+}
+function toggleOverview(force) {
+  if (panel($('#overview'), force)) {
+    const cards = $('#overview-grid').children;
+    [...cards].forEach((c, i) => c.setAttribute('aria-current', i === index));
+    cards[index]?.focus();
+  }
+}
+const toggleNotes = (f) => panel($('#notes-panel'), f);
+const toggleHelp = (f) => panel($('#help'), f);
+$('#prev').addEventListener('click', retreat);
+$('#next').addEventListener('click', advance);
+$('#close-overview').addEventListener('click', () => toggleOverview(false));
+$('#close-notes').addEventListener('click', () => toggleNotes(false));
+$('#close-help').addEventListener('click', () => toggleHelp(false));
+$('#btn-help').addEventListener('click', () => toggleHelp());
+$('#btn-read').addEventListener('click', () => toggleRead());
+function fullscreen() { document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.(); }
+
+// ---------- keyboard ----------
 document.addEventListener('keydown', (e) => {
-  if (e.target.closest?.('input,select,textarea,canvas,[contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest?.('input, textarea, select, canvas') || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-  if (isRead() && !['o', 'r', '?'].includes(k)) return;
-  if (document.body.classList.contains('black') && k !== 'b' && k !== '.') { document.body.classList.remove('black'); return; }
-  const onControl = e.target.closest?.('button,a,summary'); // let Space/Enter press buttons
-  if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(k) || ([' ', 'Enter'].includes(k) && !onControl)) { e.preventDefault(); next(); }
-  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+  if (document.body.classList.contains('black') && k !== 'b') { document.body.classList.remove('black'); return; }
+  if (k === 'Escape') { toggleOverview(false); toggleNotes(false); toggleHelp(false); return; }
+  if (k === '?') return toggleHelp();
+  if (k === 'v') return toggleRead();
+  if (k === 'o') return toggleOverview();
+  if (isRead()) return;
+  const onControl = e.target.closest?.('button, a, summary'); // let Space/Enter press buttons
+  if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(k) || (k === ' ' && !onControl)) { e.preventDefault(); advance(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); retreat(); }
   else if (k === 'Home') show(0);
-  else if (k === 'End') show(slides.length - 1, { frag: 'all' });
-  else if (k === 'f') toggleFullscreen();
+  else if (k === 'End') show(slides.length - 1);
+  else if (k === 'g') { e.preventDefault(); slideSelect.focus(); slideSelect.showPicker?.(); }
+  else if (k === 'k') document.body.classList.toggle('anim-paused');
+  else if (k === 'r') restartDemos();
+  else if (k === 'n') toggleNotes();
+  else if (k === 'f') fullscreen();
+  else if (k === 'p') print();
   else if (k === 's') openPresenter();
-  else if (k === 'o' || k === 'Escape' && !$('dialog[open]')) toggleOverview();
-  else if (k === 't') $('#timer').hidden = !$('#timer').hidden;
-  else if (k === 'r') toggleRead();
-  else if (k === 'b' || k === '.') document.body.classList.toggle('black');
+  else if (k === 'b') document.body.classList.toggle('black');
   else if (k === 'l') document.body.classList.toggle('laser');
-  else if (k === '?') $('#help').open ? $('#help').close() : $('#help').showModal();
-  else if (/^[1-9]$/.test(k)) show(slides.findIndex((s) => secOf(s) === +k));
-  else return;
-  dismissHint();
+  else if (k === 't') $('#timer').hidden = !$('#timer').hidden;
 });
-$('#btn-prev').onclick = prev;
-$('#btn-next').onclick = next;
+addEventListener('pointermove', (e) => { const l = $('#laser'); l.style.left = `${e.clientX}px`; l.style.top = `${e.clientY}px`; });
 
-let touchX = null;
-document.addEventListener('touchstart', (e) => { touchX = e.target.closest('.demo,.yt,dialog') ? null : e.touches[0].clientX; }, { passive: true });
+// Swipes inside demos and videos never change the slide.
+let touchStart = null;
+document.addEventListener('touchstart', (e) => { touchStart = e.target.closest?.('.demo, .yt, .overview, .help') ? null : e.changedTouches[0].clientX; }, { passive: true });
 document.addEventListener('touchend', (e) => {
-  if (touchX === null || isRead()) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(dx) > 60) dx < 0 ? next() : prev();
-});
+  if (touchStart === null || isRead()) return;
+  const d = e.changedTouches[0].clientX - touchStart;
+  if (Math.abs(d) > 55) (d < 0 ? advance : retreat)();
+  touchStart = null;
+}, { passive: true });
 
-// hide the controls and cursor when the mouse is still (clean projector view)
-let idleTimer;
-const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => !isRead() && document.body.classList.add('idle'), 2500); };
-addEventListener('pointermove', (e) => {
-  wake();
-  const l = $('#laser'); l.style.left = `${e.clientX}px`; l.style.top = `${e.clientY}px`;
-});
-wake();
-
-function toggleFullscreen() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
-$('#btn-full').onclick = toggleFullscreen;
-
-// ---------- overview grid ----------
-const overview = $('#overview');
-$('#ov-grid').innerHTML = sections.map((n) => `<h3>${n}. ${esc(sectionName(n))}</h3>` + slides
-  .map((s, i) => (secOf(s) === n ? `<button data-i="${i}"><span>${esc(title(s))}</span><small>${s.id.slice(1).replace('-', '.')}</small></button>` : '')).join('')).join('');
-overview.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-i]');
-  if (!b) return;
-  overview.close();
-  isRead() ? slides[b.dataset.i].scrollIntoView({ behavior: 'smooth' }) : show(+b.dataset.i);
-});
-function toggleOverview() {
-  if (overview.open) return overview.close();
-  overview.querySelectorAll('[data-i]').forEach((b) => b.setAttribute('aria-current', +b.dataset.i === current));
-  overview.showModal();
-  overview.querySelector('[aria-current="true"]')?.focus();
-}
-$('#btn-overview').onclick = toggleOverview;
-$('#btn-help').onclick = () => $('#help').showModal();
-
-// ---------- read (self-study) mode ----------
+// ---------- read mode: every slide on one scrolling page, with notes ----------
 function toggleRead(force) {
   const on = document.body.classList.toggle('read', force);
   const url = new URL(location);
   on ? url.searchParams.set('read', '') : url.searchParams.delete('read');
   history.replaceState(null, '', url);
-  slides.forEach((s) => { s.inert = false; s.classList.toggle('show-all', on); });
-  if (on) { mountVideos(document); mountDemos(document); slides[current].scrollIntoView(); }
-  else show(current, { frag: 'all' });
+  slides.forEach((s) => { s.inert = false; s.removeAttribute('aria-hidden'); });
+  $('#btn-read').textContent = on ? 'Slides' : 'Read';
+  if (on) { mountVideos(document); mountDemos(document); slides[index].scrollIntoView(); renderSteps(); }
+  else show(index);
 }
-$('#btn-read').onclick = () => toggleRead();
-$('#toc ol').innerHTML = sections.map((n) => `<li><a href="#${slides.find((s) => secOf(s) === n).id}">${esc(sectionName(n))}</a></li>`).join('');
 
-// ---------- first-visit hint ----------
-const hint = $('#hint');
-function dismissHint() { hint.classList.add('gone'); localStorage.setItem('hinted', 1); }
-if (localStorage.getItem('hinted') || isEmbed || isPresenter) hint.classList.add('gone');
-else setTimeout(dismissHint, 7000);
+// ---------- printing shows every step ----------
+addEventListener('beforeprint', () => document.querySelectorAll('[data-step]').forEach((el) => el.classList.add('step-visible')));
+addEventListener('afterprint', () => show(index, { broadcast: false }));
 
-// ---------- timer & presenter ----------
+// ---------- timer & presenter window ----------
 let startedAt = null;
 const fmt = (ms) => { const t = Math.floor(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 setInterval(() => {
   $('#timer').textContent = startedAt ? fmt(Date.now() - startedAt) : '0:00';
   if (isPresenter) renderClock();
 }, 1000);
-
-function openPresenter() { window.open(`${location.pathname}?presenter#${slides[current].id}`, 'presenter', 'width=1280,height=760'); }
-$('#btn-notes').onclick = openPresenter;
-
+function openPresenter() { window.open(`${location.pathname}?presenter#${slides[index].id}`, 'presenter', 'width=1280,height=760'); }
 function renderClock() {
-  const sec = secOf(slides[current]);
+  const sec = secOf(slides[index]);
   const elapsed = startedAt ? Date.now() - startedAt : 0;
   $('#p-clock').textContent = fmt(elapsed);
   $('#p-clock').classList.toggle('late', elapsed > DUE[sec] * 60000);
-  $('#p-due').textContent = `Section ${sec} · ${sectionName(sec)} — finish by ${DUE[sec]}:00`;
+  $('#p-due').textContent = `${slides[index].dataset.section} — finish by ${DUE[sec]}:00`;
 }
 function preview(frame, slide) {
-  if (!slide) { frame.hidden = true; return; }
-  frame.hidden = false;
+  frame.hidden = !slide;
+  if (!slide) return;
   const f = frame.querySelector('iframe');
-  if (!f.src) f.src = `${location.pathname}?embed#${slide.id}`;
+  if (!f.getAttribute('src')) f.src = `${location.pathname}?embed#${slide.id}`;
   else f.contentWindow.location.hash = slide.id;
   f.style.transform = `scale(${frame.clientWidth / 1600})`;
 }
 function renderPresenter() {
-  const s = slides[current];
-  const n = shownFrags(s), total = frags(s).length;
-  $('#p-title').textContent = `${current + 1} / ${slides.length} · ${title(s)}${total ? ` · build ${n}/${total}` : ''}`;
-  $('#p-notes').textContent = s.querySelector('.notes')?.textContent.trim().replace(/\n\s+/g, '\n') ?? '(no notes)';
+  const s = slides[index];
+  const total = s.querySelectorAll('[data-step]').length;
+  $('#p-title').textContent = `${index + 1} / ${slides.length} · ${titleOf(s)}${total ? ` · step ${Math.min(stepState[index], total)}/${total}` : ''}`;
+  $('#p-notes').textContent = notesOf(s);
   preview($('#p-cur'), s);
-  preview($('#p-next'), slides[current + 1]);
+  preview($('#p-next'), slides[index + 1]);
   renderClock();
 }
 if (isPresenter) {
   document.body.classList.add('presenter');
-  $('#p-prev').onclick = prev;
-  $('#p-nextbtn').onclick = next;
+  $('#p-prev').onclick = retreat;
+  $('#p-nextbtn').onclick = advance;
   $('#p-reset').onclick = () => { startedAt = Date.now(); channel?.postMessage({ reset: startedAt }); };
   addEventListener('resize', renderPresenter);
 }
 channel?.addEventListener('message', ({ data }) => {
   if ('i' in data) {
-    if (data.i !== current) show(data.i, { frag: data.f, broadcast: false });
-    else { setFrags(slides[current], data.f); if (isPresenter) renderPresenter(); }
+    if (data.i !== index) show(data.i, { broadcast: false, steps: data.steps });
+    else { stepState[index] = data.steps; renderSteps(); if (isPresenter) renderPresenter(); }
   }
   if (data.reset) startedAt = data.reset;
 });
@@ -274,4 +293,4 @@ channel?.addEventListener('message', ({ data }) => {
 // ---------- start ----------
 // Phones get the scrolling page: a 16:9 stage is too small to read there.
 if (params.has('read') || (!isPresenter && !isEmbed && matchMedia('(max-width: 760px)').matches)) toggleRead(true);
-show(fromHash(), { frag: isEmbed ? 'all' : 0, broadcast: false });
+show(requestedIndex(), { broadcast: false, steps: isEmbed ? 99 : undefined });
