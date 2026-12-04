@@ -16,7 +16,7 @@ export default function initHero(el) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
-  camera.position.set(1.15, 0.78, 1.0);
+  camera.position.set(1.02, 0.7, 0.9);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0.14, 0.14, -0.06);
   controls.enableZoom = false;
@@ -47,11 +47,13 @@ export default function initHero(el) {
   const mesh = (geo, mat) => shadowed(new THREE.Mesh(geo, mat));
 
   // table, pick marker and tray
-  const table = new THREE.Mesh(new THREE.CircleGeometry(0.75, 64), new THREE.MeshStandardMaterial({ color: 0x121a2c, roughness: 0.9 }));
+  const table = new THREE.Mesh(new THREE.CircleGeometry(0.48, 72), new THREE.MeshStandardMaterial({ color: 0x16203a, roughness: 0.9 })); // round platform that stays fully in view
   table.rotation.x = -Math.PI / 2;
   table.receiveShadow = true;
   scene.add(table);
-  const grid = new THREE.PolarGridHelper(0.75, 8, 6, 64, 0x2a3550, 0x1c2640);
+  const edge = new THREE.Mesh(new THREE.RingGeometry(0.478, 0.486, 96), new THREE.MeshBasicMaterial({ color: 0x58e0d2, transparent: true, opacity: 0.5 }));
+  edge.rotation.x = -Math.PI / 2; edge.position.y = 0.002; scene.add(edge);
+  const grid = new THREE.PolarGridHelper(0.48, 8, 4, 72, 0x2a3550, 0x223052);
   grid.position.y = 0.001;
   scene.add(grid);
   const marker = new THREE.Mesh(new THREE.RingGeometry(0.04, 0.047, 48), new THREE.MeshBasicMaterial({ color: 0x58e0d2 }));
