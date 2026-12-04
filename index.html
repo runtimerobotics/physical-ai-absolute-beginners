@@ -68,7 +68,7 @@
 
 <section class="slide" id="s1-4" data-section="Welcome" data-title="Today&#x27;s journey">
   <div class="slide-head"><p class="eyebrow">Welcome · the plan</p><h2>Today's journey</h2></div>
-  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+  <div class="cols cols-3">
     <div class="card tile" data-step><div class="emoji">🤔</div><h3>What is Physical AI?</h3></div>
     <div class="card tile" data-step><div class="emoji">⚙️</div><h3>How robots work</h3></div>
     <div class="card tile" data-step><div class="emoji">🧠</div><h3>How robots learn</h3></div>
@@ -464,13 +464,81 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">This is the key bridge between ChatGPT, which everyone knows, and robots. LLM: words in, words out. VLM: add eyes — it can describe a photo. VLA: add hands — the same model, fine-tuned on thousands of robot demonstrations, outputs movements instead of words. Most VLAs literally start from an open VLM (for example π0 starts from PaliGemma) and add an "action expert".</aside>
 </section>
 
-<section class="slide" id="s7-3" data-section="Robot foundation models" data-title="Vision + Language → Action (VLA)">
+<section class="slide" id="s7-3" data-section="Robot foundation models" data-title="A VLA at a glance">
+  <div class="slide-head"><p class="eyebrow">Robot foundation models · illustrated</p><h2>A VLA at a glance</h2></div>
+  <svg class="vla-svg" viewBox="0 0 1360 560" role="img" aria-label="Camera image, instruction and robot state are cut into tokens, processed by a vision-language model, and turned by an action head into a chunk of motor commands that move the arm">
+    <defs>
+      <marker id="vla-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+    </defs>
+    <!-- 1 · inputs -->
+    <g data-step>
+      <text class="k" x="20" y="22">📷 CAMERA IMAGE</text>
+      <rect x="20" y="32" width="280" height="180" fill="#080d19" stroke="var(--cyan)" stroke-width="2"/>
+      <rect x="21" y="152" width="278" height="59" fill="#5d4037"/>
+      <rect x="92" y="112" width="34" height="42" rx="4" fill="#ff5a5a"/>
+      <path d="M185 142 h80 a40 24 0 0 1 -80 0z" fill="#c9d1e3"/>
+      <g stroke="rgba(255,255,255,.28)" stroke-dasharray="4 4"><line x1="90" y1="32" x2="90" y2="212"/><line x1="160" y1="32" x2="160" y2="212"/><line x1="230" y1="32" x2="230" y2="212"/><line x1="20" y1="92" x2="300" y2="92"/><line x1="20" y1="152" x2="300" y2="152"/></g>
+      <text class="lbl" x="160" y="232" text-anchor="middle">cut into patches</text>
+      <text class="k" x="20" y="272">💬 INSTRUCTION</text>
+      <rect x="20" y="282" width="280" height="86" rx="14" fill="var(--bg-2)" stroke="var(--orange)" stroke-width="2"/>
+      <text x="40" y="318" class="big-t">“Put the red cup</text><text x="40" y="350" class="big-t">in the bowl”</text>
+      <text class="k" x="20" y="408">🦾 ROBOT STATE</text>
+      <rect x="20" y="418" width="280" height="64" rx="8" fill="var(--bg-2)" stroke="var(--blue)" stroke-width="2"/>
+      <text class="mono-t" x="40" y="456">joints: 12°, 45°, −30°…</text>
+    </g>
+    <!-- 2 · tokens -->
+    <g data-step>
+      <text class="k" x="350" y="22">✂️ TOKENS</text>
+      <g fill="var(--cyan)"><rect x="350" y="110" width="18" height="18"/><rect x="374" y="110" width="18" height="18"/><rect x="398" y="110" width="18" height="18"/><rect x="422" y="110" width="18" height="18"/><rect x="446" y="110" width="18" height="18" stroke="#fff" stroke-width="2"/><rect x="470" y="110" width="18" height="18"/></g>
+      <g fill="var(--orange)"><rect x="350" y="316" width="18" height="18"/><rect x="374" y="316" width="18" height="18"/><rect x="398" y="316" width="18" height="18"/><rect x="422" y="316" width="18" height="18" stroke="#fff" stroke-width="2"/><rect x="446" y="316" width="18" height="18"/></g>
+      <g fill="var(--blue)"><rect x="350" y="442" width="18" height="18"/><rect x="374" y="442" width="18" height="18"/></g>
+      <text class="lbl" x="350" y="148">image patches</text><text class="lbl" x="350" y="354">words</text><text class="lbl" x="350" y="480">joint angles</text>
+      <g class="flow" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#vla-ah)"><path d="M302 120 H344"/><path d="M302 325 H344"/><path d="M302 450 H344"/><path d="M494 119 C 530 119 530 200 556 200"/><path d="M472 325 C 520 325 520 270 556 270"/><path d="M398 451 C 520 451 520 340 556 340"/></g>
+    </g>
+    <!-- 3 · the model -->
+    <g data-step>
+      <rect x="560" y="40" width="360" height="460" rx="14" fill="rgba(88,224,210,.06)" stroke="var(--cyan)" stroke-width="2"/>
+      <text x="740" y="80" text-anchor="middle" class="title-t">🧠 Vision-Language Model</text>
+      <text class="lbl" x="740" y="106" text-anchor="middle">a transformer pre-trained on the web</text>
+      <g fill="rgba(255,255,255,.05)" stroke="var(--line)"><rect x="600" y="130" width="280" height="40"/><rect x="600" y="186" width="280" height="40"/><rect x="600" y="242" width="280" height="40"/><rect x="600" y="298" width="280" height="40"/><rect x="600" y="354" width="280" height="40"/></g>
+      <path class="flow" d="M640 150 C 700 210, 790 250, 840 318" fill="none" stroke="var(--pink)" stroke-width="3"/>
+      <circle cx="640" cy="150" r="7" fill="var(--cyan)"/><circle cx="840" cy="318" r="7" fill="var(--orange)"/>
+      <text class="lbl" x="740" y="430" text-anchor="middle">attention links the word “cup”</text>
+      <text class="lbl" x="740" y="452" text-anchor="middle">to the patch where the cup is</text>
+      <path class="flow" d="M922 270 H956" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#vla-ah)"/>
+    </g>
+    <!-- 4 · action -->
+    <g data-step>
+      <rect x="960" y="150" width="170" height="250" rx="14" fill="rgba(255,177,90,.07)" stroke="var(--orange)" stroke-width="2"/>
+      <text x="1045" y="186" text-anchor="middle" class="title-t">⚡ Action head</text>
+      <text class="lbl" x="1045" y="208" text-anchor="middle">noise → smooth motion</text>
+      <path d="M980 260 l12 -18 l12 26 l12 -30 l12 22 l12 -16 l12 24 l12 -20 l12 14 l12 -8" fill="none" stroke="var(--muted)" stroke-width="2"/>
+      <path d="M980 330 C 1020 300, 1070 300, 1110 330" fill="none" stroke="var(--cyan)" stroke-width="3"/>
+      <text class="lbl" x="1045" y="372" text-anchor="middle">diffusion / flow matching</text>
+      <text class="k" x="1160" y="22">📈 ACTION CHUNK</text>
+      <g fill="var(--cyan)"><rect x="1160" y="70" width="16" height="40"/><rect x="1182" y="60" width="16" height="50"/><rect x="1204" y="52" width="16" height="58"/><rect x="1226" y="48" width="16" height="62"/><rect x="1248" y="52" width="16" height="58"/><rect x="1270" y="62" width="16" height="48"/><rect x="1292" y="76" width="16" height="34"/><rect x="1314" y="88" width="16" height="22"/></g>
+      <text class="lbl" x="1160" y="132">next ~1 s of motion</text>
+      <path class="flow" d="M1132 240 C 1160 240 1170 160 1200 140" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#vla-ah)"/>
+      <path class="flow" d="M1245 140 V 250" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#vla-ah)"/>
+      <rect x="1210" y="470" width="90" height="16" fill="rgba(255,255,255,.18)"/>
+      <path d="M1255 470 L1222 380 L1300 320" fill="none" stroke="var(--blue)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="1255" cy="470" r="9" fill="var(--orange)"/><circle cx="1222" cy="380" r="9" fill="var(--orange)"/>
+      <path d="M1300 320 l20 -14 M1300 320 l14 20" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="1318" y="292" width="20" height="24" rx="3" fill="#ff5a5a"/>
+      <text class="lbl" x="1250" y="520" text-anchor="middle">~50×/s → motors</text>
+    </g>
+  </svg>
+  <p class="takeaway" data-step>Camera + words + body state <b>in</b> → a short burst of motor commands <b>out</b> — then look again and repeat.</p>
+  <aside class="notes">Click through the four stages. 1 · Inputs: what the camera sees, what you asked, and where the robot's joints are. 2 · Tokens: everything is cut into small pieces the model can read — image patches, words, numbers. 3 · The model: a vision-language model (pre-trained on the internet) uses attention to connect the word "cup" with the cup in the picture. 4 · The action head turns that understanding into an action chunk — the next second or so of joint commands — using diffusion or flow matching (noise → smooth motion). The robot executes it, the camera looks again, and the loop repeats many times a second. The interactive demo on the next slide is the same idea you can click.</aside>
+</section>
+
+<section class="slide" id="s7-4" data-section="Robot foundation models" data-title="Vision + Language → Action (VLA)">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · try it</p><h2>Vision + Language → Action (VLA)</h2></div>
   <div class="demo" data-demo="vla"></div>
   <aside class="notes">Pick a command and press Run. The camera image and your words go in, the model outputs action steps that move the arm. Same idea as ChatGPT predicting the next word — but it predicts the next movement.</aside>
 </section>
 
-<section class="slide optional" id="s7-4" data-section="Robot foundation models" data-title="Tokens and transformers">
+<section class="slide optional" id="s7-5" data-section="Robot foundation models" data-title="Tokens and transformers">
   <div class="slide-head"><p class="eyebrow">Optional · theory · how big models think</p><h2>Tokens and transformers</h2></div>
   <div class="pipeline">
     <div data-step><span class="k">1</span><h3>✂️ Tokens</h3><p>Words are cut into pieces, images into small patches, robot movements into numbers.</p></div>
@@ -481,7 +549,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">The transformer is the engine inside ChatGPT, Gemini and the robot foundation models. "Attention" is the key trick: it lets the model connect the word "cup" to the right part of the camera image.</aside>
 </section>
 
-<section class="slide optional" id="s7-5" data-section="Robot foundation models" data-title="Pre-training vs fine-tuning">
+<section class="slide optional" id="s7-6" data-section="Robot foundation models" data-title="Pre-training vs fine-tuning">
   <div class="slide-head"><p class="eyebrow">Optional · theory · how big models are built</p><h2>Pre-training vs fine-tuning</h2></div>
   <div class="cols-2">
     <div class="card" data-step><div class="emoji">🎓</div><h3>Pre-training</h3><p>General knowledge from huge data: internet images and text, plus robot data from many labs. Weeks on thousands of GPUs — done by big companies. <b>Like a degree.</b></p></div>
@@ -490,8 +558,8 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">This is why open foundation models matter for India: a small team doesn't need to train from scratch — it fine-tunes an open model on its own robot and task.</aside>
 </section>
 
-<section class="slide" id="s7-6" data-section="Robot foundation models" data-title="Inside a VLA">
-  <div class="slide-head"><p class="eyebrow">Robot foundation models · how it works</p><h2>Inside a VLA</h2></div>
+<section class="slide optional" id="s7-7" data-section="Robot foundation models" data-title="Inside a VLA">
+  <div class="slide-head"><p class="eyebrow">Optional · theory · inside a VLA</p><h2>Inside a VLA</h2></div>
   <div class="pipeline">
     <div data-step><span class="k">1 · See</span><h3>Vision encoder</h3><p>A vision transformer (e.g. SigLIP, DINOv2) turns each camera frame into a few hundred <b>image tokens</b>.</p></div>
     <div data-step><span class="k">2 · Understand</span><h3>Language model</h3><p>A pretrained vision-language model reads the image tokens <b>and</b> your words together. It already knows "apple" and "bowl" from the internet.</p></div>
@@ -499,10 +567,10 @@ instruction = <span class="s">"pick up the cup"</span>
     <div data-step><span class="k">4 · Act</span><h3>Action chunk</h3><p>A short burst of future commands — joint positions + gripper — streamed to the robot's controller many times a second.</p></div>
   </div>
   <p class="src" style="margin-top:26px" data-step>Trained on internet images &amp; text, then on robot demonstrations — e.g. Open X-Embodiment: 1M+ episodes from 22 kinds of robots.</p>
-  <aside class="notes">Walk the four boxes with the clicker. Key ideas: (1) a VLA reuses a model that already learned about the world from the web; (2) "action chunking": predicting several future steps at once makes motion smooth; (3) many designs split a slow "thinking" part from a fast "moving" part (NVIDIA calls them System 2 and System 1). The robot data usually comes from people teleoperating robots — the data-collection job from the careers section.</aside>
+  <aside class="notes">The same four stages as the illustration, with the technical names for self-study. Walk the four boxes with the clicker. Key ideas: (1) a VLA reuses a model that already learned about the world from the web; (2) "action chunking": predicting several future steps at once makes motion smooth; (3) many designs split a slow "thinking" part from a fast "moving" part (NVIDIA calls them System 2 and System 1). The robot data usually comes from people teleoperating robots — the data-collection job from the careers section.</aside>
 </section>
 
-<section class="slide" id="s7-7" data-section="Robot foundation models" data-title="NVIDIA Isaac GR00T">
+<section class="slide" id="s7-8" data-section="Robot foundation models" data-title="NVIDIA Isaac GR00T">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · a closer look</p><h2>NVIDIA Isaac GR00T: an open brain for humanoids</h2></div>
   <div class="cols-2" style="align-items:start">
     <div class="layers">
@@ -525,7 +593,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">GR00T = "Generalist Robot 00 Technology". The two-system idea comes from psychology (Kahneman's fast and slow thinking): the slow system plans, the fast system acts. The data pyramid is NVIDIA's answer to "there is no internet of robot actions": use a little real data, a lot of simulation, and a huge amount of human video. Version details beyond N1.6 come from secondary reports — say "announced" rather than promising features.</aside>
 </section>
 
-<section class="slide" id="s7-8" data-section="Robot foundation models" data-title="VLAs you can name">
+<section class="slide" id="s7-9" data-section="Robot foundation models" data-title="VLAs you can name">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · the landscape</p><h2>VLAs you can name</h2></div>
   <table class="tool-table">
     <tr><th>Model</th><th>Who</th><th>Open?</th><th>Key idea</th></tr>
@@ -540,13 +608,13 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Pick three to talk about: RT-2 (the start), GR00T (open, for humanoids), SmolVLA (something a student can run tonight). "Open" means you can download the weights — always check the licence for commercial use.</aside>
 </section>
 
-<section class="slide optional" id="s7-9" data-section="Robot foundation models" data-title="Diffusion policies: from noise to motion">
+<section class="slide optional" id="s7-10" data-section="Robot foundation models" data-title="Diffusion policies: from noise to motion">
   <div class="slide-head"><p class="eyebrow">Optional · technology · how robots move smoothly</p><h2>Diffusion policies: from noise to motion</h2></div>
   <div class="demo" data-demo="diffusion"></div>
   <aside class="notes">Image generators like Stable Diffusion start from noise and "denoise" into a picture. Diffusion Policy (2023) does the same for robot motions. The advantage: when there are several right answers (go left or right around an obstacle), it picks one cleanly instead of averaging them into a path that hits the obstacle. π0 and GR00T use a close cousin called flow matching.</aside>
 </section>
 
-<section class="slide optional" id="s7-10" data-section="Robot foundation models" data-title="Gemini Robotics 2">
+<section class="slide optional" id="s7-11" data-section="Robot foundation models" data-title="Gemini Robotics 2">
   <div class="slide-head"><p class="eyebrow">Optional · videos · Google DeepMind</p><h2>Gemini Robotics 2</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="-rYFDefcq3k"></figure>
@@ -555,7 +623,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Google DeepMind's model controls a humanoid "from feet to fingertips" and understands spoken instructions.</aside>
 </section>
 
-<section class="slide optional" id="s7-11" data-section="Robot foundation models" data-title="Open models anyone can download">
+<section class="slide optional" id="s7-12" data-section="Robot foundation models" data-title="Open models anyone can download">
   <div class="slide-head"><p class="eyebrow">Optional · videos · open models</p><h2>Open models anyone can download</h2></div>
   <div class="grid-v">
     <figure class="yt" data-v="GHySQMMrIa4"></figure>
@@ -565,7 +633,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Unitree open-sourced a humanoid foundation model; Physical Intelligence open-sourced π0. Students can download and try these with Hugging Face LeRobot — links on the Resources page.</aside>
 </section>
 
-<section class="slide" id="s7-12" data-section="Robot foundation models" data-title="The LeRobot project">
+<section class="slide" id="s7-13" data-section="Robot foundation models" data-title="The LeRobot project">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · open source</p><h2>The LeRobot project</h2></div>
   <p class="lede" style="margin-bottom:26px">Hugging Face's open-source robot-learning library (2024, PyTorch). The goal: make robot learning as easy to start as text AI.</p>
   <div class="cols">
@@ -578,7 +646,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Analogy: Hugging Face Transformers made language AI accessible to everyone; LeRobot is trying to do the same for robots. One library covers the whole loop: record data, share it, train a policy, run it on a real arm. Next: that loop step by step, then real videos of it (record → train → test), then arms you can buy.</aside>
 </section>
 
-<section class="slide" id="s7-13" data-section="Robot foundation models" data-title="LeRobot: record, train, run">
+<section class="slide" id="s7-14" data-section="Robot foundation models" data-title="LeRobot: record, train, run">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · LeRobot workflow</p><h2>LeRobot: record, train, run</h2></div>
   <p class="lede" style="margin-bottom:28px">The whole loop — from a person showing the task to a robot doing it alone — in one library.</p>
   <div class="pipeline">
@@ -590,7 +658,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">The imitation-learning demo earlier is exactly what LeRobot does for real. Leader arm: you move it by hand. Follower arm: copies you while cameras record. ACT = "Action Chunking with Transformers" from the ALOHA project; SmolVLA and π0 are VLAs you can fine-tune on your own demos. Typical first project: 50 demonstrations of picking up a cube, a few hours of training on one GPU.</aside>
 </section>
 
-<section class="slide" id="s7-14" data-section="Robot foundation models" data-title="Watch it happen: record → train → test">
+<section class="slide" id="s7-15" data-section="Robot foundation models" data-title="Watch it happen: record → train → test">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · the full loop on video</p><h2>Watch it happen: record → train → test</h2></div>
   <div class="loop3">
     <div data-step><p class="k">1 · Record the dataset</p><figure class="yt" data-v="n_Ljp_xuFEM"></figure><p>A person moves the leader arm; the follower copies it while cameras record every episode.</p></div>
@@ -601,7 +669,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Reveal one step at a time and play ~20 seconds of each clip. Clips 1 and 3 are Hugging Face's official tutorials (2024, Koch arm — the SO-101's predecessor); clip 2 is Seeed Studio's official reBot B601 tutorial. The commands are the same idea on any LeRobot arm: record, train, evaluate. Emphasise the testing step: robot learning results are always reported as a success rate over many trials.</aside>
 </section>
 
-<section class="slide optional" id="s7-15" data-section="Robot foundation models" data-title="reBot B601 + LeRobot, step by step">
+<section class="slide optional" id="s7-16" data-section="Robot foundation models" data-title="reBot B601 + LeRobot, step by step">
   <div class="slide-head"><p class="eyebrow">Optional · videos · reBot tutorials</p><h2>reBot B601 + LeRobot, step by step</h2></div>
   <div class="grid-v">
     <figure class="yt" data-v="PoMv3mw8SGk"></figure>
@@ -611,7 +679,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">For self-study: the full official tutorial series for the reBot Arm B601-DM with LeRobot. Part 3 shows the leader–follower teleoperation and camera placement that make good demonstrations.</aside>
 </section>
 
-<section class="slide optional" id="s7-16" data-section="Robot foundation models" data-title="Community results on low-cost arms">
+<section class="slide optional" id="s7-17" data-section="Robot foundation models" data-title="Community results on low-cost arms">
   <div class="slide-head"><p class="eyebrow">Optional · videos · community</p><h2>Community results on low-cost arms</h2></div>
   <div class="grid-v">
     <figure class="yt" data-v="HYV75DvH0Sg"></figure>
@@ -621,7 +689,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Community videos — results and claims are the creators' own. Good for showing students that individuals at home are training robot policies today.</aside>
 </section>
 
-<section class="slide" id="s7-17" data-section="Robot foundation models" data-title="Robot arms to start with">
+<section class="slide" id="s7-18" data-section="Robot foundation models" data-title="Robot arms to start with">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · hardware</p><h2>Robot arms to start with</h2></div>
   <div class="cols">
     <div class="card" data-step><p class="k">Entry · open source</p><h3>SO-101</h3><p>Hugging Face × TheRobotStudio. 5 joints + gripper, 3D-printable, leader + follower pair. LeRobot's flagship — the cheapest way in.</p></div>
@@ -632,7 +700,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">The pattern for all three: a leader arm you move by hand and a follower arm that copies it — that's how you record demonstrations for imitation learning and VLA fine-tuning. Start with simulation or an SO-101; move up when you need more payload, reach or reliability. Check Indian distributors and import duties before ordering.</aside>
 </section>
 
-<section class="slide" id="s7-18" data-section="Robot foundation models" data-title="Where ROS 2 fits">
+<section class="slide" id="s7-19" data-section="Robot foundation models" data-title="Where ROS 2 fits">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · the real robot</p><h2>Where ROS 2 fits</h2></div>
   <div class="layers">
     <div data-step><b>🧠 AI brain</b><span>A VLA or learned policy decides what to do — it runs as one <code>ROS 2 node</code> among many.</span></div>
@@ -837,7 +905,7 @@ instruction = <span class="s">"pick up the cup"</span>
 
 <section class="slide" id="s11-1" data-section="Uses, limits &amp; ethics" data-title="Physical AI at work today">
   <div class="slide-head"><p class="eyebrow">Uses, limits &amp; ethics · real deployments</p><h2>Physical AI at work today</h2></div>
-  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+  <div class="cols cols-3">
     <div class="card" data-step><div class="emoji">🚕</div><h3>Roads</h3><p>Driverless taxis carry paying riders every day in several US cities (Waymo).</p></div>
     <div class="card" data-step><div class="emoji">📦</div><h3>Warehouses</h3><p>Digit humanoids move totes at customer sites; Stretch has moved 50 million boxes; Amazon runs one of the largest robot fleets.</p></div>
     <div class="card" data-step><div class="emoji">🇮🇳</div><h3>Made in India</h3><p>Addverb, GreyOrange, Ati Motors and Unbox Robotics automate warehouses and factories in India and abroad.</p></div>
@@ -940,6 +1008,8 @@ instruction = <span class="s">"pick up the cup"</span>
   <div class="demo" data-demo="credits"></div>
   <aside class="notes">Appendix — not presented.</aside>
 </section>
+
+
 
 
 

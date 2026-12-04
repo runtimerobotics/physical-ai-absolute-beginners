@@ -421,3 +421,17 @@ body.read .slide ol.big li, body.read .slide ul.big li { font-size: clamp(18px, 
 .loop3 > div:nth-child(3) { border-color: var(--orange); }
 .loop3 > div > p:last-child { font-size: 17px !important; margin-top: 8px; }
 @media (max-width: 900px) { .loop3 { grid-template-columns: 1fr; } }
+/* VLA illustration */
+.vla-svg { width: 100%; height: auto; max-height: 560px; display: block; }
+.vla-svg text { fill: var(--ink); font-family: Inter, sans-serif; }
+.vla-svg .k { fill: var(--cyan); font: 600 15px "IBM Plex Mono", monospace; letter-spacing: .08em; }
+.vla-svg .lbl { fill: var(--muted); font: 500 15px "IBM Plex Mono", monospace; }
+.vla-svg .big-t { font-size: 22px; font-weight: 600; }
+.vla-svg .mono-t { font: 500 17px "IBM Plex Mono", monospace; }
+.vla-svg .title-t { font-size: 22px; font-weight: 700; }
+.flow { stroke-dasharray: 6 8; }
+@media (prefers-reduced-motion: no-preference) { .slide.active .flow { animation: flow 1.2s linear infinite; } }
+@keyframes flow { to { stroke-dashoffset: -28; } }
+.vla-svg + .takeaway { margin-top: 6px !important; }
+.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .cols-3 { grid-template-columns: 1fr; } }
