@@ -437,7 +437,7 @@ body.read .slide ol.big li, body.read .slide ul.big li { font-size: clamp(18px, 
 @media (max-width: 900px) { .cols-3 { grid-template-columns: 1fr; } }
 .timeline .nm { display: block; margin-top: 2px; font: 500 14px "IBM Plex Mono", monospace; color: var(--muted); }
 /* cover: 3D pick-and-place arm */
-.hero3d { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); width: 640px; height: 640px; z-index: 1; cursor: grab; }
+.hero3d { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 620px; height: 640px; z-index: 1; cursor: grab; }
 .hero3d:active { cursor: grabbing; }
 .hero3d canvas { width: 100% !important; height: 100% !important; display: block; }
 .hero3d-cap { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 500 13px var(--mono) !important; color: var(--muted) !important; letter-spacing: .06em; pointer-events: none; max-width: none !important; }
