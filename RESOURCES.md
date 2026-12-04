@@ -10,7 +10,7 @@ The full clickable skill tree is on the site (slide 11.4). Everything below is f
 | Maths | [Khan Academy: Linear algebra](https://www.khanacademy.org/math/linear-algebra) |
 | Linux | [Ubuntu: Command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners) |
 | Git | [GitHub Skills](https://skills.github.com/) |
-| ROS 2 | [Official ROS 2 tutorials](https://docs.ros.org/en/rolling/Tutorials.html) |
+| ROS 2 | [Official ROS 2 tutorials](https://docs.ros.org/en/jazzy/Tutorials.html) |
 | Robotics theory | [Modern Robotics (Northwestern)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) |
 | Indian university courses | [NPTEL](https://nptel.ac.in/) |
 | Deep learning | [PyTorch: Learn the Basics](https://pytorch.org/tutorials/beginner/basics/intro.html) |

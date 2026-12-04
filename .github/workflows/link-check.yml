@@ -14,7 +14,7 @@ jobs:
       - name: Check links in docs and data
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --max-retries 2 --timeout 30 --accept 200,206,403,406,429,999 --exclude 'abb\.com|businesswire\.com|fftai\.com' --exclude-path node_modules './**/*.md' './data/*.json' './index.html'
+          args: --no-progress --max-retries 2 --timeout 30 --accept 200,206,403,406,429,999 --exclude 'abb\.com|businesswire\.com|fftai\.com|localhost|qr\.svg' --exclude-path node_modules './**/*.md' './data/*.json' './index.html'
           fail: true
       - name: Check every YouTube video still exists and is embeddable
         run: |

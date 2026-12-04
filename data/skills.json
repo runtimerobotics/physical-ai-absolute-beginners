@@ -7,7 +7,7 @@
       {"name": "Git & GitHub", "why": "How engineers share code — and how employers see your work.", "course": "GitHub Skills", "url": "https://skills.github.com/", "project": "Put every project you build on GitHub with a README and a video.", "time": "1 week"}
     ]},
     {"name": "2 · Robotics core", "skills": [
-      {"name": "ROS 2", "why": "The most-requested skill in robotics job posts.", "course": "Official ROS 2 tutorials", "url": "https://docs.ros.org/en/rolling/Tutorials.html", "project": "Make the turtlesim turtle draw a square, then a star.", "time": "6–8 weeks"},
+      {"name": "ROS 2", "why": "The most-requested skill in robotics job posts.", "course": "Official ROS 2 tutorials", "url": "https://docs.ros.org/en/jazzy/Tutorials.html", "project": "Make the turtlesim turtle draw a square, then a star.", "time": "6–8 weeks"},
       {"name": "Kinematics & motion", "why": "How joint angles become hand positions (and back).", "course": "Modern Robotics (Northwestern, free book + videos)", "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics", "project": "Code the 2-joint arm from this talk yourself.", "time": "8 weeks"},
       {"name": "A simulator", "why": "Test robots safely and for free.", "course": "MuJoCo documentation & tutorials", "url": "https://mujoco.readthedocs.io/", "project": "Load a robot arm model and make it wave.", "time": "3 weeks"},
       {"name": "Control basics (PID)", "why": "Keeps motors at the right speed and robots balanced.", "course": "NPTEL — free Indian university robotics & control courses", "url": "https://nptel.ac.in/", "project": "Simulate a line-follower with a PID controller.", "time": "4 weeks"}
