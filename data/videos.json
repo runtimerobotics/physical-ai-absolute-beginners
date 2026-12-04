@@ -297,6 +297,76 @@
         12,
         9
       ]
+    },
+    {
+      "id": "n_Ljp_xuFEM",
+      "title": "Record Dataset: LeRobot Tutorial #4",
+      "channel": "Hugging Face",
+      "official": true,
+      "date": "2024-08-13",
+      "section": [
+        7
+      ]
+    },
+    {
+      "id": "qwgoVH6fnlE",
+      "title": "reBot B601 DM LeRobot Tutorial — 4 Data Collection & Training",
+      "channel": "Seeed Studio",
+      "official": true,
+      "date": null,
+      "section": [
+        7
+      ]
+    },
+    {
+      "id": "Il3Kt8vqpI8",
+      "title": "Evaluate Policy: LeRobot Tutorial #5",
+      "channel": "Hugging Face",
+      "official": true,
+      "date": "2024-08-13",
+      "section": [
+        7
+      ]
+    },
+    {
+      "id": "PoMv3mw8SGk",
+      "title": "reBot B601 DM LeRobot Tutorial — 1 Introduction",
+      "channel": "Seeed Studio",
+      "official": true,
+      "date": null,
+      "section": [
+        7
+      ]
+    },
+    {
+      "id": "v8Ek1Ad1VWo",
+      "title": "reBot B601 DM LeRobot Tutorial — 3 Teleoperation & Camera Setup",
+      "channel": "Seeed Studio",
+      "official": true,
+      "date": null,
+      "section": [
+        7
+      ]
+    },
+    {
+      "id": "HYV75DvH0Sg",
+      "title": "Can $300 AI Robot Arms Learn to Hand Off? (ACT vs SmolVLA)",
+      "channel": "Brogan M. Pratt (community)",
+      "official": false,
+      "date": null,
+      "section": [
+        7
+      ]
+    },
+    {
+      "id": "aGcpayTDnXI",
+      "title": "100% Pick-and-Place Success with LeRobot + SO-ARM 101",
+      "channel": "Whitney Design Labs (community)",
+      "official": false,
+      "date": null,
+      "section": [
+        7
+      ]
     }
   ]
 }

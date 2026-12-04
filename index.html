@@ -84,7 +84,7 @@
   <p class="eyebrow">Part 1 · The big idea</p>
   <h2>What is Physical AI?</h2>
   <p class="lede">AI that doesn't just think — it acts in the real world.</p>
-  <aside class="notes">Transition: "So what exactly is Physical AI?"</aside>
+  <aside class="notes">Transition: "So what exactly is Physical AI?" This chapter sets up the one idea everything else hangs on: AI that acts in the real world — and how that differs from traditional, hand-programmed robots. The move-the-cup demo is the moment it clicks.</aside>
 </section>
 
 <section class="slide" id="s2-1" data-section="What is Physical AI?" data-title="AI = software that learns patterns from examples">
@@ -278,7 +278,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <p class="eyebrow">Part 2 · How robots work</p>
   <h2>How robots see</h2>
   <p class="lede">From a grid of numbers to "that's an apple".</p>
-  <aside class="notes">Transition: "First, how does a robot see?"</aside>
+  <aside class="notes">Transition: "First, how does a robot see?" Short chapter: object detection, then (optional) how a neural network builds up from edges to objects, then the hard part — seeing in a home it has never visited.</aside>
 </section>
 
 <section class="slide" id="s4-1" data-section="How robots see" data-title="AI turns pixels into things">
@@ -393,7 +393,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <p class="eyebrow">Part 3 · How robots learn</p>
   <h2>Simulation &amp; digital twins</h2>
   <p class="lede">Practise in a virtual world before the real one.</p>
-  <aside class="notes">Transition: "Where do robots get all that practice?"</aside>
+  <aside class="notes">Transition: "Where do robots get all that practice?" Simulation lets thousands of robots practise at once; the sim-to-real demo shows why randomising the simulator matters. World models are the newest twist.</aside>
 </section>
 
 <section class="slide" id="s6-1" data-section="Simulation &amp; digital twins" data-title="Practise in a video game first">
@@ -554,8 +554,8 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Image generators like Stable Diffusion start from noise and "denoise" into a picture. Diffusion Policy (2023) does the same for robot motions. The advantage: when there are several right answers (go left or right around an obstacle), it picks one cleanly instead of averaging them into a path that hits the obstacle. π0 and GR00T use a close cousin called flow matching.</aside>
 </section>
 
-<section class="slide" id="s7-10" data-section="Robot foundation models" data-title="Gemini Robotics 2">
-  <div class="slide-head"><p class="eyebrow">Robot foundation models · Google DeepMind</p><h2>Gemini Robotics 2</h2></div>
+<section class="slide optional" id="s7-10" data-section="Robot foundation models" data-title="Gemini Robotics 2">
+  <div class="slide-head"><p class="eyebrow">Optional · videos · Google DeepMind</p><h2>Gemini Robotics 2</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="-rYFDefcq3k"></figure>
     <div class="watch"><p class="k">Watch for</p><ul><li>A spoken instruction turns into action</li><li>The whole body moving, "feet to fingertips"</li><li>Objects the robot hasn't seen before</li></ul><p class="why"><b>Why it matters:</b> The big AI labs are bringing ChatGPT-style models into robot bodies.</p></div>
@@ -583,7 +583,7 @@ instruction = <span class="s">"pick up the cup"</span>
     <div class="card" data-step><div class="emoji">🌍</div><h3>Community</h3><p>Global hackathons, Discord, tutorials — and simulation if you have no robot yet.</p></div>
   </div>
   <p class="src" style="margin-top:20px"><a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener">github.com/huggingface/lerobot</a> · <a href="https://huggingface.co/docs/lerobot" target="_blank" rel="noopener">huggingface.co/docs/lerobot</a></p>
-  <aside class="notes">Analogy: Hugging Face Transformers made language AI accessible to everyone; LeRobot is trying to do the same for robots. One library covers the whole loop: record data, share it, train a policy, run it on a real arm. Next slide shows that loop; the one after shows arms you can buy.</aside>
+  <aside class="notes">Analogy: Hugging Face Transformers made language AI accessible to everyone; LeRobot is trying to do the same for robots. One library covers the whole loop: record data, share it, train a policy, run it on a real arm. Next: that loop step by step, then real videos of it (record → train → test), then arms you can buy.</aside>
 </section>
 
 <section class="slide" id="s7-13" data-section="Robot foundation models" data-title="LeRobot: record, train, run">
@@ -598,7 +598,38 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">The imitation-learning demo earlier is exactly what LeRobot does for real. Leader arm: you move it by hand. Follower arm: copies you while cameras record. ACT = "Action Chunking with Transformers" from the ALOHA project; SmolVLA and π0 are VLAs you can fine-tune on your own demos. Typical first project: 50 demonstrations of picking up a cube, a few hours of training on one GPU.</aside>
 </section>
 
-<section class="slide" id="s7-14" data-section="Robot foundation models" data-title="Robot arms to start with">
+<section class="slide" id="s7-14" data-section="Robot foundation models" data-title="Watch it happen: record → train → test">
+  <div class="slide-head"><p class="eyebrow">Robot foundation models · the full loop on video</p><h2>Watch it happen: record → train → test</h2></div>
+  <div class="loop3">
+    <div data-step><p class="k">1 · Record the dataset</p><figure class="yt" data-v="n_Ljp_xuFEM"></figure><p>A person moves the leader arm; the follower copies it while cameras record every episode.</p></div>
+    <div data-step><p class="k">2 · Train the policy</p><figure class="yt" data-v="qwgoVH6fnlE"></figure><p>The recordings become a LeRobot dataset; a policy (e.g. ACT) learns from them on a GPU.</p></div>
+    <div data-step><p class="k">3 · Test it on the robot</p><figure class="yt" data-v="Il3Kt8vqpI8"></figure><p>Hands off: the trained policy controls the arm. Count successes over many tries.</p></div>
+  </div>
+  <p class="takeaway" data-step>Typical first project: ~50 demonstrations of one task → a few hours of training on one GPU → test 10–20 times and count the successes.</p>
+  <aside class="notes">Reveal one step at a time and play ~20 seconds of each clip. Clips 1 and 3 are Hugging Face's official tutorials (2024, Koch arm — the SO-101's predecessor); clip 2 is Seeed Studio's official reBot B601 tutorial. The commands are the same idea on any LeRobot arm: record, train, evaluate. Emphasise the testing step: robot learning results are always reported as a success rate over many trials.</aside>
+</section>
+
+<section class="slide optional" id="s7-15" data-section="Robot foundation models" data-title="reBot B601 + LeRobot, step by step">
+  <div class="slide-head"><p class="eyebrow">Optional · videos · reBot tutorials</p><h2>reBot B601 + LeRobot, step by step</h2></div>
+  <div class="grid-v">
+    <figure class="yt" data-v="PoMv3mw8SGk"></figure>
+    <figure class="yt" data-v="v8Ek1Ad1VWo"></figure>
+  </div>
+  <p class="takeaway">Seeed Studio's official series: introduction → set-up → teleoperation &amp; cameras → data collection &amp; training (shown on the previous slide).</p>
+  <aside class="notes">For self-study: the full official tutorial series for the reBot Arm B601-DM with LeRobot. Part 3 shows the leader–follower teleoperation and camera placement that make good demonstrations.</aside>
+</section>
+
+<section class="slide optional" id="s7-16" data-section="Robot foundation models" data-title="Community results on low-cost arms">
+  <div class="slide-head"><p class="eyebrow">Optional · videos · community</p><h2>Community results on low-cost arms</h2></div>
+  <div class="grid-v">
+    <figure class="yt" data-v="HYV75DvH0Sg"></figure>
+    <figure class="yt" data-v="aGcpayTDnXI"></figure>
+  </div>
+  <p class="takeaway">Independent builders, not the companies: two SO-101 arms learning a mid-air hand-off (ACT vs SmolVLA, same 30 demos), and an imitation-learning pick-and-place on consumer hardware.</p>
+  <aside class="notes">Community videos — results and claims are the creators' own. Good for showing students that individuals at home are training robot policies today.</aside>
+</section>
+
+<section class="slide" id="s7-17" data-section="Robot foundation models" data-title="Robot arms to start with">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · hardware</p><h2>Robot arms to start with</h2></div>
   <div class="cols">
     <div class="card" data-step><p class="k">Entry · open source</p><h3>SO-101</h3><p>Hugging Face × TheRobotStudio. 5 joints + gripper, 3D-printable, leader + follower pair. LeRobot's flagship — the cheapest way in.</p></div>
@@ -609,7 +640,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">The pattern for all three: a leader arm you move by hand and a follower arm that copies it — that's how you record demonstrations for imitation learning and VLA fine-tuning. Start with simulation or an SO-101; move up when you need more payload, reach or reliability. Check Indian distributors and import duties before ordering.</aside>
 </section>
 
-<section class="slide" id="s7-15" data-section="Robot foundation models" data-title="Where ROS 2 fits">
+<section class="slide" id="s7-18" data-section="Robot foundation models" data-title="Where ROS 2 fits">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · the real robot</p><h2>Where ROS 2 fits</h2></div>
   <div class="layers">
     <div data-step><b>🧠 AI brain</b><span>A VLA or learned policy decides what to do — it runs as one <code>ROS 2 node</code> among many.</span></div>
@@ -627,7 +658,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <p class="eyebrow">Showcase · December 2026</p>
   <h2>Latest robots</h2>
   <p class="lede">The robots everyone is talking about, and how to judge a demo.</p>
-  <aside class="notes">Transition: "Let's look at who is actually building these."</aside>
+  <aside class="notes">Transition: "Let's look at who is actually building these." Keep this chapter fast — pick two or three clips from the gallery and end with the hype check so the audience can judge any robot video they see later.</aside>
 </section>
 
 <section class="slide" id="s8-1" data-section="Latest robots" data-title="Robot gallery">
@@ -740,7 +771,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <p class="eyebrow">Part 5 · Your future</p>
   <h2>Careers: jobs &amp; skills</h2>
   <p class="lede">Twelve roles, real pay ranges, and a skill tree to start today.</p>
-  <aside class="notes">Transition: "And here's where you come in."</aside>
+  <aside class="notes">Transition: "And here's where you come in." Show that there are roles for coders and non-coders, real pay numbers for India, the tools to learn, and one concrete first step for this week.</aside>
 </section>
 
 <section class="slide" id="s10-1" data-section="Careers: jobs &amp; skills" data-title="12 jobs in robotics — 6 need no coding">
@@ -909,6 +940,8 @@ instruction = <span class="s">"pick up the cup"</span>
   <div class="demo" data-demo="credits"></div>
   <aside class="notes">Appendix — not presented.</aside>
 </section>
+
+
 
 
 

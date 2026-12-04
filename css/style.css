@@ -415,3 +415,9 @@ body.read .slide ol.big li, body.read .slide ul.big li { font-size: clamp(18px, 
 .tl-mini { list-style: none; padding: 0; margin: 8px 0 0; }
 .tl-mini li { font-size: 18px; border-left: 2px solid var(--orange); padding-left: 12px; margin: 8px 0; }
 .cols-2 .layers > div { grid-template-columns: 1fr; gap: 4px; }
+.loop3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.loop3 > div { min-width: 0; padding: 16px; background: rgba(255,255,255,.035); border-top: 3px solid var(--cyan); }
+.loop3 > div:nth-child(2) { border-color: var(--blue); }
+.loop3 > div:nth-child(3) { border-color: var(--orange); }
+.loop3 > div > p:last-child { font-size: 17px !important; margin-top: 8px; }
+@media (max-width: 900px) { .loop3 { grid-template-columns: 1fr; } }
