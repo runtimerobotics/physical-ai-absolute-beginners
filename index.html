@@ -102,6 +102,21 @@
   <aside class="notes">Keep it simple: AI does not follow a list of rules written by people. It learns from lots of examples. That's what ChatGPT and your phone's photo search do.</aside>
 </section>
 
+<section class="slide" id="s2-10" data-section="What is Physical AI?" data-title="Inside a neural network">
+  <div class="slide-head"><p class="eyebrow">What is Physical AI? · neural networks</p><h2>Inside a neural network</h2></div>
+  <svg class="nn" viewBox="0 0 1240 470" text-anchor="middle" font-family="inherit" role="img" aria-label="A neural network: a cat photo enters as pixels on the left, signals flow through two hidden layers of neurons, and the output says cat 92 percent, dog 8 percent">
+    <text x="70" y="255" font-size="80">🐱</text>
+    <g class="nn-edges"><path d="M200 110 L480 70"/><path d="M200 110 L480 150"/><path d="M200 110 L480 230"/><path d="M200 110 L480 310"/><path d="M200 110 L480 390"/><path d="M200 190 L480 70"/><path d="M200 190 L480 150"/><path d="M200 190 L480 230"/><path d="M200 190 L480 310"/><path d="M200 190 L480 390"/><path d="M200 270 L480 70"/><path d="M200 270 L480 150"/><path d="M200 270 L480 230"/><path d="M200 270 L480 310"/><path d="M200 270 L480 390"/><path d="M200 350 L480 70"/><path d="M200 350 L480 150"/><path d="M200 350 L480 230"/><path d="M200 350 L480 310"/><path d="M200 350 L480 390"/><path d="M480 70 L760 70"/><path d="M480 70 L760 150"/><path d="M480 70 L760 230"/><path d="M480 70 L760 310"/><path d="M480 70 L760 390"/><path d="M480 150 L760 70"/><path d="M480 150 L760 150"/><path d="M480 150 L760 230"/><path d="M480 150 L760 310"/><path d="M480 150 L760 390"/><path d="M480 230 L760 70"/><path d="M480 230 L760 150"/><path d="M480 230 L760 230"/><path d="M480 230 L760 310"/><path d="M480 230 L760 390"/><path d="M480 310 L760 70"/><path d="M480 310 L760 150"/><path d="M480 310 L760 230"/><path d="M480 310 L760 310"/><path d="M480 310 L760 390"/><path d="M480 390 L760 70"/><path d="M480 390 L760 150"/><path d="M480 390 L760 230"/><path d="M480 390 L760 310"/><path d="M480 390 L760 390"/><path d="M760 70 L1040 170"/><path d="M760 70 L1040 290"/><path d="M760 150 L1040 170"/><path d="M760 150 L1040 290"/><path d="M760 230 L1040 170"/><path d="M760 230 L1040 290"/><path d="M760 310 L1040 170"/><path d="M760 310 L1040 290"/><path d="M760 390 L1040 170"/><path d="M760 390 L1040 290"/></g>
+    <g class="nn-sig"><path d="M200 110 L480 70" pathLength="1" style="--d:0s"/><path d="M200 110 L480 150" pathLength="1" style="--d:0s"/><path d="M200 110 L480 230" pathLength="1" style="--d:0s"/><path d="M200 110 L480 310" pathLength="1" style="--d:0s"/><path d="M200 110 L480 390" pathLength="1" style="--d:0s"/><path d="M200 190 L480 70" pathLength="1" style="--d:0s"/><path d="M200 190 L480 150" pathLength="1" style="--d:0s"/><path d="M200 190 L480 230" pathLength="1" style="--d:0s"/><path d="M200 190 L480 310" pathLength="1" style="--d:0s"/><path d="M200 190 L480 390" pathLength="1" style="--d:0s"/><path d="M200 270 L480 70" pathLength="1" style="--d:0s"/><path d="M200 270 L480 150" pathLength="1" style="--d:0s"/><path d="M200 270 L480 230" pathLength="1" style="--d:0s"/><path d="M200 270 L480 310" pathLength="1" style="--d:0s"/><path d="M200 270 L480 390" pathLength="1" style="--d:0s"/><path d="M200 350 L480 70" pathLength="1" style="--d:0s"/><path d="M200 350 L480 150" pathLength="1" style="--d:0s"/><path d="M200 350 L480 230" pathLength="1" style="--d:0s"/><path d="M200 350 L480 310" pathLength="1" style="--d:0s"/><path d="M200 350 L480 390" pathLength="1" style="--d:0s"/><path d="M480 70 L760 70" pathLength="1" style="--d:1s"/><path d="M480 70 L760 150" pathLength="1" style="--d:1s"/><path d="M480 70 L760 230" pathLength="1" style="--d:1s"/><path d="M480 70 L760 310" pathLength="1" style="--d:1s"/><path d="M480 70 L760 390" pathLength="1" style="--d:1s"/><path d="M480 150 L760 70" pathLength="1" style="--d:1s"/><path d="M480 150 L760 150" pathLength="1" style="--d:1s"/><path d="M480 150 L760 230" pathLength="1" style="--d:1s"/><path d="M480 150 L760 310" pathLength="1" style="--d:1s"/><path d="M480 150 L760 390" pathLength="1" style="--d:1s"/><path d="M480 230 L760 70" pathLength="1" style="--d:1s"/><path d="M480 230 L760 150" pathLength="1" style="--d:1s"/><path d="M480 230 L760 230" pathLength="1" style="--d:1s"/><path d="M480 230 L760 310" pathLength="1" style="--d:1s"/><path d="M480 230 L760 390" pathLength="1" style="--d:1s"/><path d="M480 310 L760 70" pathLength="1" style="--d:1s"/><path d="M480 310 L760 150" pathLength="1" style="--d:1s"/><path d="M480 310 L760 230" pathLength="1" style="--d:1s"/><path d="M480 310 L760 310" pathLength="1" style="--d:1s"/><path d="M480 310 L760 390" pathLength="1" style="--d:1s"/><path d="M480 390 L760 70" pathLength="1" style="--d:1s"/><path d="M480 390 L760 150" pathLength="1" style="--d:1s"/><path d="M480 390 L760 230" pathLength="1" style="--d:1s"/><path d="M480 390 L760 310" pathLength="1" style="--d:1s"/><path d="M480 390 L760 390" pathLength="1" style="--d:1s"/><path d="M760 70 L1040 170" pathLength="1" style="--d:2s"/><path d="M760 70 L1040 290" pathLength="1" style="--d:2s"/><path d="M760 150 L1040 170" pathLength="1" style="--d:2s"/><path d="M760 150 L1040 290" pathLength="1" style="--d:2s"/><path d="M760 230 L1040 170" pathLength="1" style="--d:2s"/><path d="M760 230 L1040 290" pathLength="1" style="--d:2s"/><path d="M760 310 L1040 170" pathLength="1" style="--d:2s"/><path d="M760 310 L1040 290" pathLength="1" style="--d:2s"/><path d="M760 390 L1040 170" pathLength="1" style="--d:2s"/><path d="M760 390 L1040 290" pathLength="1" style="--d:2s"/></g>
+    <g class="nn-nodes"><circle cx="200" cy="110" r="17" style="--d:0s"/><circle cx="200" cy="190" r="17" style="--d:0s"/><circle cx="200" cy="270" r="17" style="--d:0s"/><circle cx="200" cy="350" r="17" style="--d:0s"/><circle cx="480" cy="70" r="17" style="--d:1s"/><circle cx="480" cy="150" r="17" style="--d:1s"/><circle cx="480" cy="230" r="17" style="--d:1s"/><circle cx="480" cy="310" r="17" style="--d:1s"/><circle cx="480" cy="390" r="17" style="--d:1s"/><circle cx="760" cy="70" r="17" style="--d:2s"/><circle cx="760" cy="150" r="17" style="--d:2s"/><circle cx="760" cy="230" r="17" style="--d:2s"/><circle cx="760" cy="310" r="17" style="--d:2s"/><circle cx="760" cy="390" r="17" style="--d:2s"/><circle cx="1040" cy="170" r="17" style="--d:3s"/><circle cx="1040" cy="290" r="17" style="--d:3s"/></g>
+    <text class="nn-out" x="1080" y="178" text-anchor="start" style="--d:3s">cat 92%</text>
+    <text x="1080" y="298" text-anchor="start" fill="var(--muted)" font-size="26">dog 8%</text>
+    <g fill="var(--cyan)" font-size="16" font-weight="600" letter-spacing="2"><text x="200" y="450">INPUT · PIXELS</text><text x="620" y="450">HIDDEN LAYERS · FIND PATTERNS</text><text x="1040" y="450">OUTPUT · ANSWER</text></g>
+  </svg>
+  <p class="big" style="margin-top:18px">Each circle is a tiny <b>neuron</b>. Each line is a <b>dial</b> (a number) that makes a signal stronger or weaker. Pixels go in on the left, signals flow right, and the answer comes out.</p>
+  <aside class="notes">Point at the animation: the photo becomes numbers (pixels), every neuron adds up the signals coming in through its lines, and passes the result on. Early layers spot simple things like edges, later layers combine them into ears and whiskers, and the last layer says "cat". The lines are the dials from the next slide: learning means adjusting them. Real networks have millions or billions of these lines.</aside>
+</section>
+
 <section class="slide optional" id="s2-2" data-section="What is Physical AI?" data-title="How does AI learn?">
   <div class="slide-head"><p class="eyebrow">Optional · theory · neural networks</p><h2>How does AI learn?</h2></div>
   <svg viewBox="0 0 1200 330" style="width:100%;margin-top:20px" font-family="inherit" text-anchor="middle" role="img" aria-label="The training loop: show the AI a photo of a cat, it guesses dog, we check and it is wrong, it turns its dials a little, and this repeats millions of times">
@@ -393,7 +408,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <p class="eyebrow">Part 3 · How robots learn</p>
   <h2>Simulation &amp; digital twins</h2>
   <p class="lede">Practise in a virtual world before the real one.</p>
-  <aside class="notes">Transition: "Where do robots get all that practice?" Simulation lets thousands of robots practise at once; the sim-to-real demo shows why randomising the simulator matters. World models are the newest twist.</aside>
+  <aside class="notes">Transition: "Where do robots get all that practice?" Simulation lets thousands of robots practise at once; the sim-to-real demo shows why randomising the simulator matters.</aside>
 </section>
 
 <section class="slide optional" id="s6-1" data-section="Simulation &amp; digital twins" data-title="Practise in a video game first">
@@ -425,26 +440,6 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Randomising everything (domain randomisation) is exactly what made robot B in the sim-to-real demo you just saw cope with a different floor. The policy that walks a real humanoid is often trained this way in a few hours to days on GPUs.</aside>
 </section>
 
-<section class="slide" id="s6-4" data-section="Simulation &amp; digital twins" data-title="World models: imagining the future">
-  <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · world models</p><h2>World models: imagining the future</h2></div>
-  <div class="cols-2">
-    <div class="card" data-step><div class="emoji">🔮</div><h3>What it is</h3><p>A model that predicts what the camera will see next if the robot does something — like imagining before you act.</p></div>
-    <div class="card" data-step><div class="emoji">🧪</div><h3>What it's for</h3><p>Generating realistic training videos and rare situations, testing a policy "in imagination", and planning by imagining options.</p></div>
-  </div>
-  <p class="takeaway" data-step><b>ChatGPT</b> predicts the next word. A <b>world model</b> predicts the next moment of the world.</p>
-  <p class="src" style="margin-top:24px" data-step>Examples: NVIDIA Cosmos, Google DeepMind Genie. An active research area — expect fast change.</p>
-  <aside class="notes">Define it before showing it: a world model is a learned simulator — it watches huge amounts of video and learns to predict what happens next, especially if the robot does something. A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting. If there's time, the extra slide after this shows NVIDIA's Cosmos generating worlds like this.</aside>
-</section>
-
-<section class="slide optional" id="s6-5" data-section="Simulation &amp; digital twins" data-title="Worlds made by AI">
-  <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · world models</p><h2>Worlds made by AI</h2></div>
-  <div class="video-split">
-    <figure class="yt vid-1" data-v="sYLU40u9L-k"></figure>
-    <div class="watch"><p class="k">Watch for</p><ul><li>Video of scenes that were generated, not filmed</li><li>The same scene in different weather and lighting</li><li>Rare or dangerous situations, safely</li></ul><p class="why"><b>Why it matters:</b> Synthetic data fills the gaps in real data — especially for rare events.</p></div>
-  </div>
-  <aside class="notes">Now the example: NVIDIA Cosmos generating realistic training videos and worlds so robots can practise situations that are rare or dangerous in real life. Play about 45 seconds. Link forward: these generated worlds are the middle layer of the GR00T "data pyramid" in the next chapter.</aside>
-</section>
-
 <section class="slide section-break" id="s7-0" data-section="Robot foundation models" data-title="Robot foundation models">
   <p class="chapter-number">07</p>
   <p class="eyebrow">Part 3 · How robots learn</p>
@@ -469,7 +464,7 @@ instruction = <span class="s">"pick up the cup"</span>
     <div data-step><span class="k">Reads + sees</span><h3>👁️ VLM</h3><p><b>Vision-Language Model</b></p><p>In: image + text → Out: text</p><p class="ex">"What's on the table?" → "a red cup next to a laptop"</p><p class="who">Gemini, PaliGemma, Cosmos Reason — trained on images + captions</p></div>
     <div data-step><span class="k">Reads + sees + acts</span><h3>🦾 VLA</h3><p><b>Vision-Language-Action model</b></p><p>In: camera + instruction + robot state → Out: <b>motor commands</b></p><p class="ex">"Pick up the red cup" → arm moves, ~50 times a second</p><p class="who">RT-2, OpenVLA, π0, GR00T, SmolVLA — a VLM + an action head, trained on robot demos</p></div>
   </div>
-  <p class="takeaway" data-step>Each step adds a sense: <b>read → see → act</b>. A VLA is a VLM that has been taught to move a body.<br><span style="font-size:.85em;color:var(--muted)">An LLM predicts the next word · a VLA predicts the next movement · a world model (chapter 6) predicts the next moment of the world.</span></p>
+  <p class="takeaway" data-step>Each step adds a sense: <b>read → see → act</b>. A VLA is a VLM that has been taught to move a body.<br><span style="font-size:.85em;color:var(--muted)">An LLM predicts the next word · a VLA predicts the next movement.</span></p>
   <aside class="notes">This is the key bridge between ChatGPT, which everyone knows, and robots. LLM: words in, words out. VLM: add eyes — it can describe a photo. VLA: add hands — the same model, fine-tuned on thousands of robot demonstrations, outputs movements instead of words. Most VLAs literally start from an open VLM (for example π0 starts from PaliGemma) and add an "action expert".</aside>
 </section>
 
@@ -1007,7 +1002,6 @@ instruction = <span class="s">"pick up the cup"</span>
     <dt>Transformer</dt><dd>The model design behind ChatGPT and VLAs, built on "attention".</dd>
     <dt>VLA</dt><dd>Vision-Language-Action model: camera + words in, robot actions out.</dd>
     <dt>VLM</dt><dd>Vision-Language Model: image + text in, text out — an LLM that can see.</dd>
-    <dt>World model</dt><dd>A learned model that predicts what will happen next — the robot's "imagination".</dd>
   </dl>
   <aside class="notes">Reference slide for self-study — not presented live.</aside>
 </section>

@@ -6,11 +6,11 @@ A 60-minute interactive talk on how robots learn to **see, think and move**. It'
 
 **Live site:** https://runtimerobotics.github.io/physical-ai-absolute-beginners/
 
-- A 60-minute talk: **47 live slides** in 12 chapters, plus 40 **extra** slides (deeper theory, technology, more videos and demos) that are hidden while presenting and always shown in read mode ([speaker-notes.md](speaker-notes.md))
+- A 60-minute talk: **47 live slides** in 12 chapters, plus 39 **extra** slides (deeper theory, technology, more videos and demos) that are hidden while presenting and always shown in read mode ([speaker-notes.md](speaker-notes.md))
 - 34 robot videos, each checked to be embeddable — including the full LeRobot loop on video (record a dataset → train → test) from Hugging Face and Seeed Studio ([data/videos.json](data/videos.json))
 - Traditional robotics vs Physical AI: a side-by-side comparison, the same task coded both ways, and a "move the cup" demo
 - Optional beginner theory: how AI learns, four types of learning, how a neural network sees, rewards and generalisation, tokens and transformers, pre-training vs fine-tuning, and a glossary of key terms
-- Optional technology deep-dives: the Physical AI stack, edge vs cloud compute, where training data comes from, parallel simulation training, world models, diffusion policies, and safety technology
+- Optional technology deep-dives: the Physical AI stack, edge vs cloud compute, where training data comes from, parallel simulation training, diffusion policies, and safety technology
 - Robot foundation models chapter: LLM → VLM → VLA, inside a VLA, NVIDIA Isaac GR00T, VLAs you can name (RT-2, OpenVLA, π0/π0.5/π*0.6, GR00T, Figure Helix, Gemini Robotics, SmolVLA), the LeRobot project and workflow, robot arms to start with (SO-101, Seeed reBot Arm B601-DM, Trossen WidowX), and where ROS 2 fits
 - 11 interactive demos: Digital-or-Physical quiz, traditional robot vs Physical AI ("move the cup"), how a network learns, Sense→Think→Act, object detection, imitation learning, reinforcement learning, sim-to-real, VLA (vision-language-action), diffusion policy, plus the company map, charts, career cards and skill tree
 - Interactive pages for the industry, jobs and skills:
