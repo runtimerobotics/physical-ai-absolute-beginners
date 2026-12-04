@@ -416,23 +416,24 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Randomising everything (domain randomisation) is exactly what made robot B in the sim-to-real demo you just saw cope with a different floor. The policy that walks a real humanoid is often trained this way in a few hours to days on GPUs.</aside>
 </section>
 
-<section class="slide" id="s6-4" data-section="Simulation &amp; digital twins" data-title="Worlds made by AI">
+<section class="slide" id="s6-4" data-section="Simulation &amp; digital twins" data-title="World models: imagining the future">
+  <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · world models</p><h2>World models: imagining the future</h2></div>
+  <div class="cols-2">
+    <div class="card" data-step><div class="emoji">🔮</div><h3>What it is</h3><p>A model that predicts what the camera will see next if the robot does something — like imagining before you act.</p></div>
+    <div class="card" data-step><div class="emoji">🧪</div><h3>What it's for</h3><p>Generating realistic training videos and rare situations, testing a policy "in imagination", and planning by imagining options.</p></div>
+  </div>
+  <p class="takeaway" data-step>An <b>LLM</b> predicts the next word. A <b>VLA</b> predicts the next movement. A <b>world model</b> predicts the next moment of the world.</p>
+  <p class="src" style="margin-top:24px" data-step>Examples: NVIDIA Cosmos, Google DeepMind Genie. An active research area — expect fast change.</p>
+  <aside class="notes">Define it before showing it: a world model is a learned simulator — it watches huge amounts of video and learns to predict what happens next, especially if the robot does something. A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting. Next slide: NVIDIA's Cosmos generating worlds like this.</aside>
+</section>
+
+<section class="slide" id="s6-5" data-section="Simulation &amp; digital twins" data-title="Worlds made by AI">
   <div class="slide-head"><p class="eyebrow">Simulation &amp; digital twins · world models</p><h2>Worlds made by AI</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="sYLU40u9L-k"></figure>
     <div class="watch"><p class="k">Watch for</p><ul><li>Video of scenes that were generated, not filmed</li><li>The same scene in different weather and lighting</li><li>Rare or dangerous situations, safely</li></ul><p class="why"><b>Why it matters:</b> Synthetic data fills the gaps in real data — especially for rare events.</p></div>
   </div>
-  <aside class="notes">NVIDIA Cosmos generates realistic training videos and worlds ("world models") so robots can practise situations that are rare or dangerous in real life. Play a 45 s clip.</aside>
-</section>
-
-<section class="slide optional" id="s6-5" data-section="Simulation &amp; digital twins" data-title="World models: imagining the future">
-  <div class="slide-head"><p class="eyebrow">Optional · technology · world models</p><h2>World models: imagining the future</h2></div>
-  <div class="cols-2">
-    <div class="card" data-step><div class="emoji">🔮</div><h3>What it is</h3><p>A model that predicts what the camera will see next if the robot does something — like imagining before you act.</p></div>
-    <div class="card" data-step><div class="emoji">🧪</div><h3>What it's for</h3><p>Generating realistic training videos and rare situations, testing a policy "in imagination", and planning by imagining options.</p></div>
-  </div>
-  <p class="src" style="margin-top:24px" data-step>Examples: NVIDIA Cosmos, Google DeepMind Genie. An active research area — expect fast change.</p>
-  <aside class="notes">A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting.</aside>
+  <aside class="notes">Now the example: NVIDIA Cosmos generating realistic training videos and worlds so robots can practise situations that are rare or dangerous in real life. Play about 45 seconds. Link forward: these generated worlds are the middle layer of the GR00T "data pyramid" in the next chapter.</aside>
 </section>
 
 <section class="slide section-break" id="s7-0" data-section="Robot foundation models" data-title="Robot foundation models">
@@ -939,6 +940,8 @@ instruction = <span class="s">"pick up the cup"</span>
   <div class="demo" data-demo="credits"></div>
   <aside class="notes">Appendix — not presented.</aside>
 </section>
+
+
 
 
 

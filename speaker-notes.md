@@ -103,10 +103,10 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
   The "simple" robot learned one push strength in a perfect simulation. Slide "reality" up: friction changes, it misses. The "randomised" robot practised with many frictions and uses feedback — it still succeeds. That trick is called domain randomisation.
 - **38. Training thousands of robots at once** *(optional)*  
   Randomising everything (domain randomisation) is exactly what made robot B in the sim-to-real demo you just saw cope with a different floor. The policy that walks a real humanoid is often trained this way in a few hours to days on GPUs.
-- **39. Worlds made by AI**  
-  NVIDIA Cosmos generates realistic training videos and worlds ("world models") so robots can practise situations that are rare or dangerous in real life. Play a 45 s clip.
-- **40. World models: imagining the future** *(optional)*  
-  A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting.
+- **39. World models: imagining the future**  
+  Define it before showing it: a world model is a learned simulator — it watches huge amounts of video and learns to predict what happens next, especially if the robot does something. A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting. Next slide: NVIDIA's Cosmos generating worlds like this.
+- **40. Worlds made by AI**  
+  Now the example: NVIDIA Cosmos generating realistic training videos and worlds so robots can practise situations that are rare or dangerous in real life. Play about 45 seconds. Link forward: these generated worlds are the middle layer of the GR00T "data pyramid" in the next chapter.
 
 ## 7. Robot foundation models — ends at 43:00
 
