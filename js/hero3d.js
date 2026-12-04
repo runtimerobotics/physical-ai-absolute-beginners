@@ -1,10 +1,12 @@
-// Cover-page 3D scene: a stylised 6+1-DoF desktop arm (reBot-style) doing pick and place on a loop.
-// Joint angles come from inverse kinematics (arm-ik.js); drag to orbit. Renders only while the cover is visible.
+// Cover-page 3D scene: a LeRobot SO-101-style arm doing pick and place with a new object pose and a new
+// place pose every cycle. Joint angles come from inverse kinematics (arm-ik.js); drag to orbit.
+// Renders only while the cover is visible. (Illustrative model, not the official CAD.)
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { ARM, CUBE, PICK, PLACE, CYCLE_TIME, solveArm, stateAt } from './arm-ik.js';
+import { ARM, CUBE, makeCycle, cycleTime, randomPose, seeded, solveArm, stateAt } from './arm-ik.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CENTER = new THREE.Vector3(0.08, 0, 0); // platform centre = orbit target
 
 export default function initHero(el) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -16,118 +18,100 @@ export default function initHero(el) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
-  camera.position.set(1.28, 0.98, 1.12); // far enough that the whole round platform stays in frame
+  camera.position.set(1.22, 1.0, 1.18); // far enough that the whole round platform stays in frame
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0.12, 0.12, -0.06);
-  controls.enableZoom = false;
-  controls.enablePan = false;
-  controls.enableDamping = true;
-  controls.autoRotate = !reduced;
-  controls.autoRotateSpeed = 0.55;
-  controls.minPolarAngle = 0.35;
-  controls.maxPolarAngle = 1.35;
+  controls.target.set(CENTER.x, 0.12, CENTER.z);
+  Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, autoRotate: !reduced, autoRotateSpeed: 0.5, minPolarAngle: 0.35, maxPolarAngle: 1.35 });
 
-  scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x0b1020, 1.25));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  scene.add(new THREE.HemisphereLight(0xdfeaff, 0x0b1020, 1.3));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.3);
   sun.position.set(0.9, 1.8, 1.1);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, { left: -0.8, right: 0.8, top: 0.8, bottom: -0.8, near: 0.5, far: 4 });
   scene.add(sun);
-  const rim = new THREE.DirectionalLight(0x58e0d2, 0.9);
+  const rim = new THREE.DirectionalLight(0x58e0d2, 0.8);
   rim.position.set(-1, 0.6, -0.8);
   scene.add(rim);
 
-  // materials
-  const body = new THREE.MeshStandardMaterial({ color: 0xe6eaf2, roughness: 0.45, metalness: 0.15 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x1b2336, roughness: 0.55, metalness: 0.35 });
-  const motor = new THREE.MeshStandardMaterial({ color: 0x3a4459, roughness: 0.4, metalness: 0.6 });
-  const accent = new THREE.MeshStandardMaterial({ color: 0x58e0d2, emissive: 0x1a6b63, roughness: 0.3 });
-  const shadowed = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
-  const mesh = (geo, mat) => shadowed(new THREE.Mesh(geo, mat));
+  // materials: off-white 3D-printed parts, black servos (as on the SO-101)
+  const printed = new THREE.MeshStandardMaterial({ color: 0xf1efe8, roughness: 0.7, metalness: 0.0 });
+  const servo = new THREE.MeshStandardMaterial({ color: 0x17181c, roughness: 0.5, metalness: 0.25 });
+  const horn = new THREE.MeshStandardMaterial({ color: 0x58e0d2, emissive: 0x174f49, roughness: 0.35 });
+  const mesh = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m; };
+  const box = (w, h, d, mat) => mesh(new THREE.BoxGeometry(w, h, d), mat);
 
-  // table, pick marker and tray
-  const table = new THREE.Mesh(new THREE.CircleGeometry(0.46, 72), new THREE.MeshStandardMaterial({ color: 0x16203a, roughness: 0.9 })); // round platform that stays fully in view
-  table.rotation.x = -Math.PI / 2;
-  table.position.set(0.12, 0, -0.06); // centred under the work area (= orbit target), so it stays in frame while rotating
-  table.receiveShadow = true;
-  scene.add(table);
-  const edge = new THREE.Mesh(new THREE.RingGeometry(0.458, 0.466, 96), new THREE.MeshBasicMaterial({ color: 0x58e0d2, transparent: true, opacity: 0.5 }));
-  edge.rotation.x = -Math.PI / 2; edge.position.set(0.12, 0.002, -0.06); scene.add(edge);
+  // platform
+  const table = new THREE.Mesh(new THREE.CircleGeometry(0.46, 72), new THREE.MeshStandardMaterial({ color: 0x16203a, roughness: 0.9 }));
+  table.rotation.x = -Math.PI / 2; table.position.copy(CENTER); table.receiveShadow = true; scene.add(table);
   const grid = new THREE.PolarGridHelper(0.46, 8, 4, 72, 0x2a3550, 0x223052);
-  grid.position.set(0.12, 0.001, -0.06);
-  scene.add(grid);
-  const marker = new THREE.Mesh(new THREE.RingGeometry(0.04, 0.047, 48), new THREE.MeshBasicMaterial({ color: 0x58e0d2 }));
-  marker.rotation.x = -Math.PI / 2;
-  marker.position.set(PICK.x, 0.002, PICK.z);
-  scene.add(marker);
-  const tray = new THREE.Group();
-  tray.position.set(PLACE.x, 0, PLACE.z);
-  tray.add(mesh(new THREE.BoxGeometry(0.17, 0.008, 0.17), dark).translateY(0.004));
-  const trayRim = new THREE.MeshStandardMaterial({ color: 0x6aa8ff, roughness: 0.5 });
-  for (const [x, z, w, d] of [[0.085, 0, 0.01, 0.17], [-0.085, 0, 0.01, 0.17], [0, 0.085, 0.17, 0.01], [0, -0.085, 0.17, 0.01]]) tray.add(mesh(new THREE.BoxGeometry(w, 0.03, d), trayRim).translateX(x).translateY(0.015).translateZ(z));
-  scene.add(tray);
+  grid.position.set(CENTER.x, 0.001, CENTER.z); scene.add(grid);
+  const edge = new THREE.Mesh(new THREE.RingGeometry(0.458, 0.466, 96), new THREE.MeshBasicMaterial({ color: 0x58e0d2, transparent: true, opacity: 0.5 }));
+  edge.rotation.x = -Math.PI / 2; edge.position.set(CENTER.x, 0.002, CENTER.z); scene.add(edge);
 
-  // the arm: base → yaw → shoulder → elbow → wrist → gripper (links point along local +x)
-  const ring = (r) => mesh(new THREE.TorusGeometry(r, 0.006, 10, 40), accent);
-  const jointMotor = (r, h) => { const g = new THREE.Group(); const c = mesh(new THREE.CylinderGeometry(r, r, h, 32), motor); c.rotation.x = Math.PI / 2; g.add(c); const a = ring(r * 0.9); a.position.z = h / 2 + 0.001; g.add(a); const b = ring(r * 0.9); b.position.z = -h / 2 - 0.001; g.add(b); return g; };
-  const base = new THREE.Group();
-  scene.add(base);
-  base.add(mesh(new THREE.CylinderGeometry(0.095, 0.105, 0.04, 40), dark).translateY(0.02));
-  const yawG = new THREE.Group();
-  yawG.position.y = 0.04;
-  base.add(yawG);
-  yawG.add(mesh(new THREE.CylinderGeometry(0.07, 0.075, 0.1, 40), body).translateY(0.05));
-  const yawRing = ring(0.072); yawRing.rotation.x = Math.PI / 2; yawRing.position.y = 0.1; yawG.add(yawRing);
-  const shoulderG = new THREE.Group();
-  shoulderG.position.y = ARM.shoulderH - 0.04;
-  yawG.add(shoulderG);
-  shoulderG.add(jointMotor(0.05, 0.1));
-  shoulderG.add(mesh(new THREE.BoxGeometry(ARM.upper, 0.052, 0.062), body).translateX(ARM.upper / 2));
-  const elbowG = new THREE.Group();
-  elbowG.position.x = ARM.upper;
-  shoulderG.add(elbowG);
-  elbowG.add(jointMotor(0.043, 0.085));
-  elbowG.add(mesh(new THREE.BoxGeometry(ARM.fore, 0.045, 0.052), body).translateX(ARM.fore / 2));
-  const wristG = new THREE.Group();
-  wristG.position.x = ARM.fore;
-  elbowG.add(wristG);
-  wristG.add(jointMotor(0.034, 0.07));
-  const roll = mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.05, 28), motor); roll.rotation.z = Math.PI / 2; roll.position.x = 0.035; wristG.add(roll);
-  wristG.add(mesh(new THREE.BoxGeometry(0.02, 0.05, 0.11), dark).translateX(ARM.tool - 0.055));
-  const fingers = [-1, 1].map((side) => { const f = mesh(new THREE.BoxGeometry(0.055, 0.03, 0.012), body); f.position.set(ARM.tool - 0.018, 0, side * 0.04); f.userData.side = side; wristG.add(f); return f; });
+  // place target: a cyan outline square that jumps to a new pose every cycle
+  const s = CUBE / 2 + 0.012;
+  const target = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-s, -s], [s, -s], [s, s], [-s, s]].map(([a, b]) => new THREE.Vector3(a, 0, b))), new THREE.LineBasicMaterial({ color: 0x58e0d2 }));
+  target.position.y = 0.003; scene.add(target);
+
+  // a servo with its cyan horn on the rotating side; axis along local z
+  const servoJoint = (w = 0.05, h = 0.04, d = 0.06) => { const g = new THREE.Group(); g.add(box(w, h, d, servo)); const hornM = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.006, 20), horn); hornM.rotation.x = Math.PI / 2; hornM.position.z = d / 2 + 0.003; g.add(hornM); return g; };
+
+  // base → pan (yaw) → shoulder lift → elbow flex → wrist flex → wrist roll → gripper; links point along local +x
+  const base = new THREE.Group(); scene.add(base);
+  base.add(box(0.15, 0.02, 0.13, printed).translateY(0.01));                    // clamp plate
+  base.add(box(0.07, 0.05, 0.05, servo).translateY(0.045));                     // pan servo
+  const yawG = new THREE.Group(); yawG.position.y = 0.07; base.add(yawG);
+  yawG.add(mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.02, 32), printed).translateY(0.01));
+  yawG.add(box(0.035, 0.08, 0.075, printed).translateX(-0.005).translateY(0.05)); // shoulder bracket
+  const shoulderG = new THREE.Group(); shoulderG.position.y = ARM.shoulderH - 0.07; yawG.add(shoulderG);
+  shoulderG.add(servoJoint());
+  const upper = box(ARM.upper - 0.04, 0.03, 0.05, printed); upper.position.x = ARM.upper / 2; shoulderG.add(upper);
+  for (const z of [-0.031, 0.031]) shoulderG.add(box(0.06, 0.045, 0.004, printed).translateZ(z).translateX(0.02)); // side cheeks
+  const elbowG = new THREE.Group(); elbowG.position.x = ARM.upper; shoulderG.add(elbowG);
+  elbowG.add(servoJoint(0.045, 0.036, 0.055));
+  const fore = box(ARM.fore - 0.035, 0.026, 0.044, printed); fore.position.x = ARM.fore / 2; elbowG.add(fore);
+  const wristG = new THREE.Group(); wristG.position.x = ARM.fore; elbowG.add(wristG);
+  wristG.add(servoJoint(0.04, 0.032, 0.05));
+  const rollG = new THREE.Group(); wristG.add(rollG);                           // wrist roll about the tool axis
+  rollG.add(box(0.045, 0.034, 0.04, servo).translateX(0.04));                  // roll servo
+  rollG.add(box(0.03, 0.05, 0.075, printed).translateX(ARM.tool - 0.06));      // gripper body
+  const fixedJaw = box(0.06, 0.028, 0.01, printed); fixedJaw.position.set(ARM.tool - 0.02, 0, -(CUBE / 2 + 0.009)); rollG.add(fixedJaw);
+  const movingJaw = box(0.06, 0.028, 0.01, printed); movingJaw.position.set(ARM.tool - 0.02, 0, 0); rollG.add(movingJaw);
+  rollG.add(box(0.03, 0.02, 0.03, servo).translateX(ARM.tool - 0.065).translateZ(0.04)); // jaw servo
 
   // the cube
   const cube = mesh(new THREE.BoxGeometry(CUBE, CUBE, CUBE), new THREE.MeshStandardMaterial({ color: 0xff5a5a, roughness: 0.4 }));
   scene.add(cube);
-  const atPick = () => cube.position.set(PICK.x, CUBE / 2, PICK.z);
-  atPick();
 
-  const tip = new THREE.Vector3();
-  let t = reduced ? CYCLE_TIME * 0.42 : 0, lastT = 0, wasHeld = false, appear = 1, last = performance.now();
-  function pose(time) {
-    const s = stateAt(time);
-    const q = solveArm(...s.p);
-    yawG.rotation.y = q.yaw;
-    shoulderG.rotation.z = q.shoulder;
-    elbowG.rotation.z = q.elbow;
-    wristG.rotation.z = q.wrist;
-    const gap = 0.04 - (0.04 - (CUBE / 2 + 0.006)) * s.grip;
-    fingers.forEach((f) => (f.position.z = f.userData.side * gap));
-    const cycleT = time % CYCLE_TIME;
-    if (cycleT < lastT) { atPick(); appear = 0; } // new cycle: a fresh cube appears on the marker
-    lastT = cycleT;
-    if (s.held) {
+  // task state: each cycle picks the cube where it is and places it at a fresh random pose
+  const rng = reduced ? seeded(3) : Math.random;
+  let pick = randomPose(rng), place = randomPose(rng, pick), cyc = makeCycle(pick, place), T = cycleTime(cyc);
+  cube.position.set(pick.x, CUBE / 2, pick.z); cube.rotation.set(0, pick.yaw, 0);
+  target.position.set(place.x, 0.003, place.z); target.rotation.y = place.yaw;
+
+  const tip = new THREE.Vector3(), q = new THREE.Quaternion();
+  let t = reduced ? T * 0.55 : 0, wasHeld = false, last = performance.now();
+  function pose() {
+    const st = stateAt(cyc, t);
+    const j = solveArm(...st.p);
+    yawG.rotation.y = j.yaw; shoulderG.rotation.z = j.shoulder; elbowG.rotation.z = j.elbow; wristG.rotation.z = j.wrist;
+    rollG.rotation.x = st.roll;
+    movingJaw.position.z = 0.058 - (0.058 - (CUBE / 2 + 0.009)) * st.grip; // one jaw moves, one is fixed (SO-101 style)
+    if (st.held) {
       scene.updateMatrixWorld();
-      wristG.localToWorld(tip.set(ARM.tool, 0, 0)); // the tool tip is the cube centre at the grasp height
+      rollG.localToWorld(tip.set(ARM.tool, 0, 0)); // the tool tip is the cube centre at the grasp height
       cube.position.copy(tip);
-      cube.rotation.y = q.yaw;
+      cube.quaternion.copy(rollG.getWorldQuaternion(q));
     } else if (wasHeld) {
-      cube.position.y = 0.008 + CUBE / 2; // released into the tray
+      cube.position.y = CUBE / 2; // set down on the table at the place pose
     }
-    wasHeld = s.held;
-    appear = Math.min(1, appear + 0.06);
-    cube.scale.setScalar(0.2 + 0.8 * appear);
+    wasHeld = st.held;
+  }
+  function nextCycle() {
+    pick = place; place = randomPose(rng, pick);
+    cyc = makeCycle(pick, place); T = cycleTime(cyc);
+    target.position.set(place.x, 0.003, place.z); target.rotation.y = place.yaw;
   }
 
   function resize() {
@@ -144,14 +128,14 @@ export default function initHero(el) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (el.offsetParent && el.closest('.slide')?.classList.contains('active')) {
-      if (!reduced) t += dt;
-      pose(t);
+      if (!reduced) { t += dt; if (t >= T) { t -= T; nextCycle(); } }
+      pose();
       controls.update();
       renderer.render(scene, camera);
     }
     requestAnimationFrame(frame);
   }
-  pose(t);
+  pose();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }

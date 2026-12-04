@@ -1,7 +1,8 @@
-// Inverse kinematics for the cover-page arm (a stylised 6+1-DoF desktop arm).
-// Joints used for motion: base yaw, shoulder pitch, elbow pitch, wrist pitch (tool always points straight down).
+// Kinematics and task planning for the cover-page arm (a LeRobot SO-101-style desktop arm).
+// Joints: base yaw (shoulder pan), shoulder pitch, elbow pitch, wrist pitch (tool kept pointing down), wrist roll.
 // Units are metres; y is up. Kept free of three.js so it can be unit-tested in Node.
 export const ARM = { shoulderH: 0.16, upper: 0.3, fore: 0.27, tool: 0.13 };
+export const CUBE = 0.05;
 
 // Joint angles that put the gripper tip at (x, y, z) with the tool pointing down. Elbow-up solution.
 export function solveArm(x, y, z, arm = ARM) {
@@ -23,33 +24,56 @@ export function tipOf({ yaw, shoulder, elbow, wrist }, arm = ARM) {
   return { x: r * Math.cos(yaw), y, z: -r * Math.sin(yaw), toolAngle: a3 };
 }
 
-// The pick-and-place cycle: gripper-tip waypoints, gripper state and whether the cube is held.
-export const CUBE = 0.05;
-export const PICK = { x: 0.36, z: 0.16 }, PLACE = { x: 0.22, z: -0.32 };
-const up = 0.2, grasp = CUBE / 2;
-export const CYCLE = [
-  { p: [0.25, 0.32, 0.0], grip: 0, held: false, t: 0.9 },              // home
-  { p: [PICK.x, up, PICK.z], grip: 0, held: false, t: 1.0 },         // above the cube
-  { p: [PICK.x, grasp, PICK.z], grip: 0, held: false, t: 0.7 },      // down
-  { p: [PICK.x, grasp, PICK.z], grip: 1, held: true, t: 0.45 },      // close
-  { p: [PICK.x, up, PICK.z], grip: 1, held: true, t: 0.7 },          // lift
-  { p: [PLACE.x, up, PLACE.z], grip: 1, held: true, t: 1.2 },        // carry
-  { p: [PLACE.x, grasp + 0.012, PLACE.z], grip: 1, held: true, t: 0.7 }, // lower into the tray
-  { p: [PLACE.x, grasp + 0.012, PLACE.z], grip: 0, held: false, t: 0.45 }, // release
-  { p: [PLACE.x, up, PLACE.z], grip: 0, held: false, t: 0.7 },       // back up
-];
-export const CYCLE_TIME = CYCLE.reduce((a, w) => a + w.t, 0);
+// Wrist roll that lines the gripper jaws up with a cube turned by `yaw` at (x, z).
+// The jaws' closing direction ends up at (arm yaw − roll); a cube looks the same every 90°, so keep |roll| ≤ 45°.
+export function rollFor(x, z, yaw) {
+  let r = Math.atan2(-z, x) - yaw;
+  r = ((r % (Math.PI / 2)) + Math.PI / 2) % (Math.PI / 2);
+  return r > Math.PI / 4 ? r - Math.PI / 2 : r;
+}
 
-// State at time t (seconds): interpolated tip position (smoothstep between waypoints), grip and held flag.
-export function stateAt(t) {
-  t %= CYCLE_TIME;
-  for (let i = 0; i < CYCLE.length; i++) {
-    const w = CYCLE[i], next = CYCLE[(i + 1) % CYCLE.length];
+// A random object pose on the table, inside the arm's comfortable reach (front and sides), away from `avoid`.
+export function randomPose(rng, avoid) {
+  for (let k = 0; k < 200; k++) {
+    const r = 0.24 + rng() * 0.16, a = (rng() * 2 - 1) * 1.9;
+    const p = { x: r * Math.cos(a), z: -r * Math.sin(a), yaw: rng() * Math.PI / 2 };
+    if (!avoid || Math.hypot(p.x - avoid.x, p.z - avoid.z) > 0.17) return p;
+  }
+  return { x: 0.3, z: 0, yaw: 0 };
+}
+
+// One pick-and-place cycle as gripper-tip waypoints (time t to reach the NEXT waypoint).
+export const HOME = [0.25, 0.32, 0.0];
+export function makeCycle(pick, place) {
+  const up = 0.2, grasp = CUBE / 2;
+  const rp = rollFor(pick.x, pick.z, pick.yaw), rq = rollFor(place.x, place.z, place.yaw);
+  return [
+    { p: HOME, grip: 0, held: false, roll: 0, t: 0.9 },
+    { p: [pick.x, up, pick.z], grip: 0, held: false, roll: rp, t: 1.0 },       // above the cube, jaws turned to match it
+    { p: [pick.x, grasp, pick.z], grip: 0, held: false, roll: rp, t: 0.6 },    // down
+    { p: [pick.x, grasp, pick.z], grip: 1, held: true, roll: rp, t: 0.45 },    // close
+    { p: [pick.x, up, pick.z], grip: 1, held: true, roll: rp, t: 0.7 },        // lift
+    { p: [place.x, up, place.z], grip: 1, held: true, roll: rq, t: 1.2 },      // carry, turning the cube to its new angle
+    { p: [place.x, grasp + 0.004, place.z], grip: 1, held: true, roll: rq, t: 0.6 }, // lower onto the target
+    { p: [place.x, grasp + 0.004, place.z], grip: 0, held: false, roll: rq, t: 0.45 }, // release
+    { p: [place.x, up, place.z], grip: 0, held: false, roll: rq, t: 0.7 },     // back up, then home
+  ];
+}
+export const cycleTime = (cyc) => cyc.reduce((a, w) => a + w.t, 0);
+
+// State at time t (seconds) within a cycle: tip position (smoothstep between waypoints), roll, grip, held.
+export function stateAt(cyc, t) {
+  t = Math.max(0, Math.min(t, cycleTime(cyc) - 1e-9));
+  for (let i = 0; i < cyc.length; i++) {
+    const w = cyc[i], next = cyc[(i + 1) % cyc.length];
     if (t <= w.t) {
-      const k = t / w.t, s = k * k * (3 - 2 * k);
-      return { p: w.p.map((v, j) => v + (next.p[j] - v) * s), grip: w.grip + (next.grip - w.grip) * s, held: w.held && next.held };
+      const k = t / w.t, s = k * k * (3 - 2 * k), mix = (a, b) => a + (b - a) * s;
+      return { p: w.p.map((v, j) => mix(v, next.p[j])), roll: mix(w.roll, next.roll), grip: mix(w.grip, next.grip), held: w.held && next.held };
     }
     t -= w.t;
   }
-  return { p: CYCLE[0].p, grip: 0, held: false };
+  return { p: HOME, roll: 0, grip: 0, held: false };
 }
+
+// Seeded random numbers, so a test (or a still frame) is repeatable.
+export const seeded = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);

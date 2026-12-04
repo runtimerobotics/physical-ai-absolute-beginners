@@ -44,15 +44,24 @@ for (const sd of [1, 2, 3, 4, 5, 6, 7, 8]) {
 }
 assert(sides.size === 2, 'diffusion: different noise gives both valid paths (over and under)');
 
-// --- cover-page 3D arm: inverse kinematics reaches every waypoint with the tool pointing down ---
-const { solveArm, tipOf, CYCLE, ARM, stateAt, CYCLE_TIME } = await import(root + '/js/arm-ik.js');
-let worst = 0, reach = true;
-for (let t = 0; t < CYCLE_TIME; t += 0.05) {
-  const { p } = stateAt(t);
-  const q = solveArm(...p), tip = tipOf(q);
-  worst = Math.max(worst, Math.hypot(tip.x - p[0], tip.y - p[1], tip.z - p[2]), Math.abs(tip.toolAngle + Math.PI / 2));
-  const dx = Math.hypot(p[0], p[2]), dy = p[1] + ARM.tool - ARM.shoulderH;
-  if (Math.hypot(dx, dy) > ARM.upper + ARM.fore) reach = false;
+// --- cover-page 3D arm: random pick/place poses, all reachable, jaws aligned with the cube ---
+const A = await import(root + '/js/arm-ik.js');
+const rng = A.seeded(7);
+let pose = A.randomPose(rng), worst = 0, reach = true, rollOk = true, moved = true;
+for (let c = 0; c < 200; c++) {
+  const next = A.randomPose(rng, pose);
+  if (Math.hypot(next.x - pose.x, next.z - pose.z) <= 0.17) moved = false;
+  const cyc = A.makeCycle(pose, next), T = A.cycleTime(cyc);
+  for (let t = 0; t < T; t += 0.05) {
+    const s = A.stateAt(cyc, t), q = A.solveArm(...s.p), tip = A.tipOf(q);
+    worst = Math.max(worst, Math.hypot(tip.x - s.p[0], tip.y - s.p[1], tip.z - s.p[2]), Math.abs(tip.toolAngle + Math.PI / 2));
+    if (Math.hypot(Math.hypot(s.p[0], s.p[2]), s.p[1] + A.ARM.tool - A.ARM.shoulderH) > A.ARM.upper + A.ARM.fore) reach = false;
+    if (Math.abs(s.roll) > Math.PI / 4 + 1e-9) rollOk = false;
+  }
+  pose = next;
 }
-assert(reach && worst < 1e-6, `3D arm: every point of the pick-and-place cycle is reachable and solved exactly (max error ${worst.toExponential(1)})`);
-assert(CYCLE.some((w) => w.held) && stateAt(CYCLE_TIME * 0.5).held, '3D arm: cube is carried mid-cycle');
+assert(reach && worst < 1e-6, `3D arm: 200 random pick/place cycles all reachable and solved exactly (max error ${worst.toExponential(1)})`);
+assert(rollOk && moved, '3D arm: every new place pose is somewhere else, wrist roll stays within ±45°');
+// jaws line up with the cube: closing direction (arm yaw − roll) differs from the cube yaw by a multiple of 90°
+const ok = [[0.3, 0.1, 0.4], [0.25, -0.2, 1.3], [-0.05, 0.33, 0.9]].every(([x, z, yaw]) => { const d = Math.atan2(-z, x) - A.rollFor(x, z, yaw) - yaw; return Math.abs(Math.sin(2 * d)) < 1e-9; });
+assert(ok, '3D arm: gripper jaws turn to match the cube angle');
