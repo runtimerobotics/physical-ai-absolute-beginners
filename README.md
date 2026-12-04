@@ -7,7 +7,7 @@ A 60-minute interactive talk on how robots learn to **see, think and move**. It'
 **Live site:** https://runtimerobotics.github.io/physical-ai-absolute-beginners/
 
 - 87 slides in 12 chapters, focused on Physical AI: 68 for the live talk (timed to 60 minutes) plus 19 **optional** slides (beginner AI theory, technology deep-dives, extra videos and the credits page), skipped live with **X** and always shown in read mode ([speaker-notes.md](speaker-notes.md))
-- 35 robot videos, each checked to be embeddable — including the full LeRobot loop on video (record a dataset → train → test) from Hugging Face and Seeed Studio ([data/videos.json](data/videos.json))
+- 34 robot videos, each checked to be embeddable — including the full LeRobot loop on video (record a dataset → train → test) from Hugging Face and Seeed Studio ([data/videos.json](data/videos.json))
 - Traditional robotics vs Physical AI: a side-by-side comparison, the same task coded both ways, and a "move the cup" demo
 - Optional beginner theory: how AI learns, four types of learning, how a neural network sees, rewards and generalisation, tokens and transformers, pre-training vs fine-tuning, and a glossary of key terms
 - Optional technology deep-dives: the Physical AI stack, edge vs cloud compute, where training data comes from, parallel simulation training, world models, diffusion policies, and safety technology

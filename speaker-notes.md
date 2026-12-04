@@ -201,9 +201,9 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
 ## 11. Uses, limits & ethics — ends at 57:00
 
 - **80. Uses, limits & ethics**  
-  Transition: "Before we close — robots for good, and the hard questions."
-- **81. Made in India: Bandicoot**  
-  Genrobotics from Kerala built Bandicoot so people no longer have to enter dangerous sewers. This is Physical AI saving lives.
+  Transition: "Before we close — where this is already happening, and the hard questions." Two live slides: real deployments today, then safety, jobs, privacy and limits.
+- **81. Physical AI at work today**  
+  Walk the six cards quickly — the audience has already seen videos of most of these. Point out the India card: these are companies students in the room could work for. The order matters: roads and warehouses are already commercial, factories are in pilots, homes are just beginning. Ask: "Which one do you think arrives in India first?"
 - **82. What we still need to get right**  
   Balanced view: robots will take over dull, dirty and dangerous tasks first. The people who understand them will be in demand.
 - **83. Safety technology** *(optional)*  
