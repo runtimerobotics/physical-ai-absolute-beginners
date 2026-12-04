@@ -37,7 +37,7 @@ Open http://localhost:8000. Opening `index.html` straight from disk won't work, 
 | ← / PageUp | Hide the previous step, then go back |
 | **G** | Choose a slide from the list (or use the picker in the top bar) |
 | **O** | Slide overview |
-| **N** | Speaker notes panel |
+| **N** | Show or hide speaker notes (also the "Notes" button in the top bar). In read mode it hides the notes under every slide for a clean handout |
 | **S** | Presenter window: notes, live previews of the current and next slide, timer that turns red when you're behind |
 | **R** | Restart the demo on this slide |
 | **K** | Pause or resume animations |

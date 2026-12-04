@@ -443,3 +443,7 @@ body.read .slide ol.big li, body.read .slide ul.big li { font-size: clamp(18px, 
 .hero3d-cap { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 500 13px var(--mono) !important; color: var(--muted) !important; letter-spacing: .06em; pointer-events: none; max-width: none !important; }
 body.read .hero3d { display: none; }
 @media print { .hero3d { display: none; } }
+body.read.hide-notes .notes { display: none; }
+#btn-notes[aria-pressed="true"] { color: var(--cyan); border-color: rgba(88,224,210,.5); }
+@media (max-width: 900px) { #btn-notes { display: inline-block; } }
+.chip { white-space: nowrap; }

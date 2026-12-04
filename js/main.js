@@ -225,12 +225,28 @@ function toggleOverview(force) {
     cards[index]?.focus();
   }
 }
-const toggleNotes = (f) => panel($('#notes-panel'), f);
+// Notes: in slide mode the N panel; in read mode the notes under every slide (remembered).
+let readNotes = localStorage.getItem('readNotes') !== '0';
+function toggleNotes(force) {
+  if (isRead()) {
+    readNotes = typeof force === 'boolean' ? force : !readNotes;
+    localStorage.setItem('readNotes', readNotes ? '1' : '0');
+    document.body.classList.toggle('hide-notes', !readNotes);
+  } else panel($('#notes-panel'), force);
+  renderNotesBtn();
+}
+function renderNotesBtn() {
+  const on = isRead() ? readNotes : $('#notes-panel').classList.contains('open');
+  $('#btn-notes').textContent = on ? 'Notes: on' : 'Notes: off';
+  $('#btn-notes').setAttribute('aria-pressed', String(on));
+}
 const toggleHelp = (f) => panel($('#help'), f);
 $('#prev').addEventListener('click', retreat);
 $('#next').addEventListener('click', advance);
 $('#close-overview').addEventListener('click', () => toggleOverview(false));
 $('#close-notes').addEventListener('click', () => toggleNotes(false));
+$('#btn-notes').addEventListener('click', () => toggleNotes());
+document.body.classList.toggle('hide-notes', !readNotes);
 $('#close-help').addEventListener('click', () => toggleHelp(false));
 $('#btn-help').addEventListener('click', () => toggleHelp());
 $('#btn-read').addEventListener('click', () => toggleRead());
@@ -243,10 +259,11 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, textarea, select, canvas') || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (document.body.classList.contains('black') && k !== 'b') { document.body.classList.remove('black'); return; }
-  if (k === 'Escape') { toggleOverview(false); toggleNotes(false); toggleHelp(false); return; }
+  if (k === 'Escape') { toggleOverview(false); if (!isRead()) toggleNotes(false); toggleHelp(false); return; }
   if (k === '?') return toggleHelp();
   if (k === 'v') return toggleRead();
   if (k === 'o') return toggleOverview();
+  if (k === 'n') return toggleNotes();
   if (isRead()) return;
   const onControl = e.target.closest?.('button, a, summary'); // let Space/Enter press buttons
   if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(k) || (k === ' ' && !onControl)) { e.preventDefault(); advance(); }
@@ -256,7 +273,6 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'g') { e.preventDefault(); slideSelect.focus(); slideSelect.showPicker?.(); }
   else if (k === 'k') document.body.classList.toggle('anim-paused');
   else if (k === 'r') restartDemos();
-  else if (k === 'n') toggleNotes();
   else if (k === 'f') fullscreen();
   else if (k === 'p') print();
   else if (k === 's') openPresenter();
@@ -285,6 +301,8 @@ function toggleRead(force) {
   history.replaceState(null, '', url);
   slides.forEach((s) => { s.inert = false; s.removeAttribute('aria-hidden'); });
   $('#btn-read').textContent = on ? 'Slides' : 'Read';
+  if (!on) panel($('#notes-panel'), false);
+  renderNotesBtn();
   if (on) { mountVideos(document); mountDemos(document); slides[index].scrollIntoView(); renderSteps(); }
   else show(index);
 }
