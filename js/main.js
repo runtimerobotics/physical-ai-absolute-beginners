@@ -47,6 +47,14 @@ slides.forEach((slide, k) => {
   slide.prepend(svg);
 });
 
+// Chapter dividers list what's coming in the chapter (live slides only).
+slides.filter((s) => s.classList.contains('section-break')).forEach((div) => {
+  const items = slides.filter((s) => s !== div && s.dataset.section === div.dataset.section && !s.classList.contains('optional'));
+  const extra = slides.filter((s) => s.dataset.section === div.dataset.section && s.classList.contains('optional')).length;
+  if (!items.length) return;
+  div.insertAdjacentHTML('beforeend', `<div class="chapter-agenda"><p class="k">In this chapter</p><ol>${items.map((s) => `<li>${esc(titleOf(s))}</li>`).join('')}</ol>${extra ? `<p class="k" style="color:var(--orange)">+ ${extra} optional deep-dive${extra > 1 ? 's' : ''}</p>` : ''}</div>`);
+});
+
 // ---------- lite YouTube embeds (data from data/videos.json) ----------
 const videos = fetch('data/videos.json').then((r) => r.json()).then((d) => Object.fromEntries(d.videos.map((v) => [v.id, v])));
 async function mountVideos(root) {
