@@ -27,13 +27,19 @@ Open http://localhost:8000. Opening `index.html` straight from disk won't work, 
 
 | Key | Action |
 |-----|--------|
-| → / Space / PageDown (clicker) | Next slide |
-| ← / PageUp | Previous slide |
-| **S** | Opens the presenter window with notes, the next slide, a timer, and the time each section should end. It stays in sync with the main window. |
-| **O** | Overview of all slides |
+| → / Space / PageDown (clicker) | Next step: cards and bullets appear one at a time, then the next slide |
+| ← / PageUp | Previous step |
+| **1**–**9** | Jump to a section (or click a section on the bottom progress bar) |
+| **S** | Presenter window: notes, preview of the current and next slide, timer that turns red when you're behind. It stays in sync with the main window. |
+| **O** / Esc | Grid of all slides, grouped by section |
+| **B** | Black screen (for discussion); any key returns |
+| **L** | Laser pointer |
 | **T** | Show or hide the timer on the main screen |
 | **F** | Fullscreen |
-| **R** | Read mode: one scrolling page with notes and a table of contents |
+| **R** | Read mode: one scrolling page with notes and a table of contents (phones open in this mode automatically) |
+| **?** | Show all shortcuts |
+
+Slides sit on a fixed 16:9 (1600×900) stage that scales to any screen, so the layout on the projector matches your laptop. The controls and cursor hide themselves when the mouse is still.
 
 Each slide has its own link, for example `#s6-4` for the reinforcement learning demo. Add `?read` to the URL to open in read mode.
 

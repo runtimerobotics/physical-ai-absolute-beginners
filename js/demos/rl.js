@@ -39,12 +39,12 @@ export function makeAgent(rand = Math.random) {
 
 export default function (el) {
   const { c, ctx } = canvas(el, W, H, 'Grid world: a robot learns to reach the battery');
-  c.style.maxHeight = '40vh';
+  c.style.maxHeight = '320px';
   const ui = html(el, `<div class="controls"><button data-one>Train 1 episode</button><button class="primary" data-many>Train 100</button>
     <button data-run>▶ Run best</button><button data-reset>Reset</button><output aria-live="polite"></output></div>`);
   const chartEl = html(el, '<div></div>');
   const chart = canvas(chartEl, W, 120, 'Chart of total reward per episode');
-  chart.c.style.maxHeight = '11vh';
+  chart.c.style.maxHeight = '96px';
   html(el, '<p class="what">What\'s happening? 🔋 = +10 points, 💧 puddle = −5, every step = −0.2. At first the robot moves randomly. Each episode it updates a score for every move in every square. Arrows show its current best move. The chart shows total reward per episode going up.</p>');
   const out = ui.querySelector('output');
   let agent, history, robot, busy = false;

@@ -13,7 +13,7 @@
 
 <nav id="toc" aria-label="Table of contents"><h2>Contents</h2><ol></ol></nav>
 
-<main>
+<main id="deck">
 <!-- ============ 1. HOOK (4 min) ============ -->
 <section class="slide" id="s1-1" data-section="Hook &amp; welcome" data-title-slide>
   <span class="kicker">Watch</span>
@@ -36,22 +36,22 @@
 
 <section class="slide" id="s1-3" data-title-slide>
   <span class="kicker">Talk</span>
-  <h1>Physical AI for Absolute Beginners</h1>
+  <h1>Physical AI for <br><span class="grad">Absolute Beginners</span></h1>
   <p class="big">How robots learn to see, think and move</p>
   <p class="muted">{{YOUR_NAME}} · {{EVENT}} · {{DATE}}</p>
-  <p class="big"><img src="assets/qr.svg" alt="QR code linking to this website" width="160" height="160" onerror="this.remove()" style="background:#fff;padding:8px;border-radius:8px;vertical-align:middle"> <strong>runtimerobotics.github.io/physical-ai-absolute-beginners</strong></p>
+  <p class="qr-line"><img src="assets/qr.svg" alt="QR code linking to this website" width="160" height="160" onerror="this.remove()" style="background:#fff;padding:8px;border-radius:8px;vertical-align:middle"> <strong>runtimerobotics.github.io/physical-ai-absolute-beginners</strong></p>
   <aside class="notes">Introduce yourself in one sentence. Point at the QR code: "Everything is on this website — every video and every demo. You can play with it later on your phone."</aside>
 </section>
 
 <section class="slide" id="s1-4">
   <h2>Today's journey</h2>
   <div class="cols">
-    <div class="card tile"><div class="emoji">🤔</div><h3>What is Physical AI?</h3></div>
-    <div class="card tile"><div class="emoji">⚙️</div><h3>How robots work</h3></div>
-    <div class="card tile"><div class="emoji">🧠</div><h3>How robots learn</h3></div>
-    <div class="card tile"><div class="emoji">🏢</div><h3>Who's building them</h3></div>
-    <div class="card tile"><div class="emoji">💼</div><h3>Jobs &amp; skills</h3></div>
-    <div class="card tile"><div class="emoji">🚀</div><h3>Your first step</h3></div>
+    <div class="card fragment tile"><div class="emoji">🤔</div><h3>What is Physical AI?</h3></div>
+    <div class="card fragment tile"><div class="emoji">⚙️</div><h3>How robots work</h3></div>
+    <div class="card fragment tile"><div class="emoji">🧠</div><h3>How robots learn</h3></div>
+    <div class="card fragment tile"><div class="emoji">🏢</div><h3>Who's building them</h3></div>
+    <div class="card fragment tile"><div class="emoji">💼</div><h3>Jobs &amp; skills</h3></div>
+    <div class="card fragment tile"><div class="emoji">🚀</div><h3>Your first step</h3></div>
   </div>
   <aside class="notes">"No maths. No code. If you can play a video game, you can follow today." Promise one thing they can do this week, at the end.</aside>
 </section>
@@ -62,7 +62,7 @@
   <h2>AI = software that learns patterns from examples</h2>
   <div class="cols-2">
     <p class="big">Show a child 100 dogs → they can spot the 101st.<br>Show a computer 1 million dogs → same idea.</p>
-    <div class="emoji" aria-hidden="true">🐕🐕‍🦺🐩🦮 → 🧒 / 💻</div>
+    <div class="emoji wide" aria-hidden="true">🐕 🐩 🦮 → 🧒 💻</div>
   </div>
   <aside class="notes">Keep it simple: AI does not follow a list of rules written by people. It learns from lots of examples. That's what ChatGPT and your phone's photo search do.</aside>
 </section>
@@ -70,8 +70,8 @@
 <section class="slide" id="s2-2">
   <h2>Digital AI <span class="muted">thinks</span>. Physical AI <span style="color:var(--accent)">thinks and acts</span>.</h2>
   <div class="cols-2">
-    <div class="card"><div class="emoji">💬</div><h3>Digital AI</h3><p>Lives on a screen. Writes, draws, translates. If it's wrong, you get a bad answer.</p></div>
-    <div class="card"><div class="emoji">🦾</div><h3>Physical AI</h3><p>Has a body: sensors + motors. Moves things in the real world. If it's wrong, something can fall or break.</p></div>
+    <div class="card fragment"><div class="emoji">💬</div><h3>Digital AI</h3><p>Lives on a screen. Writes, draws, translates. If it's wrong, you get a bad answer.</p></div>
+    <div class="card fragment"><div class="emoji">🦾</div><h3>Physical AI</h3><p>Has a body: sensors + motors. Moves things in the real world. If it's wrong, something can fall or break.</p></div>
   </div>
   <aside class="notes">Physical AI = AI with a body. That's why it is harder: the real world is messy, and mistakes have physical consequences. NVIDIA calls this "the next wave of AI".</aside>
 </section>
@@ -94,7 +94,7 @@
   <span class="kicker">Part 2 · How robots work</span>
   <h2>Every robot does 3 things, over and over</h2>
   <div class="loop anim" aria-label="Sense, then Think, then Act, then repeat">
-    <span class="step">👀 Sense</span><span>→</span><span class="step">🧠 Think</span><span>→</span><span class="step">🦾 Act</span><span>↺</span>
+    <span class="step">👀 Sense</span><span class="arrow">→</span><span class="step">🧠 Think</span><span class="arrow">→</span><span class="step">🦾 Act</span><span class="arrow">↺</span>
   </div>
   <aside class="notes">"You do this when you catch a ball: your eyes see it (sense), your brain predicts where it goes (think), your hands move (act) — many times a second." Robots run this loop 100s of times per second.</aside>
 </section>
@@ -102,10 +102,10 @@
 <section class="slide" id="s3-2">
   <h2>👀 Sense = the robot's eyes, ears and skin</h2>
   <div class="cols">
-    <div class="card"><div class="emoji">📷</div><h3>Camera</h3><p>Sees colour and shape</p></div>
-    <div class="card"><div class="emoji">📡</div><h3>LiDAR</h3><p>Laser "radar" that measures distance</p></div>
-    <div class="card"><div class="emoji">✋</div><h3>Touch / force</h3><p>Feels how hard it is gripping</p></div>
-    <div class="card"><div class="emoji">🧭</div><h3>IMU</h3><p>Balance sensor — the robot's inner ear</p></div>
+    <div class="card fragment"><div class="emoji">📷</div><h3>Camera</h3><p>Sees colour and shape</p></div>
+    <div class="card fragment"><div class="emoji">📡</div><h3>LiDAR</h3><p>Laser "radar" that measures distance</p></div>
+    <div class="card fragment"><div class="emoji">✋</div><h3>Touch / force</h3><p>Feels how hard it is gripping</p></div>
+    <div class="card fragment"><div class="emoji">🧭</div><h3>IMU</h3><p>Balance sensor — the robot's inner ear</p></div>
   </div>
   <aside class="notes">A sensor turns the world into numbers. Your phone has most of these: camera, motion sensor, even LiDAR on some iPhones.</aside>
 </section>
@@ -113,8 +113,8 @@
 <section class="slide" id="s3-3">
   <h2>🧠 Think = decide what to do next</h2>
   <div class="cols-2">
-    <div class="card"><h3>Old way: rules</h3><p>"IF obstacle closer than 1 m THEN turn left." Works in a tidy factory.</p></div>
-    <div class="card"><h3>New way: learned</h3><p>A neural network trained on thousands of examples decides. Works in messy homes.</p></div>
+    <div class="card fragment"><h3>Old way: rules</h3><p>"IF obstacle closer than 1 m THEN turn left." Works in a tidy factory.</p></div>
+    <div class="card fragment"><h3>New way: learned</h3><p>A neural network trained on thousands of examples decides. Works in messy homes.</p></div>
   </div>
   <aside class="notes">The "brain" is a computer, often a small one inside the robot (like NVIDIA Jetson). We'll see how the learned way works in Part 3.</aside>
 </section>
@@ -156,9 +156,9 @@
 <section class="slide" id="s4-3">
   <h2>How far away is it? Depth</h2>
   <div class="cols">
-    <div class="card"><div class="emoji">🦇</div><h3>LiDAR</h3><p>Sends laser pulses and times the echo — like a bat.</p></div>
-    <div class="card"><div class="emoji">👀</div><h3>Stereo cameras</h3><p>Two cameras, like your two eyes, compare views.</p></div>
-    <div class="card"><div class="emoji">🌈</div><h3>Depth map</h3><p>An image where colour = distance.</p></div>
+    <div class="card fragment"><div class="emoji">🦇</div><h3>LiDAR</h3><p>Sends laser pulses and times the echo — like a bat.</p></div>
+    <div class="card fragment"><div class="emoji">👀</div><h3>Stereo cameras</h3><p>Two cameras, like your two eyes, compare views.</p></div>
+    <div class="card fragment"><div class="emoji">🌈</div><h3>Depth map</h3><p>An image where colour = distance.</p></div>
   </div>
   <aside class="notes">Close one eye and try to touch two fingertips together — harder! Depth matters for grabbing things.</aside>
 </section>
@@ -207,8 +207,8 @@
   <span class="kicker">Part 3 · How robots learn</span>
   <h2>Writing every rule doesn't work in the real world</h2>
   <div class="cols-2">
-    <div class="card"><h3>📕 Rulebook</h3><p>"Fold the shirt": which shirt? Wrinkled? Inside out? Millions of cases.</p></div>
-    <div class="card"><h3>🎓 Learn from examples</h3><p>Show it thousands of folds. It figures out the pattern.</p></div>
+    <div class="card fragment"><h3>📕 Rulebook</h3><p>"Fold the shirt": which shirt? Wrinkled? Inside out? Millions of cases.</p></div>
+    <div class="card fragment"><h3>🎓 Learn from examples</h3><p>Show it thousands of folds. It figures out the pattern.</p></div>
   </div>
   <aside class="notes">This shift — from programming to learning — is why robots got so much better since about 2023.</aside>
 </section>
@@ -250,9 +250,9 @@
   <span class="kicker">Simulation</span>
   <h2>Practice in a video game first</h2>
   <div class="cols">
-    <div class="card"><div class="emoji">⚡</div><h3>Faster</h3><p>Thousands of robots practise at once.</p></div>
-    <div class="card"><div class="emoji">💸</div><h3>Cheaper</h3><p>Falling in a game breaks nothing.</p></div>
-    <div class="card"><div class="emoji">🪞</div><h3>Digital twin</h3><p>A virtual copy of a real factory or home.</p></div>
+    <div class="card fragment"><div class="emoji">⚡</div><h3>Faster</h3><p>Thousands of robots practise at once.</p></div>
+    <div class="card fragment"><div class="emoji">💸</div><h3>Cheaper</h3><p>Falling in a game breaks nothing.</p></div>
+    <div class="card fragment"><div class="emoji">🪞</div><h3>Digital twin</h3><p>A virtual copy of a real factory or home.</p></div>
   </div>
   <aside class="notes">A robot can get years of practice in one day of simulation. Tools: NVIDIA Isaac Sim, MuJoCo (free), Gazebo (free).</aside>
 </section>
@@ -274,8 +274,8 @@
   <span class="kicker">The big idea</span>
   <h2>"ChatGPT for robots": one brain, many tasks</h2>
   <div class="cols-2">
-    <div class="card"><h3>Before</h3><p>One program per task: one for folding, one for picking, one for opening doors.</p></div>
-    <div class="card"><h3>Now</h3><p>One big model trained on huge amounts of robot data can do many tasks — and many robot bodies.</p></div>
+    <div class="card fragment"><h3>Before</h3><p>One program per task: one for folding, one for picking, one for opening doors.</p></div>
+    <div class="card fragment"><h3>Now</h3><p>One big model trained on huge amounts of robot data can do many tasks — and many robot bodies.</p></div>
   </div>
   <aside class="notes">This is what Skild AI, Physical Intelligence, Google DeepMind and NVIDIA GR00T are racing to build. It's why investors are putting billions in.</aside>
 </section>
@@ -305,7 +305,7 @@
 <section class="slide" id="s9-1" data-section="Latest robots" data-title-slide>
   <span class="kicker">Showcase · Dec 2026</span>
   <h2>Robot gallery</h2>
-  <div class="grid-v" style="grid-template-columns:repeat(auto-fit,minmax(13em,1fr))">
+  <div class="gallery">
     <figure class="yt" data-v="obTwPyY4Y24"></figure>
     <figure class="yt" data-v="dP_i7hRvGpE"></figure>
     <figure class="yt" data-v="Y3zb4o47yqA"></figure>
@@ -335,10 +335,10 @@
 <section class="slide" id="s9-4">
   <h2>Hype check ✅</h2>
   <ul class="big">
-    <li>Is it <strong>autonomous</strong> or remote-controlled?</li>
-    <li>Is the video <strong>sped up</strong>? Look for "1x".</li>
-    <li>How many <strong>tries</strong> did it take?</li>
-    <li>Is it doing <strong>real work</strong> for a paying customer?</li>
+    <li class="fragment">Is it <strong>autonomous</strong> or remote-controlled?</li>
+    <li class="fragment">Is the video <strong>sped up</strong>? Look for "1x".</li>
+    <li class="fragment">How many <strong>tries</strong> did it take?</li>
+    <li class="fragment">Is it doing <strong>real work</strong> for a paying customer?</li>
   </ul>
   <aside class="notes">Teach the audience to be smart viewers. Robots are improving fast, but demos are marketing.</aside>
 </section>
@@ -381,10 +381,10 @@
 <section class="slide" id="s10-5">
   <h2>Why now?</h2>
   <div class="cols">
-    <div class="card tile"><div class="emoji">🔩</div><h3>Cheaper hardware</h3><p>Motors, batteries, sensors</p></div>
-    <div class="card tile"><div class="emoji">🧠</div><h3>AI models</h3><p>Foundation models &amp; VLAs</p></div>
-    <div class="card tile"><div class="emoji">🎮</div><h3>Simulation</h3><p>Practice at huge scale</p></div>
-    <div class="card tile"><div class="emoji">💰</div><h3>Money</h3><p>Billions from investors</p></div>
+    <div class="card fragment tile"><div class="emoji">🔩</div><h3>Cheaper hardware</h3><p>Motors, batteries, sensors</p></div>
+    <div class="card fragment tile"><div class="emoji">🧠</div><h3>AI models</h3><p>Foundation models &amp; VLAs</p></div>
+    <div class="card fragment tile"><div class="emoji">🎮</div><h3>Simulation</h3><p>Practice at huge scale</p></div>
+    <div class="card fragment tile"><div class="emoji">💰</div><h3>Money</h3><p>Billions from investors</p></div>
   </div>
   <aside class="notes">All four arrived at the same time, around 2023–2026. That's why it feels sudden.</aside>
 </section>
@@ -423,9 +423,9 @@
 <section class="slide" id="s11-5">
   <h2>Your first step this week</h2>
   <div class="cols">
-    <div class="card"><h3>₹0</h3><p>Run a robot simulator in your browser or laptop (MuJoCo, Gazebo). Do Hugging Face's free robotics course.</p></div>
-    <div class="card"><h3>~₹5,000</h3><p>Arduino starter kit: blink an LED → line-following robot.</p></div>
-    <div class="card"><h3>₹50,000+</h3><p>Raspberry Pi / NVIDIA Jetson, small robot arm (e.g. SO-101 with LeRobot).</p></div>
+    <div class="card fragment"><h3>₹0</h3><p>Run a robot simulator in your browser or laptop (MuJoCo, Gazebo). Do Hugging Face's free robotics course.</p></div>
+    <div class="card fragment"><h3>~₹5,000</h3><p>Arduino starter kit: blink an LED → line-following robot.</p></div>
+    <div class="card fragment"><h3>₹50,000+</h3><p>Raspberry Pi / NVIDIA Jetson, small robot arm (e.g. SO-101 with LeRobot).</p></div>
   </div>
   <p class="muted">Join: e-Yantra (IIT Bombay) · Smart India Hackathon · your college robotics club</p>
   <aside class="notes">Give one concrete action: "Tonight, open the Resources page and install one simulator." Job boards: Naukri, LinkedIn, Wellfound, Instahyre, Internshala.</aside>
@@ -442,10 +442,10 @@
 <section class="slide" id="s12-2">
   <h2>What we still need to get right</h2>
   <div class="cols">
-    <div class="card"><div class="emoji">🦺</div><h3>Safety</h3><p>Robots must be safe around people.</p></div>
-    <div class="card"><div class="emoji">👷</div><h3>Jobs</h3><p>Some tasks change; new jobs appear.</p></div>
-    <div class="card"><div class="emoji">🔒</div><h3>Privacy</h3><p>Home robots have cameras.</p></div>
-    <div class="card"><div class="emoji">🧩</div><h3>Limits</h3><p>Still slow, costly, and fragile in new places.</p></div>
+    <div class="card fragment"><div class="emoji">🦺</div><h3>Safety</h3><p>Robots must be safe around people.</p></div>
+    <div class="card fragment"><div class="emoji">👷</div><h3>Jobs</h3><p>Some tasks change; new jobs appear.</p></div>
+    <div class="card fragment"><div class="emoji">🔒</div><h3>Privacy</h3><p>Home robots have cameras.</p></div>
+    <div class="card fragment"><div class="emoji">🧩</div><h3>Limits</h3><p>Still slow, costly, and fragile in new places.</p></div>
   </div>
   <aside class="notes">Balanced view: robots will take over dull, dirty and dangerous tasks first. The people who understand them will be in demand.</aside>
 </section>
@@ -454,16 +454,16 @@
 <section class="slide" id="s13-1" data-section="Wrap-up" data-title-slide>
   <h2>3 things to remember</h2>
   <ol class="big">
-    <li>Every robot: <strong>Sense → Think → Act</strong></li>
-    <li>Robots now <strong>learn from examples</strong> — in simulation and from humans</li>
-    <li>There's a <strong>job for you</strong> — coding or not</li>
+    <li class="fragment">Every robot: <strong>Sense → Think → Act</strong></li>
+    <li class="fragment">Robots now <strong>learn from examples</strong> — in simulation and from humans</li>
+    <li class="fragment">There's a <strong>job for you</strong> — coding or not</li>
   </ol>
   <aside class="notes">Repeat slowly. Then go to questions.</aside>
 </section>
 
 <section class="slide" id="s13-2">
   <h1>Questions?</h1>
-  <p class="big"><img src="assets/qr.svg" alt="QR code linking to this website" width="200" height="200" onerror="this.remove()" style="background:#fff;padding:8px;border-radius:8px;vertical-align:middle"> <strong>runtimerobotics.github.io/physical-ai-absolute-beginners</strong></p>
+  <p class="qr-line"><img src="assets/qr.svg" alt="QR code linking to this website" width="200" height="200" onerror="this.remove()" style="background:#fff;padding:8px;border-radius:8px;vertical-align:middle"> <strong>runtimerobotics.github.io/physical-ai-absolute-beginners</strong></p>
   <p>Slides, demos &amp; resources: <a href="https://github.com/runtimerobotics/physical-ai-absolute-beginners/blob/main/RESOURCES.md">Resources</a> · <a href="#s13-3">Credits &amp; sources</a></p>
   <aside class="notes">Thank the organisers. Leave this slide up during Q&amp;A.</aside>
 </section>
@@ -473,34 +473,56 @@
   <div class="demo" data-demo="credits"></div>
   <aside class="notes">Appendix — not presented.</aside>
 </section>
+  <div id="chrome" aria-hidden="true"><span class="brand">Physical AI for Absolute Beginners</span><span id="c-sec"></span><span id="c-num"></span></div>
 </main>
 
-<div id="bar"></div>
+<nav id="progress" aria-label="Sections"></nav>
 <div id="hud">
   <span id="timer" hidden>0:00</span>
-  <span id="count"></span>
-  <button id="btn-overview" title="Overview (O)">☰</button>
-  <button id="btn-read" title="Read as a page (R)">📖</button>
-  <button id="btn-notes" title="Presenter view with notes (S)">🎤</button>
-  <button id="theme" title="Light / dark">◐</button>
+  <button id="btn-overview" title="All slides (O)" aria-label="All slides">▦</button>
+  <button id="btn-read" title="Read as a page (R)" aria-label="Read as a page">📖</button>
+  <button id="btn-notes" title="Presenter view (S)" aria-label="Presenter view">🎤</button>
+  <button id="btn-full" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+  <button id="theme" title="Light / dark" aria-label="Switch light or dark theme">◐</button>
+  <button id="btn-help" title="Shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+  <button id="btn-prev" class="nav" aria-label="Previous">‹</button>
+  <button id="btn-next" class="nav primary" aria-label="Next">›</button>
 </div>
+<div id="hint" role="status">Press <kbd>→</kbd> or <kbd>Space</kbd> to advance · <kbd>?</kbd> for all shortcuts</div>
+<div id="laser"></div>
+<div id="black" title="Press B to return"></div>
 
 <dialog id="overview" aria-label="All slides">
-  <form method="dialog" style="text-align:right"><button>Close ✕</button></form>
-  <p class="muted" style="font-size:14px">Keys: → / Space next · ← back · O overview · S presenter notes · T timer · F fullscreen · R read mode</p>
-  <ol></ol>
+  <header><h2>All slides</h2><form method="dialog"><button>Close ✕</button></form></header>
+  <div id="ov-grid"></div>
+</dialog>
+
+<dialog id="help" aria-label="Keyboard shortcuts">
+  <header><h2>Keyboard shortcuts</h2><form method="dialog"><button>Close ✕</button></form></header>
+  <table>
+    <tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></td><td>Next step / slide (clickers work)</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>PgUp</kbd></td><td>Previous</td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>9</kbd></td><td>Jump to section</td></tr>
+    <tr><td><kbd>O</kbd> / <kbd>Esc</kbd></td><td>All slides</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Presenter view: notes, next slide, timer</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Fullscreen</td></tr>
+    <tr><td><kbd>B</kbd></td><td>Black screen (pause for discussion)</td></tr>
+    <tr><td><kbd>L</kbd></td><td>Laser pointer</td></tr>
+    <tr><td><kbd>T</kbd></td><td>Show timer</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Read as a page (self-study)</td></tr>
+  </table>
 </dialog>
 
 <div id="presenter" aria-live="polite">
-  <div>
-    <h2 id="p-title"></h2>
-    <div id="p-notes" class="p-notes"></div>
+  <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+    <p class="p-label" id="p-title"></p>
+    <div class="p-frame" id="p-cur"><iframe title="Current slide" tabindex="-1"></iframe></div>
+    <div id="p-notes"></div>
   </div>
-  <div>
-    <div id="p-clock" class="p-clock">0:00</div>
-    <p id="p-due" class="muted"></p>
-    <p id="p-next" class="muted"></p>
-    <p><button id="p-prev">◀ Back</button> <button id="p-nextbtn" class="primary">Next ▶</button> <button id="p-reset">Restart timer</button></p>
+  <div id="p-side">
+    <div><p class="p-label">Elapsed</p><div id="p-clock">0:00</div><p id="p-due" class="muted"></p></div>
+    <div class="row"><button id="p-prev">‹ Back</button><button id="p-nextbtn" class="primary">Next ›</button><button id="p-reset">Restart timer</button></div>
+    <div><p class="p-label">Up next</p><div class="p-frame" id="p-next"><iframe title="Next slide" tabindex="-1"></iframe></div></div>
   </div>
 </div>
 
