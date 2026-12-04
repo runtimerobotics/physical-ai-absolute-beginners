@@ -1,6 +1,6 @@
 # Physical AI for Absolute Beginners: Slide-by-Slide Outline
 
-> Original plan. The built deck adds chapter dividers and five technical slides (Inside a VLA, VLAs you can name, LeRobot, Where ROS 2 fits, Your Physical AI toolbox) — 69 slides in total. Current order and notes: [speaker-notes.md](speaker-notes.md).
+> Original plan. The built deck has since changed: it now focuses on Physical AI (classic robotics basics such as kinematics, PID and SLAM were removed) — 80 slides in 12 chapters. Current order and notes: [speaker-notes.md](speaker-notes.md).
 
 60 minutes · 13 sections · 53 slides · 8 interactive demos · videos in [data/videos.json](data/videos.json)
 Data: [companies](data/companies.json) · [market](data/market.json) · [careers](data/careers.json)

@@ -8,7 +8,7 @@ const isPresenter = params.has('presenter');
 const isEmbed = params.has('embed'); // the presenter window's preview frames
 const channel = !isEmbed && 'BroadcastChannel' in window ? new BroadcastChannel('physical-ai-talk') : null;
 // Planned end time (minutes) of each section, from OUTLINE.md.
-const DUE = { 1: 4, 2: 12, 3: 17, 4: 22, 5: 26, 6: 33, 7: 36, 8: 43, 9: 47, 10: 51, 11: 55, 12: 57, 13: 60 };
+const DUE = { 1: 4, 2: 12, 3: 17, 4: 20, 5: 28, 6: 32, 7: 41, 8: 45, 9: 50, 10: 55, 11: 57, 12: 60 };
 // Optional theory slides (.optional) are skipped by → / ← when this is on (X key or the Theory chip).
 let skipOptional = localStorage.getItem('skipOptional') === '1';
 const $ = (s) => document.querySelector(s);

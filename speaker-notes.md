@@ -49,201 +49,159 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
   Use this as a map for the rest of the technology slides. Each layer is a career path of its own: AI researchers, robotics software engineers, embedded engineers, mechanical engineers, data teams. A weakness in any layer limits the whole robot.
 - **17. 👀 Sense = the robot's eyes, ears and skin**  
   A sensor turns the world into numbers. Your phone has most of these: camera, motion sensor, even LiDAR on some iPhones.
-- **18. Inside the sensors** *(optional)*  
-  No single sensor is enough — that's why robots fuse them (see the sensor fusion slide). Self-driving cars typically combine cameras, radar and sometimes LiDAR; humanoids rely mostly on cameras, joint encoders, an IMU and force sensing.
-- **19. 🧠 Think = decide what to do next**  
+- **18. 🧠 Think = decide what to do next**  
   The "brain" is a computer, often a small one inside the robot (like NVIDIA Jetson). We'll see how the learned way works in Part 3.
-- **20. Edge vs cloud: where the thinking happens** *(optional)*  
-  Why not run everything in the cloud? Network delay and dropouts. A robot can't wait for Wi-Fi to decide whether to stop. The cloud is for training and heavy, non-urgent work. Next slide shows why delay matters.
-- **21. Why speed matters: latency** *(optional)*  
-  Start at 1.5 m/s with 100 ms: it stops in time. Raise the delay to 1 second, or the speed to 3 m/s: it crashes. This is why self-driving cars and humanoids carry powerful computers onboard, and why the slowest part of a VLA can't be in charge of emergency stops.
-- **22. 🦾 Act = motors move the body**  
+- **19. Edge vs cloud: where the thinking happens** *(optional)*  
+  Why not run everything in the cloud? Network delay and dropouts. A robot can't wait for Wi-Fi to decide whether to stop. The cloud is for training and heavy, non-urgent work.
+- **20. 🦾 Act = motors move the body**  
   Motors are the muscles. Each one gets a command many times per second: "turn 2 degrees". Batteries power everything — most humanoids run 2–4 hours per charge.
-- **23. Feedback: open loop vs closed loop** *(optional)*  
-  Almost every robot motor runs a closed loop. The faster the loop, the better the robot copes with surprises. Next slide shows the most common closed-loop recipe: PID.
-- **24. PID control in plain words** *(optional)*  
-  Press "P only": it overshoots and stops short of the target because something keeps pushing against it (like a slope). Press "PD": D acts like a brake, no more overshoot. Press "PID": I notices the error that never goes away and removes it. PID is decades old and still inside drones, cruise control, robot joints and 3D printers.
-- **25. Try it: be the obstacle**  
+- **21. Try it: be the obstacle**  
   Drag the orange box in front of the robot. Watch Sense → Think → Act light up. Slow it down with the slider to show each step.
   If the demo fails: describe it — "the robot measures the distance, decides to change lane, then steers".
-- **26. Is it really thinking by itself?**  
+- **22. Is it really thinking by itself?**  
   Many robot videos are partly remote-controlled ("teleoperated") by a human. That's normal for collecting training data — but be a critical viewer. Look for words like "autonomous" or "1x speed".
 
-## 4. How robots see — ends at 22:00
+## 4. How robots see — ends at 20:00
 
-- **27. How robots see**  
+- **23. How robots see**  
   Transition: "First, how does a robot see?"
-- **28. A camera sees numbers, not "cups"**  
-  Zoom in until the pixels show their red-green-blue numbers. "This is all the robot gets: a grid of numbers. Finding 'apple' in there is the hard part."
-- **29. AI turns pixels into things**  
+- **24. AI turns pixels into things**  
   Press "Run AI". The boxes and labels are what an object-detection model outputs: what it is, where it is, and how sure it is (confidence). This demo is a simulation of the output so it runs anywhere.
-- **30. How a neural network sees** *(optional)*  
+- **25. How a neural network sees** *(optional)*  
   This is supervised learning in action. The same layered idea is the vision encoder at the front of a VLA. The deeper the layer, the more "meaning" it captures.
-- **31. How far away is it? Depth**  
-  Close one eye and try to touch two fingertips together — harder! Depth matters for grabbing things.
-- **32. Sensor fusion: better together** *(optional)*  
-  Every sensor lies a little, in its own way. Untick sensors to show each one alone, then show the fused line. Real robots fuse camera, LiDAR, wheel odometry and the IMU — often with a Kalman filter, a smarter version of this idea. Self-driving cars and phone GPS do the same.
-- **33. SLAM: map and find yourself at once** *(optional)*  
-  SLAM = Simultaneous Localisation And Mapping. Ask: "How do you find your way in a new building?" — you notice landmarks and remember them. Loop closure is the "oh, I've been here before" moment. Every warehouse robot and robot vacuum runs some form of SLAM.
-- **34. Seeing in a home it has never visited**  
+- **26. Seeing in a home it has never visited**  
   Figure tested its robot in 30 homes it had never seen. "Generalisation" — working somewhere new — is the hardest problem in robotics.
 
-## 5. How robots move — ends at 26:00
+## 5. How robots learn — ends at 28:00
 
-- **35. How robots move**  
-  Transition: "Seeing is half of it. Now moving."
-- **36. Joints + motors = degrees of freedom**  
-  Ask everyone to wave: shoulder, elbow, wrist all moving together. More DoF = more flexible, but harder to control.
-- **37. Actuators: the robot's muscles** *(optional)*  
-  Key trade-off: strength vs speed vs weight vs cost. Humanoid hands are hard because 20+ actuators must fit in the space of a human hand. Next slide: why gears matter.
-- **38. Gears: trading speed for strength** *(optional)*  
-  Try 1:1 — the motor alone can barely hold anything. 100:1 holds a lot but moves slowly. Like bicycle gears: low gear to climb a hill, high gear for speed. Legged robots pick low ratios so a bump can push the leg back (backdrivable) instead of breaking the gearbox.
-- **39. Move the arm**  
-  Drag the target. The robot calculates the joint angles for you — this is called inverse kinematics: "I want my hand HERE, what angles do I need?"
-  Keyboard: focus the canvas and use arrow keys.
-- **40. Forward vs inverse kinematics** *(optional)*  
-  Touch your nose: your brain solves inverse kinematics without thinking. For a 7-joint robot arm there are infinitely many ways to reach the same point — the planner picks a good one.
-- **41. Coordinate frames: where is everything?** *(optional)*  
-  Each part of the robot has its own "here", like each person describing directions from where they stand. A frame tree keeps track of how they connect, so the arm can reach a cup that the camera saw. This is the same TF2 covered in the ROS 2 workshop.
-- **42. Motion planning: finding a safe path** *(optional)*  
-  Press Plan a few times — each time it's a different random tree, a different path. That's sampling-based planning (RRT). For an arm, the "map" isn't the room — it's the space of all joint angles, where every point is an arm pose and walls are poses that would collide. MoveIt 2 uses planners like RRT-Connect from the OMPL library, then smooths and times the path.
-- **43. Hands are the hardest part**  
-  Holding an egg vs a hammer needs very different force. Hands need many motors in a tiny space plus touch sensors.
-- **44. Grasping: hold without crushing** *(optional)*  
-  Three common grippers: two-finger parallel jaws (simple, most arms), suction cups (boxes in warehouses), and multi-finger hands (humanoids — hardest). Choose the egg with rubber pads and find the sweet spot. Real grasping also needs vision to choose where to grab — neural networks now predict good grasp points from camera images.
-- **45. Walking is falling… and catching yourself**  
-  Stand on one leg: feel the tiny corrections in your ankle? Robots do the same with their IMU balance sensor and fast motors.
-
-## 6. How robots learn — ends at 33:00
-
-- **46. How robots learn**  
+- **27. How robots learn**  
   Transition: "This is the part that changed everything in the last three years."
-- **47. Writing every rule doesn't work in the real world**  
+- **28. Writing every rule doesn't work in the real world**  
   This shift — from programming to learning — is why robots got so much better since about 2023.
-- **48. Imitation learning: watch and copy**  
+- **29. Imitation learning: watch and copy**  
   Draw a path. Press "Learn" then "Try from a new start" — the robot finds your path and follows it, even from a place you never showed it.
   Real robots learn this way from humans controlling them remotely (teleoperation). In India, robot data collection is becoming a job.
-- **49. Robots learning chores**  
+- **30. Robots learning chores**  
   Physical Intelligence's robot folds clothes it has never seen, for 2.5 hours non-stop. Laundry is a famous "impossible" robot task.
-- **50. Where robot training data comes from** *(optional)*  
+- **31. Where robot training data comes from** *(optional)*  
   This is why companies pay people to teleoperate robots for hours and share datasets like Open X-Embodiment. It's also an opportunity for India: data collection and annotation centres for robotics are growing.
-- **51. Reinforcement learning: trial, error, reward**  
+- **32. Reinforcement learning: trial, error, reward**  
   Press "Train 1 episode" a few times — it wanders randomly. Then "Train 100" and watch the reward chart climb. Then "Run best". Like training a dog with treats: good action → reward.
   If the demo fails: "imagine a robot trying a million times in a video game; each success gets points".
-- **52. Rewards and generalisation** *(optional)*  
+- **33. Rewards and generalisation** *(optional)*  
   These two problems explain most robot failures you'll see in videos. Generalisation — working somewhere new — is why companies collect huge, varied datasets and why foundation models matter.
-- **53. Learning to move the whole body**  
+- **34. Learning to move the whole body**  
   Boston Dynamics combines classic control with reinforcement learning, trained in simulation, to make Atlas move smoothly.
-- **54. Starting to learn on its own**  
+- **35. Starting to learn on its own**  
   1X's home robot NEO collecting its own experience. The goal: robots that keep improving after they're delivered, like phone updates.
 
-## 7. Simulation & digital twins — ends at 36:00
+## 6. Simulation & digital twins — ends at 32:00
 
-- **55. Simulation & digital twins**  
+- **36. Simulation & digital twins**  
   Transition: "Where do robots get all that practice?"
-- **56. Practise in a video game first**  
+- **37. Practise in a video game first**  
   A robot can get years of practice in one day of simulation. Tools: NVIDIA Isaac Sim, MuJoCo (free), Gazebo (free).
-- **57. What a physics engine does** *(optional)*  
-  A simulator is a loop that predicts what happens next, thousands of times a second. Running thousands of simulated robots in parallel on a GPU is how robots get "years" of practice in a day. The sim-to-real gap comes from the things the engine gets slightly wrong — friction, soft objects, cables.
-- **58. The sim-to-real gap**  
+- **38. The sim-to-real gap**  
   The "simple" robot learned one push strength in a perfect simulation. Slide "reality" up: friction changes, it misses. The "randomised" robot practised with many frictions and uses feedback — it still succeeds. That trick is called domain randomisation.
-- **59. Training thousands of robots at once** *(optional)*  
+- **39. Training thousands of robots at once** *(optional)*  
   Randomising everything (domain randomisation) is exactly what made robot B in the sim-to-real demo you just saw cope with a different floor. The policy that walks a real humanoid is often trained this way in a few hours to days on GPUs.
-- **60. Worlds made by AI**  
+- **40. Worlds made by AI**  
   NVIDIA Cosmos generates realistic training videos and worlds ("world models") so robots can practise situations that are rare or dangerous in real life. Play a 45 s clip.
-- **61. World models: imagining the future** *(optional)*  
+- **41. World models: imagining the future** *(optional)*  
   A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting.
 
-## 8. Robot foundation models — ends at 43:00
+## 7. Robot foundation models — ends at 41:00
 
-- **62. Robot foundation models**  
+- **42. Robot foundation models**  
   Transition: "Put it all together and you get one brain for many robots."
-- **63. "ChatGPT for robots": one brain, many tasks**  
+- **43. "ChatGPT for robots": one brain, many tasks**  
   This is what Skild AI, Physical Intelligence, Google DeepMind and NVIDIA GR00T are racing to build. It's why investors are putting billions in.
-- **64. Vision + Language → Action (VLA)**  
+- **44. Vision + Language → Action (VLA)**  
   Pick a command and press Run. The camera image and your words go in, the model outputs action steps that move the arm. Same idea as ChatGPT predicting the next word — but it predicts the next movement.
-- **65. Tokens and transformers** *(optional)*  
+- **45. Tokens and transformers** *(optional)*  
   The transformer is the engine inside ChatGPT, Gemini and the robot foundation models. "Attention" is the key trick: it lets the model connect the word "cup" to the right part of the camera image.
-- **66. Pre-training vs fine-tuning** *(optional)*  
+- **46. Pre-training vs fine-tuning** *(optional)*  
   This is why open foundation models matter for India: a small team doesn't need to train from scratch — it fine-tunes an open model on its own robot and task.
-- **67. Inside a VLA**  
+- **47. Inside a VLA**  
   Walk the four boxes with the clicker. Key ideas: (1) a VLA reuses a model that already learned about the world from the web; (2) "action chunking": predicting several future steps at once makes motion smooth; (3) many designs split a slow "thinking" part from a fast "moving" part (NVIDIA calls them System 2 and System 1). The robot data usually comes from people teleoperating robots — the data-collection job from the careers section.
-- **68. VLAs you can name**  
+- **48. VLAs you can name**  
   Don't read the table — pick two: RT-2 (where the idea started) and SmolVLA (something a student can run). Message: in about two years the field moved from closed lab demos to open models you can download.
-- **69. Diffusion policies: from noise to motion** *(optional)*  
+- **49. Diffusion policies: from noise to motion** *(optional)*  
   Image generators like Stable Diffusion start from noise and "denoise" into a picture. Diffusion Policy (2023) does the same for robot motions. The advantage: when there are several right answers (go left or right around an obstacle), it picks one cleanly instead of averaging them into a path that hits the obstacle. π0 and GR00T use a close cousin called flow matching.
-- **70. Gemini Robotics 2**  
+- **50. Gemini Robotics 2**  
   Google DeepMind's model controls a humanoid "from feet to fingertips" and understands spoken instructions.
-- **71. Open models anyone can download**  
+- **51. Open models anyone can download**  
   Unitree open-sourced a humanoid foundation model; Physical Intelligence open-sourced π0. Students can download and try these with Hugging Face LeRobot — links on the Resources page.
-- **72. LeRobot**  
+- **52. LeRobot**  
   This is the slide for students who want to start this month. The imitation-learning demo earlier is exactly what LeRobot does for real: record demonstrations, train, run. ACT = "Action Chunking with Transformers" from the ALOHA project. Encourage people to explore community datasets on the Hub before buying any hardware.
-- **73. Where ROS 2 fits**  
+- **53. Where ROS 2 fits**  
   Key message: the AI model is not the whole robot. ROS 2 is the plumbing that connects sensors, the AI, safety-critical planners and motor control — and it's what most robotics companies hire for. ROS 2 Jazzy is the current long-term-support release (supported until 2029). rosbag2 recordings are a common source of training data for robot learning.
 
-## 9. Latest robots — ends at 47:00
+## 8. Latest robots — ends at 45:00
 
-- **74. Latest robots**  
+- **54. Latest robots**  
   Transition: "Let's look at who is actually building these."
-- **75. Robot gallery**  
+- **55. Robot gallery**  
   Pick 2–3 live depending on time: Figure's 2026 company update, Unitree's mass humanoid show, 1X's NEO factory (robots being built at scale), Tesla Optimus (shareholder meeting — check the timestamp before the talk), Digit working at GXO, and the full Unitree H2-X kung fu clip from the opening montage.
-- **76. Humanoids at work**  
+- **56. Humanoids at work**  
   Agility's Digit moves totes in real warehouses. Boston Dynamics' Stretch robot has moved 50 million boxes. Robots in warehouses are not the future — they're now.
-- **77. Humanoids at home**  
+- **57. Hands are the hardest part**  
+  Holding an egg vs a hammer needs very different force. Hands need many motors in a tiny space plus touch sensors.
+- **58. Humanoids at home**  
   1X sells NEO to consumers. Ask for a show of hands: yes / no / only if it does the dishes. Talk privacy: a home robot has cameras.
-- **78. Hype check ✅**  
+- **59. Hype check ✅**  
   Teach the audience to be smart viewers. Robots are improving fast, but demos are marketing.
 
-## 10. The industry & the money — ends at 51:00
+## 9. The industry & the money — ends at 50:00
 
-- **79. The industry & the money**  
+- **60. The industry & the money**  
   Transition: "Follow the money." This chapter is about who is building Physical AI and why investors care. Keep it light: the numbers change every month, and none of it is investment advice. The India slide is the one to slow down on.
-- **80. Who's building Physical AI?**  
+- **61. Who's building Physical AI?**  
   Filter by "India" first — the audience will love seeing local names. Then "Humanoid robots". Badges show how reliable each figure is.
-- **81. The money: biggest valuations**  
+- **62. The money: biggest valuations**  
   Figure AI: $39B — a company that didn't exist 5 years ago. Unitree's IPO in Shanghai: priced at about $9B, then shares jumped ~460% on day one. Hover a bar for source and date.
-- **82. Funding is exploding**  
+- **63. Funding is exploding**  
   Robotics startups raised $9.9B in Q3 2026 vs $4.3B a year before (Crunchbase). Forecasts for the 2035 humanoid market range from $15B to $154B — nobody really knows, but everyone agrees it's growing.
-- **83. 🇮🇳 India's moment**  
+- **64. 🇮🇳 India's moment**  
   Names to mention: Addverb (Reliance-backed, building humanoids), GreyOrange, Ati Motors, CynLr, Unbox Robotics, Genrobotics (Bandicoot), Skylark Labs (in talks at $1B+). India is ~1% of global robotics funding — that gap is the opportunity. India is also becoming a "training ground" for robot data.
-- **84. Why now?**  
+- **65. Why now?**  
   All four arrived at the same time, around 2023–2026. That's why it feels sudden.
 
-## 11. Careers: jobs & skills — ends at 55:00
+## 10. Careers: jobs & skills — ends at 55:00
 
-- **85. Careers: jobs & skills**  
+- **66. Careers: jobs & skills**  
   Transition: "And here's where you come in."
-- **86. 12 jobs in robotics — 6 need no coding**  
+- **67. 12 jobs in robotics — 6 need no coding**  
   Open 2–3 cards: Robot learning researcher (highest paid), Teleoperation operator (fastest way in, no degree), Field technician. Everyone in the room has a path.
-- **87. Who builds a robot? A lot of people.**  
+- **68. Who builds a robot? A lot of people.**  
   Mechanical, electrical, software, AI, testing, factory workers, technicians. A humanoid is built by hundreds of people with different skills.
-- **88. Pay in India 🇮🇳**  
+- **69. Pay in India 🇮🇳**  
   Biggest pay jump: learning ROS 2 and building real projects you can show on GitHub. Robot learning (AI) skills pay the most globally.
-- **89. Your Physical AI toolbox**  
+- **70. Your Physical AI toolbox**  
   Order matters: Python + Linux first, then ROS 2 and a simulator, then PyTorch and LeRobot. The skill tree on the next slide links a free course for each. Mention the ROS 2 workshop slides as a free next step.
-- **90. Your skill tree**  
+- **71. Your skill tree**  
   Click a skill to see why it matters, a free course, a first project and how long it takes. You don't need all of it — pick one column and start.
-- **91. Your first step this week**  
+- **72. Your first step this week**  
   Give one concrete action: "Tonight, open the Resources page and install one simulator." Prices are rough guides and change quickly — no one needs hardware to start. Job boards: Naukri, LinkedIn, Wellfound, Instahyre, Internshala.
 
-## 12. Uses, limits & ethics — ends at 57:00
+## 11. Uses, limits & ethics — ends at 57:00
 
-- **92. Uses, limits & ethics**  
+- **73. Uses, limits & ethics**  
   Transition: "Before we close — robots for good, and the hard questions."
-- **93. Made in India: Bandicoot**  
+- **74. Made in India: Bandicoot**  
   Genrobotics from Kerala built Bandicoot so people no longer have to enter dangerous sewers. This is Physical AI saving lives.
-- **94. What we still need to get right**  
+- **75. What we still need to get right**  
   Balanced view: robots will take over dull, dirty and dangerous tasks first. The people who understand them will be in demand.
-- **95. Safety technology** *(optional)*  
+- **76. Safety technology** *(optional)*  
   Learned models can make surprising mistakes, so serious robots wrap them in classical, verifiable safety layers. This is another reason traditional robotics skills remain essential in the age of Physical AI.
 
-## 13. Wrap-up — ends at 60:00
+## 12. Wrap-up — ends at 60:00
 
-- **96. 4 things to remember**  
+- **77. 4 things to remember**  
   Reveal one line per click and say each slowly. If you only have time for one: "Robots used to follow rules; now they learn from examples — and they still need good engineering around them." Then: "Everything is on the website — open it tonight." Go to questions.
-- **97. Questions?**  
+- **78. Questions?**  
   Thank the organisers. Leave this slide up during Q&A.
-- **98. Key terms** *(optional)*  
+- **79. Key terms** *(optional)*  
   Reference slide for self-study — not presented live.
-- **99. Credits & sources** *(optional)*  
+- **80. Credits & sources** *(optional)*  
   Appendix — not presented.
