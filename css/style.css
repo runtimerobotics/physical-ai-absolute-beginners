@@ -407,3 +407,11 @@ body.read .slide ol.big li, body.read .slide ul.big li { font-size: clamp(18px, 
 .chips.one span { border-color: var(--cyan); color: var(--cyan); }
 .fact { display: block; margin-top: 10px; font: 600 14px var(--mono); color: var(--cyan); }
 @media (max-width: 900px) { .video-split, .timeline { grid-template-columns: 1fr; } .timeline::before { display: none; } .chapter-agenda ol { columns: 1; } }
+.evo > div { padding: 24px 26px; }
+.evo h3 { font-size: 34px !important; }
+.evo > div p { font-size: 22px !important; margin-top: 10px !important; }
+.evo .ex { color: var(--ink) !important; font-family: var(--mono); font-size: 18px !important; background: rgba(0,0,0,.25); padding: 8px 10px; }
+.evo .who { font-size: 18px !important; }
+.tl-mini { list-style: none; padding: 0; margin: 8px 0 0; }
+.tl-mini li { font-size: 18px; border-left: 2px solid var(--orange); padding-left: 12px; margin: 8px 0; }
+.cols-2 .layers > div { grid-template-columns: 1fr; gap: 4px; }

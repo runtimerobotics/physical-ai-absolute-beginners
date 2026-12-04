@@ -110,98 +110,106 @@ Times are when each section should *end*. Slides marked *(optional)* are skipped
 - **41. World models: imagining the future** *(optional)*  
   A physics engine is written by hand; a world model is learned from video. They complement each other: physics engines are exact for rigid bodies, world models can capture messy things like cloth, liquids and lighting.
 
-## 7. Robot foundation models — ends at 41:00
+## 7. Robot foundation models — ends at 44:00
 
 - **42. Robot foundation models**  
   Transition: "Put it all together and you get one brain for many robots."
 - **43. "ChatGPT for robots": one brain, many tasks**  
   This is what Skild AI, Physical Intelligence, Google DeepMind and NVIDIA GR00T are racing to build. It's why investors are putting billions in.
-- **44. Vision + Language → Action (VLA)**  
+- **44. LLM → VLM → VLA**  
+  This is the key bridge between ChatGPT, which everyone knows, and robots. LLM: words in, words out. VLM: add eyes — it can describe a photo. VLA: add hands — the same model, fine-tuned on thousands of robot demonstrations, outputs movements instead of words. Most VLAs literally start from an open VLM (for example π0 starts from PaliGemma) and add an "action expert".
+- **45. Vision + Language → Action (VLA)**  
   Pick a command and press Run. The camera image and your words go in, the model outputs action steps that move the arm. Same idea as ChatGPT predicting the next word — but it predicts the next movement.
-- **45. Tokens and transformers** *(optional)*  
+- **46. Tokens and transformers** *(optional)*  
   The transformer is the engine inside ChatGPT, Gemini and the robot foundation models. "Attention" is the key trick: it lets the model connect the word "cup" to the right part of the camera image.
-- **46. Pre-training vs fine-tuning** *(optional)*  
+- **47. Pre-training vs fine-tuning** *(optional)*  
   This is why open foundation models matter for India: a small team doesn't need to train from scratch — it fine-tunes an open model on its own robot and task.
-- **47. Inside a VLA**  
+- **48. Inside a VLA**  
   Walk the four boxes with the clicker. Key ideas: (1) a VLA reuses a model that already learned about the world from the web; (2) "action chunking": predicting several future steps at once makes motion smooth; (3) many designs split a slow "thinking" part from a fast "moving" part (NVIDIA calls them System 2 and System 1). The robot data usually comes from people teleoperating robots — the data-collection job from the careers section.
-- **48. VLAs you can name**  
-  Don't read the table — pick two: RT-2 (where the idea started) and SmolVLA (something a student can run). Message: in about two years the field moved from closed lab demos to open models you can download.
-- **49. Diffusion policies: from noise to motion** *(optional)*  
+- **49. NVIDIA Isaac GR00T**  
+  GR00T = "Generalist Robot 00 Technology". The two-system idea comes from psychology (Kahneman's fast and slow thinking): the slow system plans, the fast system acts. The data pyramid is NVIDIA's answer to "there is no internet of robot actions": use a little real data, a lot of simulation, and a huge amount of human video. Version details beyond N1.6 come from secondary reports — say "announced" rather than promising features.
+- **50. VLAs you can name**  
+  Pick three to talk about: RT-2 (the start), GR00T (open, for humanoids), SmolVLA (something a student can run tonight). "Open" means you can download the weights — always check the licence for commercial use.
+- **51. Diffusion policies: from noise to motion** *(optional)*  
   Image generators like Stable Diffusion start from noise and "denoise" into a picture. Diffusion Policy (2023) does the same for robot motions. The advantage: when there are several right answers (go left or right around an obstacle), it picks one cleanly instead of averaging them into a path that hits the obstacle. π0 and GR00T use a close cousin called flow matching.
-- **50. Gemini Robotics 2**  
+- **52. Gemini Robotics 2**  
   Google DeepMind's model controls a humanoid "from feet to fingertips" and understands spoken instructions.
-- **51. Open models anyone can download**  
+- **53. Open models anyone can download** *(optional)*  
   Unitree open-sourced a humanoid foundation model; Physical Intelligence open-sourced π0. Students can download and try these with Hugging Face LeRobot — links on the Resources page.
-- **52. LeRobot**  
-  This is the slide for students who want to start this month. The imitation-learning demo earlier is exactly what LeRobot does for real: record demonstrations, train, run. ACT = "Action Chunking with Transformers" from the ALOHA project. Encourage people to explore community datasets on the Hub before buying any hardware.
-- **53. Where ROS 2 fits**  
+- **54. The LeRobot project**  
+  Analogy: Hugging Face Transformers made language AI accessible to everyone; LeRobot is trying to do the same for robots. One library covers the whole loop: record data, share it, train a policy, run it on a real arm. Next slide shows that loop; the one after shows arms you can buy.
+- **55. LeRobot: record, train, run**  
+  The imitation-learning demo earlier is exactly what LeRobot does for real. Leader arm: you move it by hand. Follower arm: copies you while cameras record. ACT = "Action Chunking with Transformers" from the ALOHA project; SmolVLA and π0 are VLAs you can fine-tune on your own demos. Typical first project: 50 demonstrations of picking up a cube, a few hours of training on one GPU.
+- **56. Robot arms to start with**  
+  The pattern for all three: a leader arm you move by hand and a follower arm that copies it — that's how you record demonstrations for imitation learning and VLA fine-tuning. Start with simulation or an SO-101; move up when you need more payload, reach or reliability. Check Indian distributors and import duties before ordering.
+- **57. Where ROS 2 fits**  
   Key message: the AI model is not the whole robot. ROS 2 is the plumbing that connects sensors, the AI, safety-critical planners and motor control — and it's what most robotics companies hire for. ROS 2 Jazzy is the current long-term-support release (supported until 2029). rosbag2 recordings are a common source of training data for robot learning.
 
-## 8. Latest robots — ends at 45:00
+## 8. Latest robots — ends at 47:00
 
-- **54. Latest robots**  
+- **58. Latest robots**  
   Transition: "Let's look at who is actually building these."
-- **55. Robot gallery**  
+- **59. Robot gallery**  
   Pick 2–3 live depending on time: Figure's 2026 company update, Unitree's mass humanoid show, 1X's NEO factory (robots being built at scale), Tesla Optimus (shareholder meeting — check the timestamp before the talk), Digit working at GXO, and the full Unitree H2-X kung fu clip from the opening montage.
-- **56. Humanoids at work**  
+- **60. Humanoids at work**  
   Agility's Digit moves totes in real warehouses. Boston Dynamics' Stretch robot has moved 50 million boxes. Robots in warehouses are not the future — they're now.
-- **57. Hands are the hardest part**  
+- **61. Hands are the hardest part**  
   Holding an egg vs a hammer needs very different force. Hands need many motors in a tiny space plus touch sensors.
-- **58. Humanoids at home**  
+- **62. Humanoids at home**  
   1X sells NEO to consumers. Ask for a show of hands: yes / no / only if it does the dishes. Talk privacy: a home robot has cameras.
-- **59. Hype check ✅**  
+- **63. Hype check ✅**  
   Teach the audience to be smart viewers. Robots are improving fast, but demos are marketing.
 
-## 9. The industry & the money — ends at 50:00
+## 9. The industry & the money — ends at 51:00
 
-- **60. The industry & the money**  
+- **64. The industry & the money**  
   Transition: "Follow the money." This chapter is about who is building Physical AI and why investors care. Keep it light: the numbers change every month, and none of it is investment advice. The India slide is the one to slow down on.
-- **61. Who's building Physical AI?**  
+- **65. Who's building Physical AI?**  
   Filter by "India" first — the audience will love seeing local names. Then "Humanoid robots". Badges show how reliable each figure is.
-- **62. The money: biggest valuations**  
+- **66. The money: biggest valuations**  
   Figure AI: $39B — a company that didn't exist 5 years ago. Unitree's IPO in Shanghai: priced at about $9B, then shares jumped ~460% on day one. Hover a bar for source and date.
-- **63. Funding is exploding**  
+- **67. Funding is exploding**  
   Robotics startups raised $9.9B in Q3 2026 vs $4.3B a year before (Crunchbase). Forecasts for the 2035 humanoid market range from $15B to $154B — nobody really knows, but everyone agrees it's growing.
-- **64. 🇮🇳 India's moment**  
+- **68. 🇮🇳 India's moment**  
   Names to mention: Addverb (Reliance-backed, building humanoids), GreyOrange, Ati Motors, CynLr, Unbox Robotics, Genrobotics (Bandicoot), Skylark Labs (in talks at $1B+). India is ~1% of global robotics funding — that gap is the opportunity. India is also becoming a "training ground" for robot data.
-- **65. Why now?**  
+- **69. Why now?**  
   All four arrived at the same time, around 2023–2026. That's why it feels sudden.
 
 ## 10. Careers: jobs & skills — ends at 55:00
 
-- **66. Careers: jobs & skills**  
+- **70. Careers: jobs & skills**  
   Transition: "And here's where you come in."
-- **67. 12 jobs in robotics — 6 need no coding**  
+- **71. 12 jobs in robotics — 6 need no coding**  
   Open 2–3 cards: Robot learning researcher (highest paid), Teleoperation operator (fastest way in, no degree), Field technician. Everyone in the room has a path.
-- **68. Who builds a robot? A lot of people.**  
+- **72. Who builds a robot? A lot of people.**  
   Mechanical, electrical, software, AI, testing, factory workers, technicians. A humanoid is built by hundreds of people with different skills.
-- **69. Pay in India 🇮🇳**  
+- **73. Pay in India 🇮🇳**  
   Biggest pay jump: learning ROS 2 and building real projects you can show on GitHub. Robot learning (AI) skills pay the most globally.
-- **70. Your Physical AI toolbox**  
+- **74. Your Physical AI toolbox**  
   Order matters: Python + Linux first, then ROS 2 and a simulator, then PyTorch and LeRobot. The skill tree on the next slide links a free course for each. Mention the ROS 2 workshop slides as a free next step.
-- **71. Your skill tree**  
+- **75. Your skill tree**  
   Click a skill to see why it matters, a free course, a first project and how long it takes. You don't need all of it — pick one column and start.
-- **72. Your first step this week**  
+- **76. Your first step this week**  
   Give one concrete action: "Tonight, open the Resources page and install one simulator." Prices are rough guides and change quickly — no one needs hardware to start. Job boards: Naukri, LinkedIn, Wellfound, Instahyre, Internshala.
 
 ## 11. Uses, limits & ethics — ends at 57:00
 
-- **73. Uses, limits & ethics**  
+- **77. Uses, limits & ethics**  
   Transition: "Before we close — robots for good, and the hard questions."
-- **74. Made in India: Bandicoot**  
+- **78. Made in India: Bandicoot**  
   Genrobotics from Kerala built Bandicoot so people no longer have to enter dangerous sewers. This is Physical AI saving lives.
-- **75. What we still need to get right**  
+- **79. What we still need to get right**  
   Balanced view: robots will take over dull, dirty and dangerous tasks first. The people who understand them will be in demand.
-- **76. Safety technology** *(optional)*  
+- **80. Safety technology** *(optional)*  
   Learned models can make surprising mistakes, so serious robots wrap them in classical, verifiable safety layers. This is another reason traditional robotics skills remain essential in the age of Physical AI.
 
 ## 12. Wrap-up — ends at 60:00
 
-- **77. 4 things to remember**  
+- **81. 4 things to remember**  
   Reveal one line per click and say each slowly. If you only have time for one: "Robots used to follow rules; now they learn from examples — and they still need good engineering around them." Then: "Everything is on the website — open it tonight." Go to questions.
-- **78. Questions?**  
+- **82. Questions?**  
   Thank the organisers. Leave this slide up during Q&A.
-- **79. Key terms** *(optional)*  
+- **83. Key terms** *(optional)*  
   Reference slide for self-study — not presented live.
-- **80. Credits & sources** *(optional)*  
+- **84. Credits & sources** *(optional)*  
   Appendix — not presented.

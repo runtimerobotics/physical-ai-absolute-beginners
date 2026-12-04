@@ -461,13 +461,24 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">This is what Skild AI, Physical Intelligence, Google DeepMind and NVIDIA GR00T are racing to build. It's why investors are putting billions in.</aside>
 </section>
 
-<section class="slide" id="s7-2" data-section="Robot foundation models" data-title="Vision + Language → Action (VLA)">
+<section class="slide" id="s7-2" data-section="Robot foundation models" data-title="LLM → VLM → VLA">
+  <div class="slide-head"><p class="eyebrow">Robot foundation models · how we got here</p><h2>LLM → VLM → VLA</h2></div>
+  <div class="pipeline evo">
+    <div data-step><span class="k">Reads</span><h3>💬 LLM</h3><p><b>Large Language Model</b></p><p>In: text → Out: text</p><p class="ex">"How do I make tea?" → step-by-step answer</p><p class="who">GPT, Gemini, Llama — trained on internet text</p></div>
+    <div data-step><span class="k">Reads + sees</span><h3>👁️ VLM</h3><p><b>Vision-Language Model</b></p><p>In: image + text → Out: text</p><p class="ex">"What's on the table?" → "a red cup next to a laptop"</p><p class="who">Gemini, PaliGemma, Cosmos Reason — trained on images + captions</p></div>
+    <div data-step><span class="k">Reads + sees + acts</span><h3>🦾 VLA</h3><p><b>Vision-Language-Action model</b></p><p>In: camera + instruction + robot state → Out: <b>motor commands</b></p><p class="ex">"Pick up the red cup" → arm moves, ~50 times a second</p><p class="who">RT-2, OpenVLA, π0, GR00T, SmolVLA — a VLM + an action head, trained on robot demos</p></div>
+  </div>
+  <p class="takeaway" data-step>Each step adds a sense: <b>read → see → act</b>. A VLA is a VLM that has been taught to move a body.</p>
+  <aside class="notes">This is the key bridge between ChatGPT, which everyone knows, and robots. LLM: words in, words out. VLM: add eyes — it can describe a photo. VLA: add hands — the same model, fine-tuned on thousands of robot demonstrations, outputs movements instead of words. Most VLAs literally start from an open VLM (for example π0 starts from PaliGemma) and add an "action expert".</aside>
+</section>
+
+<section class="slide" id="s7-3" data-section="Robot foundation models" data-title="Vision + Language → Action (VLA)">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · try it</p><h2>Vision + Language → Action (VLA)</h2></div>
   <div class="demo" data-demo="vla"></div>
   <aside class="notes">Pick a command and press Run. The camera image and your words go in, the model outputs action steps that move the arm. Same idea as ChatGPT predicting the next word — but it predicts the next movement.</aside>
 </section>
 
-<section class="slide optional" id="s7-3" data-section="Robot foundation models" data-title="Tokens and transformers">
+<section class="slide optional" id="s7-4" data-section="Robot foundation models" data-title="Tokens and transformers">
   <div class="slide-head"><p class="eyebrow">Optional · theory · how big models think</p><h2>Tokens and transformers</h2></div>
   <div class="pipeline">
     <div data-step><span class="k">1</span><h3>✂️ Tokens</h3><p>Words are cut into pieces, images into small patches, robot movements into numbers.</p></div>
@@ -478,7 +489,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">The transformer is the engine inside ChatGPT, Gemini and the robot foundation models. "Attention" is the key trick: it lets the model connect the word "cup" to the right part of the camera image.</aside>
 </section>
 
-<section class="slide optional" id="s7-4" data-section="Robot foundation models" data-title="Pre-training vs fine-tuning">
+<section class="slide optional" id="s7-5" data-section="Robot foundation models" data-title="Pre-training vs fine-tuning">
   <div class="slide-head"><p class="eyebrow">Optional · theory · how big models are built</p><h2>Pre-training vs fine-tuning</h2></div>
   <div class="cols-2">
     <div class="card" data-step><div class="emoji">🎓</div><h3>Pre-training</h3><p>General knowledge from huge data: internet images and text, plus robot data from many labs. Weeks on thousands of GPUs — done by big companies. <b>Like a degree.</b></p></div>
@@ -487,7 +498,7 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">This is why open foundation models matter for India: a small team doesn't need to train from scratch — it fine-tunes an open model on its own robot and task.</aside>
 </section>
 
-<section class="slide" id="s7-5" data-section="Robot foundation models" data-title="Inside a VLA">
+<section class="slide" id="s7-6" data-section="Robot foundation models" data-title="Inside a VLA">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · how it works</p><h2>Inside a VLA</h2></div>
   <div class="pipeline">
     <div data-step><span class="k">1 · See</span><h3>Vision encoder</h3><p>A vision transformer (e.g. SigLIP, DINOv2) turns each camera frame into a few hundred <b>image tokens</b>.</p></div>
@@ -499,28 +510,51 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Walk the four boxes with the clicker. Key ideas: (1) a VLA reuses a model that already learned about the world from the web; (2) "action chunking": predicting several future steps at once makes motion smooth; (3) many designs split a slow "thinking" part from a fast "moving" part (NVIDIA calls them System 2 and System 1). The robot data usually comes from people teleoperating robots — the data-collection job from the careers section.</aside>
 </section>
 
-<section class="slide" id="s7-6" data-section="Robot foundation models" data-title="VLAs you can name">
-  <div class="slide-head"><p class="eyebrow">Robot foundation models · the landscape</p><h2>VLAs you can name</h2></div>
-  <table class="tool-table">
-    <tr><th>Model</th><th>Who</th><th>Key idea</th></tr>
-    <tr data-step><td>RT-2 (2023)</td><td>Google DeepMind</td><td>The first "VLA": a web-trained model writes robot actions as text tokens.</td></tr>
-    <tr data-step><td>OpenVLA (2024)</td><td>Stanford &amp; partners</td><td>Open 7-billion-parameter model trained on ~970k robot episodes — anyone can fine-tune it.</td></tr>
-    <tr data-step><td>π0 / π0.5</td><td>Physical Intelligence</td><td>Vision-language model + flow-matching "action expert" for smooth, fast motion; open weights (openpi).</td></tr>
-    <tr data-step><td>GR00T N1 family</td><td>NVIDIA</td><td>For humanoids: a slow reasoning model ("System 2") + a fast action model ("System 1"); open.</td></tr>
-    <tr data-step><td>Gemini Robotics</td><td>Google DeepMind</td><td>Gemini-based; whole-body control, and an on-device version that runs without the cloud.</td></tr>
-    <tr data-step><td>SmolVLA (2025)</td><td>Hugging Face</td><td>~450M parameters — small enough for a gaming GPU; trained on community LeRobot data.</td></tr>
-  </table>
-  <p class="src" style="margin-top:18px">Still hard: speed, safety, scarce robot data, and moving to a new robot body.</p>
-  <aside class="notes">Don't read the table — pick two: RT-2 (where the idea started) and SmolVLA (something a student can run). Message: in about two years the field moved from closed lab demos to open models you can download.</aside>
+<section class="slide" id="s7-7" data-section="Robot foundation models" data-title="NVIDIA Isaac GR00T">
+  <div class="slide-head"><p class="eyebrow">Robot foundation models · a closer look</p><h2>NVIDIA Isaac GR00T: an open brain for humanoids</h2></div>
+  <div class="cols-2" style="align-items:start">
+    <div class="layers">
+      <div data-step><b>🧠 System 2 · think</b><span>A vision-language model reads the cameras and the instruction and works out what to do — slower, deliberate.</span></div>
+      <div data-step><b>⚡ System 1 · move</b><span>A diffusion transformer turns that plan into smooth motor actions — fast, like a reflex.</span></div>
+      <div data-step><b>📊 Data pyramid</b><span>Little real robot data at the top, lots of simulated and Cosmos-generated data in the middle, huge amounts of human video at the base.</span></div>
+    </div>
+    <div class="card" data-step style="border-color:var(--orange)">
+      <p class="k">Timeline</p>
+      <ul class="tl-mini">
+        <li><b>N1</b> · Mar 2025 — first open humanoid foundation model</li>
+        <li><b>N1.5</b> · 2025 — better language following</li>
+        <li><b>N1.6</b> · shown at CES 2026 — 2× deeper action model (32 layers)</li>
+        <li><b>Next</b> · N1.7 and GR00T N2 reported for 2026</li>
+      </ul>
+      <p style="margin-top:12px">Runs on NVIDIA Jetson Thor · fine-tune on your own robot · open reference humanoid on Unitree H2 announced (May 2026)</p>
+      <p class="src" style="margin-top:10px">Code: Apache 2.0. Check the weights licence before commercial use.</p>
+    </div>
+  </div>
+  <aside class="notes">GR00T = "Generalist Robot 00 Technology". The two-system idea comes from psychology (Kahneman's fast and slow thinking): the slow system plans, the fast system acts. The data pyramid is NVIDIA's answer to "there is no internet of robot actions": use a little real data, a lot of simulation, and a huge amount of human video. Version details beyond N1.6 come from secondary reports — say "announced" rather than promising features.</aside>
 </section>
 
-<section class="slide optional" id="s7-7" data-section="Robot foundation models" data-title="Diffusion policies: from noise to motion">
+<section class="slide" id="s7-8" data-section="Robot foundation models" data-title="VLAs you can name">
+  <div class="slide-head"><p class="eyebrow">Robot foundation models · the landscape</p><h2>VLAs you can name</h2></div>
+  <table class="tool-table">
+    <tr><th>Model</th><th>Who</th><th>Open?</th><th>Key idea</th></tr>
+    <tr data-step><td>RT-2 (2023)</td><td>Google DeepMind</td><td>No</td><td>The first VLA: a web-trained model writes robot actions as text tokens.</td></tr>
+    <tr data-step><td>OpenVLA (2024)</td><td>Stanford &amp; partners</td><td>Yes</td><td>7-billion-parameter open model trained on ~970k robot episodes.</td></tr>
+    <tr data-step><td>π0 / π0.5 / π*0.6</td><td>Physical Intelligence</td><td>π0, π0.5</td><td>VLM + flow-matching "action expert"; π*0.6 also learns from its own experience.</td></tr>
+    <tr data-step><td>GR00T N1.x</td><td>NVIDIA</td><td>Yes</td><td>Humanoids: slow "System 2" thinking + fast "System 1" moving.</td></tr>
+    <tr data-step><td>Helix</td><td>Figure</td><td>No</td><td>Figure's in-house two-system VLA running its humanoids.</td></tr>
+    <tr data-step><td>Gemini Robotics</td><td>Google DeepMind</td><td>No</td><td>Gemini-based; whole-body control; on-device version.</td></tr>
+    <tr data-step><td>SmolVLA (2025)</td><td>Hugging Face</td><td>Yes</td><td>~450M parameters — runs on a gaming GPU; trained on community LeRobot data.</td></tr>
+  </table>
+  <aside class="notes">Pick three to talk about: RT-2 (the start), GR00T (open, for humanoids), SmolVLA (something a student can run tonight). "Open" means you can download the weights — always check the licence for commercial use.</aside>
+</section>
+
+<section class="slide optional" id="s7-9" data-section="Robot foundation models" data-title="Diffusion policies: from noise to motion">
   <div class="slide-head"><p class="eyebrow">Optional · technology · how robots move smoothly</p><h2>Diffusion policies: from noise to motion</h2></div>
   <div class="demo" data-demo="diffusion"></div>
   <aside class="notes">Image generators like Stable Diffusion start from noise and "denoise" into a picture. Diffusion Policy (2023) does the same for robot motions. The advantage: when there are several right answers (go left or right around an obstacle), it picks one cleanly instead of averaging them into a path that hits the obstacle. π0 and GR00T use a close cousin called flow matching.</aside>
 </section>
 
-<section class="slide" id="s7-8" data-section="Robot foundation models" data-title="Gemini Robotics 2">
+<section class="slide" id="s7-10" data-section="Robot foundation models" data-title="Gemini Robotics 2">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · Google DeepMind</p><h2>Gemini Robotics 2</h2></div>
   <div class="video-split">
     <figure class="yt vid-1" data-v="-rYFDefcq3k"></figure>
@@ -529,8 +563,8 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Google DeepMind's model controls a humanoid "from feet to fingertips" and understands spoken instructions.</aside>
 </section>
 
-<section class="slide" id="s7-9" data-section="Robot foundation models" data-title="Open models anyone can download">
-  <div class="slide-head"><p class="eyebrow">Robot foundation models · open models</p><h2>Open models anyone can download</h2></div>
+<section class="slide optional" id="s7-11" data-section="Robot foundation models" data-title="Open models anyone can download">
+  <div class="slide-head"><p class="eyebrow">Optional · videos · open models</p><h2>Open models anyone can download</h2></div>
   <div class="grid-v">
     <figure class="yt" data-v="GHySQMMrIa4"></figure>
     <figure class="yt" data-v="Zn8yMaepzVk"></figure>
@@ -539,20 +573,43 @@ instruction = <span class="s">"pick up the cup"</span>
   <aside class="notes">Unitree open-sourced a humanoid foundation model; Physical Intelligence open-sourced π0. Students can download and try these with Hugging Face LeRobot — links on the Resources page.</aside>
 </section>
 
-<section class="slide" id="s7-10" data-section="Robot foundation models" data-title="LeRobot">
-  <div class="slide-head"><p class="eyebrow">Robot foundation models · open source</p><h2>LeRobot: robot learning for everyone</h2></div>
-  <p class="lede" style="margin-bottom:28px">Hugging Face's open-source PyTorch library: datasets, pretrained policies and tools to go from a low-cost arm to a robot that learned a task.</p>
+<section class="slide" id="s7-12" data-section="Robot foundation models" data-title="The LeRobot project">
+  <div class="slide-head"><p class="eyebrow">Robot foundation models · open source</p><h2>The LeRobot project</h2></div>
+  <p class="lede" style="margin-bottom:26px">Hugging Face's open-source robot-learning library (2024, PyTorch). The goal: make robot learning as easy to start as text AI.</p>
+  <div class="cols">
+    <div class="card" data-step><div class="emoji">📦</div><h3>Datasets</h3><p>Thousands of shared robot recordings on the Hugging Face Hub, in one standard format.</p></div>
+    <div class="card" data-step><div class="emoji">🧠</div><h3>Policies</h3><p>Ready-made models to train or fine-tune: ACT, Diffusion Policy, π0 / π0.5, SmolVLA.</p></div>
+    <div class="card" data-step><div class="emoji">🦾</div><h3>Hardware</h3><p>SO-101, LeKiwi, Koch, OpenArm, reBot B601, Reachy 2, Unitree G1 — plus community plugins.</p></div>
+    <div class="card" data-step><div class="emoji">🌍</div><h3>Community</h3><p>Global hackathons, Discord, tutorials — and simulation if you have no robot yet.</p></div>
+  </div>
+  <p class="src" style="margin-top:20px"><a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener">github.com/huggingface/lerobot</a> · <a href="https://huggingface.co/docs/lerobot" target="_blank" rel="noopener">huggingface.co/docs/lerobot</a></p>
+  <aside class="notes">Analogy: Hugging Face Transformers made language AI accessible to everyone; LeRobot is trying to do the same for robots. One library covers the whole loop: record data, share it, train a policy, run it on a real arm. Next slide shows that loop; the one after shows arms you can buy.</aside>
+</section>
+
+<section class="slide" id="s7-13" data-section="Robot foundation models" data-title="LeRobot: record, train, run">
+  <div class="slide-head"><p class="eyebrow">Robot foundation models · LeRobot workflow</p><h2>LeRobot: record, train, run</h2></div>
+  <p class="lede" style="margin-bottom:28px">The whole loop — from a person showing the task to a robot doing it alone — in one library.</p>
   <div class="pipeline">
     <div data-step><span class="k">1 · Record</span><h3>Teleoperate</h3><p>Move a "leader" arm by hand; the "follower" arm copies it (e.g. SO-101). Cameras + joint positions are recorded.</p></div>
     <div data-step><span class="k">2 · Share</span><h3>Dataset</h3><p>Saved in the LeRobotDataset format and shared on the Hugging Face Hub, next to thousands of community datasets.</p></div>
     <div data-step><span class="k">3 · Train</span><h3>Policy</h3><p>Train ACT, Diffusion Policy, π0 or SmolVLA on your demos — one GPU is enough for small tasks.</p></div>
     <div data-step><span class="k">4 · Run</span><h3>Autonomy</h3><p>Load the trained policy and the arm does the task by itself. No arm yet? Start in simulation (ALOHA, PushT).</p></div>
   </div>
-  <p class="src" style="margin-top:22px"><a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener">github.com/huggingface/lerobot</a> · <a href="https://huggingface.co/docs/lerobot" target="_blank" rel="noopener">huggingface.co/docs/lerobot</a></p>
-  <aside class="notes">This is the slide for students who want to start this month. The imitation-learning demo earlier is exactly what LeRobot does for real: record demonstrations, train, run. ACT = "Action Chunking with Transformers" from the ALOHA project. Encourage people to explore community datasets on the Hub before buying any hardware.</aside>
+  <aside class="notes">The imitation-learning demo earlier is exactly what LeRobot does for real. Leader arm: you move it by hand. Follower arm: copies you while cameras record. ACT = "Action Chunking with Transformers" from the ALOHA project; SmolVLA and π0 are VLAs you can fine-tune on your own demos. Typical first project: 50 demonstrations of picking up a cube, a few hours of training on one GPU.</aside>
 </section>
 
-<section class="slide" id="s7-11" data-section="Robot foundation models" data-title="Where ROS 2 fits">
+<section class="slide" id="s7-14" data-section="Robot foundation models" data-title="Robot arms to start with">
+  <div class="slide-head"><p class="eyebrow">Robot foundation models · hardware</p><h2>Robot arms to start with</h2></div>
+  <div class="cols">
+    <div class="card" data-step><p class="k">Entry · open source</p><h3>SO-101</h3><p>Hugging Face × TheRobotStudio. 5 joints + gripper, 3D-printable, leader + follower pair. LeRobot's flagship — the cheapest way in.</p></div>
+    <div class="card" data-step><p class="k">Mid-range · open source</p><h3>Seeed reBot Arm B601-DM</h3><p>6 joints + gripper, Damiao motors, 1.5 kg payload, 767 mm reach, 0.2 mm repeatability. LeRobot, ROS 2 / MoveIt 2, Isaac Sim. <b>US$1,599</b> (follower, assembled; leader arm sold separately).</p></div>
+    <div class="card" data-step><p class="k">Research · production grade</p><h3>Trossen WidowX</h3><p>Core, Pro and Heavy 6-DoF arms + a dedicated leader arm; 600 Hz controller; up to 1.1 m reach / 8 kg peak (Heavy). Open-source Trossen SDK with data-collection workflows. <b>From US$2,995</b>.</p></div>
+  </div>
+  <p class="src" style="margin-top:20px" data-step>Prices as listed by the makers in Dec 2026, before shipping and duties. Earlier WidowX arms were part of Stanford's ALOHA set-up used in many robot-learning papers.</p>
+  <aside class="notes">The pattern for all three: a leader arm you move by hand and a follower arm that copies it — that's how you record demonstrations for imitation learning and VLA fine-tuning. Start with simulation or an SO-101; move up when you need more payload, reach or reliability. Check Indian distributors and import duties before ordering.</aside>
+</section>
+
+<section class="slide" id="s7-15" data-section="Robot foundation models" data-title="Where ROS 2 fits">
   <div class="slide-head"><p class="eyebrow">Robot foundation models · the real robot</p><h2>Where ROS 2 fits</h2></div>
   <div class="layers">
     <div data-step><b>🧠 AI brain</b><span>A VLA or learned policy decides what to do — it runs as one <code>ROS 2 node</code> among many.</span></div>
@@ -829,6 +886,7 @@ instruction = <span class="s">"pick up the cup"</span>
     <dt>IMU</dt><dd>Inertial measurement unit — the robot's sense of balance and motion.</dd>
     <dt>Imitation learning</dt><dd>Learning a task by copying demonstrations.</dd>
     <dt>LiDAR</dt><dd>A laser sensor that measures distance all around.</dd>
+    <dt>LLM</dt><dd>Large Language Model: text in, text out (e.g. ChatGPT).</dd>
     <dt>Neural network</dt><dd>A model made of many adjustable numbers (weights) that learns from examples.</dd>
     <dt>Physical AI</dt><dd>AI with a body: it senses, decides and acts in the real world.</dd>
     <dt>Policy</dt><dd>The robot's "brain": what action to take in each situation.</dd>
@@ -840,6 +898,7 @@ instruction = <span class="s">"pick up the cup"</span>
     <dt>Traditional robotics</dt><dd>Robots programmed step by step with hand-written rules and positions.</dd>
     <dt>Transformer</dt><dd>The model design behind ChatGPT and VLAs, built on "attention".</dd>
     <dt>VLA</dt><dd>Vision-Language-Action model: camera + words in, robot actions out.</dd>
+    <dt>VLM</dt><dd>Vision-Language Model: image + text in, text out — an LLM that can see.</dd>
     <dt>World model</dt><dd>A learned model that predicts what will happen next — the robot's "imagination".</dd>
   </dl>
   <aside class="notes">Reference slide for self-study — not presented live.</aside>
@@ -850,6 +909,8 @@ instruction = <span class="s">"pick up the cup"</span>
   <div class="demo" data-demo="credits"></div>
   <aside class="notes">Appendix — not presented.</aside>
 </section>
+
+
 
 
 

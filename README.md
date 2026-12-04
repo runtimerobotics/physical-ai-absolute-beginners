@@ -6,12 +6,12 @@ A 60-minute interactive talk on how robots learn to **see, think and move**. It'
 
 **Live site:** https://runtimerobotics.github.io/physical-ai-absolute-beginners/
 
-- 80 slides in 12 chapters, focused on Physical AI: 65 for the live talk (timed to 60 minutes) plus 15 **optional** slides (beginner AI theory, technology deep-dives and the credits page), skipped live with **X** and always shown in read mode ([speaker-notes.md](speaker-notes.md))
+- 84 slides in 12 chapters, focused on Physical AI: 68 for the live talk (timed to 60 minutes) plus 16 **optional** slides (beginner AI theory, technology deep-dives, extra videos and the credits page), skipped live with **X** and always shown in read mode ([speaker-notes.md](speaker-notes.md))
 - 28 robot videos, each checked to be embeddable, 22 of them from official company channels ([data/videos.json](data/videos.json))
 - Traditional robotics vs Physical AI: a side-by-side comparison, the same task coded both ways, and a "move the cup" demo
 - Optional beginner theory: how AI learns, four types of learning, how a neural network sees, rewards and generalisation, tokens and transformers, pre-training vs fine-tuning, and a glossary of key terms
 - Optional technology deep-dives: the Physical AI stack, edge vs cloud compute, where training data comes from, parallel simulation training, world models, diffusion policies, and safety technology
-- Technical deep-dives: inside a VLA, VLA models you can name (RT-2, OpenVLA, π0, GR00T, Gemini Robotics, SmolVLA), LeRobot, where ROS 2 fits, and a toolbox of what to learn
+- Robot foundation models chapter: LLM → VLM → VLA, inside a VLA, NVIDIA Isaac GR00T, VLAs you can name (RT-2, OpenVLA, π0/π0.5/π*0.6, GR00T, Figure Helix, Gemini Robotics, SmolVLA), the LeRobot project and workflow, robot arms to start with (SO-101, Seeed reBot Arm B601-DM, Trossen WidowX), and where ROS 2 fits
 - 11 interactive demos: Digital-or-Physical quiz, traditional robot vs Physical AI ("move the cup"), how a network learns, Sense→Think→Act, object detection, imitation learning, reinforcement learning, sim-to-real, VLA (vision-language-action), diffusion policy, plus the company map, charts, career cards and skill tree
 - Interactive pages for the industry, jobs and skills:
   - map of 44 companies, 13 of them Indian, each with its source
@@ -61,7 +61,7 @@ Each slide has its own link, for example `#s5-5` for the reinforcement learning 
 - [ ] Backup: print to PDF in read mode (Ctrl+P). Demos won't work in the PDF, but the slides will.
 - [ ] Test the clicker (it sends PageUp/PageDown).
 - [ ] Open the presenter window (S) on your laptop screen and the main window on the projector.
-- [ ] Press **X** so the chip reads "Theory: skip" — the live talk then skips the 15 optional slides.
+- [ ] Press **X** so the chip reads "Theory: skip" — the live talk then skips the 16 optional slides.
 - [ ] Re-check the valuations in `data/companies.json` the week of the talk.
 
 ## Publish to GitHub Pages
